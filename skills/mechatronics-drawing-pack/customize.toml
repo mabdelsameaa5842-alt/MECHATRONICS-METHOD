@@ -1,0 +1,14 @@
+[workflow]
+id = "mechatronics-drawing-pack"
+title = "Print-Ready 2D Drawing Pack & Sheet Advisor"
+category = "Drafting & Reports"
+activation_steps_prepend = []
+activation_steps_append = []
+persistent_facts = []
+on_complete = ""
+
+[sequence]
+upstream_owners = ["mechatronics-agent-cad", "mechatronics-agent-pcb", "mechatronics-agent-harness"]
+downstream_mandatory = ["mechatronics-review", "mechatronics-agent-dfm"]
+alpha_omega_reviewer = "mechatronics-agent-chief"
+on_failure_protocol = "halt_fix_plan_continuation_plan"

@@ -1,0 +1,14 @@
+[workflow]
+id = "mechatronics-circuit-verify"
+title = "Dual Analog-to-PCB Verification (LTspice -> KiCad)"
+category = "MCP Execution"
+activation_steps_prepend = []
+activation_steps_append = []
+persistent_facts = []
+on_complete = ""
+
+[sequence]
+upstream_owners = ["mechatronics-agent-power"]
+downstream_mandatory = ["mechatronics-agent-pcb", "mechatronics-agent-drafting"]
+alpha_omega_reviewer = "mechatronics-agent-chief"
+on_failure_protocol = "halt_fix_plan_continuation_plan"

@@ -1,0 +1,15 @@
+---
+name: mechatronics-thermal-audit
+description: 'Structural Vibration & Thermal FEA Audit (MCP Execution). Import 3D STEP and calculated power losses into PyMechanical/CalculiX via MCP to verify Safety Factor, 1st modal frequency > 2x excitation, and T_max within component ratings.'
+---
+# Structural Vibration & Thermal FEA Audit (`/mechatronics-thermal-audit`)
+
+**Category:** `MCP Execution`
+**Mission:** Import 3D STEP and calculated power losses into PyMechanical/CalculiX via MCP to verify Safety Factor, 1st modal frequency > 2x excitation, and T_max within component ratings.
+
+## Execution Protocol
+1. Resolve customization via `resolve_customization.py --skill "{skill-root}" --project-root "{project-root}"`.
+2. Verify all required upstream artifacts exist from `/mechatronics-agent-cad`, `/mechatronics-agent-power`. If an upstream artifact is missing or must be modified, trigger the **Upstream Rollback Guard** and advise re-invoking the owning upstream specialist first.
+3. Execute deterministically using real MCP tools and Python helper scripts (`STRICT_REAL_SOLVE` — zero fabricated outputs).
+4. **Controlled Failure Protocol:** On any tool/MCP/solver/check failure, emit `HALT: <REASON>`, diagnose root cause, present `INCIDENT_FIX_PLAN.md` (wait for user approval), verify the fix, then present `CONTINUATION_PLAN.md` (wait for second user approval) before continuing.
+5. **Mandatory Next-Step Card:** Close every completed run by reporting verified outputs and directing the user to the exact mandatory next step: `/mechatronics-agent-fea`, `/mechatronics-agent-safety` (and **Viktor** `/mechatronics-agent-chief` for Final Sign-Off on release).

@@ -1,0 +1,28 @@
+name: Validate MECHATRONICS-METHOD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Manifest, Sequence Graph & Security Leak Validator
+        run: python skills/mechatronics/scripts/validate_manifests.py --repo-root .
+
+      - name: Smoke-test knowledge.py --digest
+        run: python skills/mechatronics/scripts/knowledge.py --digest --root skills
+
+      - name: Smoke-test sheet_advisor.py
+        run: python skills/mechatronics/scripts/sheet_advisor.py --part-w 240 --part-h 160 --views 4 --env cnc --type mechanical

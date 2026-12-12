@@ -1,0 +1,14 @@
+[workflow]
+id = "mechatronics-review"
+title = "6-Lens Parallel Independent Engineering Review"
+category = "Review & Release"
+activation_steps_prepend = []
+activation_steps_append = []
+persistent_facts = []
+on_complete = ""
+
+[sequence]
+upstream_owners = ["mechatronics-agent-drafting", "mechatronics-agent-firmware", "mechatronics-agent-pcb"]
+downstream_mandatory = ["mechatronics-bom-release", "mechatronics-agent-chief"]
+alpha_omega_reviewer = "mechatronics-agent-chief"
+on_failure_protocol = "halt_fix_plan_continuation_plan"

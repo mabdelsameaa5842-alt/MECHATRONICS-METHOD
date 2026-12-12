@@ -1,0 +1,14 @@
+[workflow]
+id = "mechatronics-thermal-audit"
+title = "Structural Vibration & Thermal FEA Audit"
+category = "MCP Execution"
+activation_steps_prepend = []
+activation_steps_append = []
+persistent_facts = []
+on_complete = ""
+
+[sequence]
+upstream_owners = ["mechatronics-agent-cad", "mechatronics-agent-power"]
+downstream_mandatory = ["mechatronics-agent-fea", "mechatronics-agent-safety"]
+alpha_omega_reviewer = "mechatronics-agent-chief"
+on_failure_protocol = "halt_fix_plan_continuation_plan"

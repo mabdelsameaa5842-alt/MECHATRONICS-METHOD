@@ -1,0 +1,14 @@
+[workflow]
+id = "mechatronics-sheet-advisor"
+title = "Standalone Engineering Sheet & Plotter Advisor"
+category = "Drafting & Reports"
+activation_steps_prepend = []
+activation_steps_append = []
+persistent_facts = []
+on_complete = ""
+
+[sequence]
+upstream_owners = ["mechatronics-agent-drafting"]
+downstream_mandatory = ["mechatronics-agent-dfm"]
+alpha_omega_reviewer = "mechatronics-agent-chief"
+on_failure_protocol = "halt_fix_plan_continuation_plan"

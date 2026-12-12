@@ -1,0 +1,14 @@
+[workflow]
+id = "mechatronics-setup"
+title = "Environment & MCP Project Setup"
+category = "Think & Plan"
+activation_steps_prepend = []
+activation_steps_append = []
+persistent_facts = []
+on_complete = ""
+
+[sequence]
+upstream_owners = ["user"]
+downstream_mandatory = ["mechatronics-agent-chief"]
+alpha_omega_reviewer = "mechatronics-agent-chief"
+on_failure_protocol = "halt_fix_plan_continuation_plan"

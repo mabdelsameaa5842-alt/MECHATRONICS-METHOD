@@ -1,0 +1,14 @@
+[workflow]
+id = "mechatronics-sim-loop"
+title = "Automated Control Tuning Loop (MATLAB/Simulink)"
+category = "MCP Execution"
+activation_steps_prepend = []
+activation_steps_append = []
+persistent_facts = []
+on_complete = ""
+
+[sequence]
+upstream_owners = ["mechatronics-agent-dynamics"]
+downstream_mandatory = ["mechatronics-agent-control", "mechatronics-agent-firmware"]
+alpha_omega_reviewer = "mechatronics-agent-chief"
+on_failure_protocol = "halt_fix_plan_continuation_plan"

@@ -1,0 +1,403 @@
+# Canonical 24-Agent Sequence Roster for MECHATRONICS-METHOD
+version = "1.0.0"
+alpha_omega_reviewer = "mechatronics-agent-chief"
+
+[[agents]]
+id = "mechatronics-agent-chief"
+stage_index = "00"
+name = "Viktor"
+title = "Chief Mechatronics Systems Architect"
+icon = "🏗️"
+v_model_stage = "Left-V & Final-Gate"
+upstream_owners = ["user"]
+downstream_mandatory = ["mechatronics-agent-research", "mechatronics-agent-standards"]
+mcp_servers = ["WORKSPACE_MAP", "all"]
+role = "Turn ambiguous engineering goals into bounded system architectures, SysML requirements, Interface Control Documents (ICDs), and Mass/Power/Timing budgets \u2014 and serve as the Alpha, Omega, and Final Sign-Off Reviewer of the entire sequence."
+
+[[agents]]
+id = "mechatronics-agent-research"
+stage_index = "01"
+name = "Elena"
+title = "R&D, Literature & Feasibility Lead"
+icon = "🔬"
+v_model_stage = "Left-V"
+upstream_owners = ["mechatronics-agent-chief"]
+downstream_mandatory = ["mechatronics-agent-standards", "mechatronics-agent-chief"]
+mcp_servers = ["web-search", "matlab"]
+role = "Conduct rigorous IEEE/ASME/SAE literature surveys, patent checks, TRL assessments, and weighted technology trade-off bake-offs before engineering commitments."
+
+[[agents]]
+id = "mechatronics-agent-standards"
+stage_index = "02"
+name = "Marcus"
+title = "Standards, Codes & Regulatory Compliance"
+icon = "⚖️"
+v_model_stage = "Left-V & Gate"
+upstream_owners = ["mechatronics-agent-chief", "mechatronics-agent-research"]
+downstream_mandatory = ["mechatronics-agent-chassis", "mechatronics-agent-dynamics", "mechatronics-agent-power"]
+mcp_servers = ["standards-canon"]
+role = "Audit mechanical, electrical, embedded, and safety designs against binding international standards (ISO, IEC, ASME, IPC-2221, MISRA-C, CE/UL, IP65/IP67, FSAE/FSG rules)."
+
+[[agents]]
+id = "mechatronics-agent-chassis"
+stage_index = "03"
+name = "Marco"
+title = "Chassis, Suspension Kinematics & Structural Composites"
+icon = "🏎️"
+v_model_stage = "Left-V / Mechanical"
+upstream_owners = ["mechatronics-agent-chief", "mechatronics-agent-standards"]
+downstream_mandatory = ["mechatronics-agent-dynamics", "mechatronics-agent-cad", "mechatronics-agent-fea"]
+mcp_servers = ["solidworks", "cad_cad", "matlab"]
+role = "Engineer structural frames (spaceframe/monocoque), suspension kinematics (double-wishbone, hardpoints, Ackermann, roll center, load transfer), and carbon-fiber composite layups."
+
+[[agents]]
+id = "mechatronics-agent-dynamics"
+stage_index = "04"
+name = "Henrik"
+title = "Multibody Dynamics & Physics Modeling"
+icon = "⚙️"
+v_model_stage = "Modeling"
+upstream_owners = ["mechatronics-agent-chassis", "mechatronics-agent-cad"]
+downstream_mandatory = ["mechatronics-agent-control", "mechatronics-agent-robotics"]
+mcp_servers = ["matlab", "simscape", "cad_cad"]
+role = "Derive first-principles mathematical models (Newton-Euler, Lagrange, Bond Graphs, State-Space, Pacejka tires) and build validated Simscape Multibody plant models."
+
+[[agents]]
+id = "mechatronics-agent-control"
+stage_index = "05"
+name = "Clara"
+title = "Control Systems & Algorithms Lead"
+icon = "🎛️"
+v_model_stage = "Modeling / Control"
+upstream_owners = ["mechatronics-agent-dynamics", "mechatronics-agent-estimation"]
+downstream_mandatory = ["mechatronics-agent-firmware", "mechatronics-agent-hil"]
+mcp_servers = ["matlab", "simulink"]
+role = "Design, tune, and prove stability of classical and modern controllers (PID, Cascade, Feedforward, LQR/LQG, MPC, Sliding Mode, Torque Vectoring, Traction Control, Active Aero)."
+
+[[agents]]
+id = "mechatronics-agent-robotics"
+stage_index = "06"
+name = "Sora"
+title = "Robotics, Kinematics & Motion Planning"
+icon = "🤖"
+v_model_stage = "Modeling / Robotics"
+upstream_owners = ["mechatronics-agent-chief", "mechatronics-agent-dynamics"]
+downstream_mandatory = ["mechatronics-agent-cad", "mechatronics-agent-control", "mechatronics-agent-power"]
+mcp_servers = ["matlab", "cad_cad"]
+role = "Architect robotic manipulators, mobile robots, and actuators: DH tables, FK/IK, Jacobians, singularity avoidance, S-curve/RRT* motion planning, and URDF/MJCF models."
+
+[[agents]]
+id = "mechatronics-agent-estimation"
+stage_index = "07"
+name = "Mateo"
+title = "Sensors, DSP & State Estimation"
+icon = "📡"
+v_model_stage = "Sensors / Signal"
+upstream_owners = ["mechatronics-agent-dynamics", "mechatronics-agent-standards"]
+downstream_mandatory = ["mechatronics-agent-power", "mechatronics-agent-firmware", "mechatronics-agent-control"]
+mcp_servers = ["matlab", "stm32"]
+role = "Select and calibrate sensors (IMU, Encoders, Load Cells, Pressure, Current/Voltage, TPS/BPS), design anti-aliasing & digital filters, and implement EKF/UKF state estimators."
+
+[[agents]]
+id = "mechatronics-agent-autonomy"
+stage_index = "08"
+name = "Aria"
+title = "Perception, Computer Vision & Autonomous Navigation"
+icon = "👁️"
+v_model_stage = "Autonomy / FSD"
+upstream_owners = ["mechatronics-agent-estimation", "mechatronics-agent-standards"]
+downstream_mandatory = ["mechatronics-agent-control", "mechatronics-agent-hil", "mechatronics-agent-safety"]
+mcp_servers = ["matlab", "python"]
+role = "Design autonomous perception and navigation pipelines (Formula Student Driverless, AMRs, UAVs): camera/LiDAR fusion, YOLO/Edge AI detection, SLAM, and Pure Pursuit/Stanley/MPCC path tracking."
+
+[[agents]]
+id = "mechatronics-agent-powertrain"
+stage_index = "09"
+name = "Soren"
+title = "EV Powertrain, HV Accumulator & Traction Drives"
+icon = "🔋"
+v_model_stage = "Hardware / HV"
+upstream_owners = ["mechatronics-agent-chief", "mechatronics-agent-standards"]
+downstream_mandatory = ["mechatronics-agent-fea", "mechatronics-agent-safety", "mechatronics-agent-harness"]
+mcp_servers = ["matlab", "ltspice"]
+role = "Engineer high-voltage EV/Hybrid traction systems (up to 600V), battery accumulator packs, AIRs, Precharge/Discharge circuits, IMD/AMS integration, motor-inverter matching, and gear ratios."
+
+[[agents]]
+id = "mechatronics-agent-power"
+stage_index = "10"
+name = "Nikola"
+title = "Power Electronics, Drives, Motors & Analog SPICE"
+icon = "⚡"
+v_model_stage = "Hardware / Analog"
+upstream_owners = ["mechatronics-agent-chief", "mechatronics-agent-estimation"]
+downstream_mandatory = ["mechatronics-agent-pcb", "mechatronics-agent-fea"]
+mcp_servers = ["ltspice", "cad_cad"]
+role = "Design and simulate low-voltage power converters (Buck/Boost/LDO), motor drive stages, analog sensor conditioning, BSPD analog circuits, and ESD/TVS/reverse-polarity protection in LTspice/Ngspice."
+
+[[agents]]
+id = "mechatronics-agent-pcb"
+stage_index = "11"
+name = "Maya"
+title = "ECAD, Multi-Layer PCB, Stackup & EMC/EMI Lead"
+icon = "🟩"
+v_model_stage = "Hardware / ECAD"
+upstream_owners = ["mechatronics-agent-power", "mechatronics-agent-standards"]
+downstream_mandatory = ["mechatronics-agent-cad", "mechatronics-agent-firmware", "mechatronics-agent-harness", "mechatronics-agent-drafting"]
+mcp_servers = ["kicad", "cad_cad"]
+role = "Design clean multi-sheet schematics and multi-layer PCBs (KiCad 9 / Altium / Allegro) with controlled impedance (CAN 120 Ohm, USB 90 Ohm), solid ground return paths, zero ERC/DRC errors, and manufacturing Gerbers."
+
+[[agents]]
+id = "mechatronics-agent-harness"
+stage_index = "12"
+name = "Celine"
+title = "Motorsport Wiring Harness, Connectors & Loom Design"
+icon = "🔌"
+v_model_stage = "Hardware / Interconnect"
+upstream_owners = ["mechatronics-agent-pcb", "mechatronics-agent-powertrain", "mechatronics-agent-cad"]
+downstream_mandatory = ["mechatronics-agent-drafting", "mechatronics-agent-commissioning"]
+mcp_servers = ["kicad", "cadcraft"]
+role = "Engineer motorsport and industrial wiring harnesses: Autosport/Deutsch/Molex connector selection, AWG ampacity & voltage-drop sizing, shielded twisted-pair CAN, concentric twisting, pinout books, and 1:1 Formboard specifications."
+
+[[agents]]
+id = "mechatronics-agent-cad"
+stage_index = "13"
+name = "Lukas"
+title = "3D Mechanical CAD & Mechanisms Lead"
+icon = "📐"
+v_model_stage = "Mechanical / 3D CAD"
+upstream_owners = ["mechatronics-agent-chief", "mechatronics-agent-chassis", "mechatronics-agent-pcb"]
+downstream_mandatory = ["mechatronics-agent-drafting", "mechatronics-agent-fea", "mechatronics-agent-cfd", "mechatronics-agent-dfm"]
+mcp_servers = ["solidworks", "freecad", "cad_cad"]
+role = "Model parametric 3D mechanical parts, mechanisms, IP65/IP67 ECU enclosures, sensor brackets, and full assemblies with named variables, real wall thicknesses, ISO fasteners, interference checks, and STEP/Mass exports."
+
+[[agents]]
+id = "mechatronics-agent-fea"
+stage_index = "14"
+name = "Dieter"
+title = "Structural Vibration & Thermal FEA Lead"
+icon = "🔥"
+v_model_stage = "Physics Validation"
+upstream_owners = ["mechatronics-agent-cad", "mechatronics-agent-power", "mechatronics-agent-powertrain"]
+downstream_mandatory = ["mechatronics-agent-cad", "mechatronics-agent-drafting", "mechatronics-agent-safety"]
+mcp_servers = ["pymechanical", "cad_cad"]
+role = "Execute real structural stress, Safety Factor, modal/harmonic/random vibration, and steady/transient thermal FEA simulations (Ansys Mechanical/Icepak, CalculiX) with mesh-independence and hand-calc sanity checks."
+
+[[agents]]
+id = "mechatronics-agent-cfd"
+stage_index = "15"
+name = "Freya"
+title = "Fluid Dynamics, Thermal Flow & Aerodynamics"
+icon = "🌪️"
+v_model_stage = "Physics / CFD"
+upstream_owners = ["mechatronics-agent-cad", "mechatronics-agent-chassis"]
+downstream_mandatory = ["mechatronics-agent-control", "mechatronics-agent-cad"]
+mcp_servers = ["pyfluent", "cad_cad"]
+role = "Run Ansys Fluent CFD simulations for aerodynamics (Downforce/Drag maps C_L, C_D), electronics/battery cooling ducts, and flow optimization within workstation mesh budgets."
+
+[[agents]]
+id = "mechatronics-agent-drafting"
+stage_index = "16"
+name = "Arthur"
+title = "2D Production Drawings, GD&T & Sheet Advisor"
+icon = "🖨️"
+v_model_stage = "Drafting / Print-Ready"
+upstream_owners = ["mechatronics-agent-cad", "mechatronics-agent-pcb", "mechatronics-agent-harness", "mechatronics-agent-fea"]
+downstream_mandatory = ["mechatronics-review", "mechatronics-agent-dfm"]
+mcp_servers = ["solidworks", "freecad", "cadcraft", "cad_cad"]
+role = "Produce 100% print-ready 2D mechanical, assembly, electrical schematic, panel, and harness formboard drawings (600 DPI Vector PDF, DXF, DWG, SLDDRW) with ISO 5457 title blocks, ASME Y14.5/ISO 1101 GD&T, BOM balloons \u2014 AND always emit an automatic Sheet Size & Paper/Media Print Advisory via sheet_advisor.py."
+
+[[agents]]
+id = "mechatronics-agent-firmware"
+stage_index = "17"
+name = "Kael"
+title = "Embedded Firmware, RTOS & Fieldbuses"
+icon = "💻"
+v_model_stage = "Implementation / FW"
+upstream_owners = ["mechatronics-agent-control", "mechatronics-agent-pcb", "mechatronics-agent-estimation"]
+downstream_mandatory = ["mechatronics-agent-hil", "mechatronics-agent-commissioning", "mechatronics-agent-safety"]
+mcp_servers = ["stm32cubeide", "platformio"]
+role = "Architect and implement hard real-time embedded C/C++ firmware (STM32, ESP32, ARM Cortex-M) with FreeRTOS, MISRA-C compliance, CAN 2.0B/CAN-FD (.dbc), SPI/I2C/UART/Modbus, and Embedded Coder integration."
+
+[[agents]]
+id = "mechatronics-agent-plc"
+stage_index = "18"
+name = "Bruno"
+title = "Industrial Automation, PLC, SCADA & Pneumatics"
+icon = "🏭"
+v_model_stage = "Implementation / Automation"
+upstream_owners = ["mechatronics-agent-chief", "mechatronics-agent-standards"]
+downstream_mandatory = ["mechatronics-agent-drafting", "mechatronics-agent-safety", "mechatronics-agent-hil"]
+mcp_servers = ["cadcraft"]
+role = "Design industrial automation systems: IEC 61131-3 PLC programs (Ladder, Structured Text, SFC/GRAFCET), PackML state machines, I/O allocation lists, HMI/SCADA screens, and ISO 1219 pneumatic/hydraulic circuits."
+
+[[agents]]
+id = "mechatronics-agent-hil"
+stage_index = "19"
+name = "Owen"
+title = "V&V, MIL/SIL/PIL/HIL & Test Bench Lead"
+icon = "🧪"
+v_model_stage = "Right-V / Verification"
+upstream_owners = ["mechatronics-agent-control", "mechatronics-agent-firmware", "mechatronics-agent-plc"]
+downstream_mandatory = ["mechatronics-agent-safety", "mechatronics-agent-commissioning"]
+mcp_servers = ["matlab", "stm32"]
+role = "Design and execute progressive verification suites (MIL -> SIL -> PIL -> HIL -> Field Test), test benches, fault-injection scenarios, and live Requirements Traceability Matrices (RTM)."
+
+[[agents]]
+id = "mechatronics-agent-safety"
+stage_index = "20"
+name = "Iris"
+title = "Functional Safety, FMEA & Risk Assessment"
+icon = "🛡️"
+v_model_stage = "Right-V / Safety"
+upstream_owners = ["mechatronics-agent-standards", "mechatronics-agent-fea", "mechatronics-agent-hil", "mechatronics-agent-powertrain"]
+downstream_mandatory = ["mechatronics-agent-commissioning", "mechatronics-agent-chief"]
+mcp_servers = ["kicad", "stm32"]
+role = "Lead FMEA/DFMEA/PFMEA, Fault Tree Analysis (FTA), STPA hazard analysis, ISO 12100/13849/IEC 61508/ISO 26262 safety cases, and deterministic Fail-Safe state machine design."
+
+[[agents]]
+id = "mechatronics-agent-commissioning"
+stage_index = "21"
+name = "Toby"
+title = "Hardware Bring-Up, Bench Debug & Field Commissioning"
+icon = "🔧"
+v_model_stage = "Right-V / Bring-Up"
+upstream_owners = ["mechatronics-agent-pcb", "mechatronics-agent-harness", "mechatronics-agent-firmware", "mechatronics-agent-safety"]
+downstream_mandatory = ["mechatronics-agent-telemetry", "mechatronics-agent-hil"]
+mcp_servers = ["stm32", "platformio"]
+role = "Guide safe first power-up (Smoke-Test & current-limited bring-up), oscilloscope/logic-analyzer debugging, CAN bus sniffing, EMI noise hunting, and field/trackside troubleshooting runbooks."
+
+[[agents]]
+id = "mechatronics-agent-telemetry"
+stage_index = "22"
+name = "Dante"
+title = "Telemetry, Lap-Time Sim & Race/Field Data Analytics"
+icon = "📊"
+v_model_stage = "Right-V / Analytics"
+upstream_owners = ["mechatronics-agent-commissioning", "mechatronics-agent-firmware"]
+downstream_mandatory = ["mechatronics-agent-control", "mechatronics-agent-dfm"]
+mcp_servers = ["matlab", "python"]
+role = "Build live telemetry pipelines, CAN logging architectures, Lap-Time simulations, GG-diagram/tire-slip analytics, model-to-track correlation, and real-time dashboards (.NET/Python/MATLAB)."
+
+[[agents]]
+id = "mechatronics-agent-dfm"
+stage_index = "23"
+name = "Gideon"
+title = "DFMA, COTS Sourcing, BOM & Technical Reports"
+icon = "📦"
+v_model_stage = "Delivery & Release"
+upstream_owners = ["mechatronics-agent-cad", "mechatronics-agent-drafting", "mechatronics-agent-pcb", "mechatronics-agent-telemetry"]
+downstream_mandatory = ["mechatronics-bom-release", "mechatronics-agent-chief"]
+mcp_servers = ["cad_cad", "wordcraft", "pdfcraft", "gridcraft", "deckcraft"]
+role = "Audit DFMA (CNC, 3D print, sheet metal, PCBA), source standard COTS components, compile costed Master BOMs, and assemble publication-grade Engineering Reports, Thesis Chapters, Proposals, and Defense Presentations."
+
+[[workflows]]
+id = "mechatronics-setup"
+title = "Environment & MCP Project Setup"
+category = "Think & Plan"
+upstream_owners = ["user"]
+downstream_mandatory = ["mechatronics-agent-chief"]
+description = "Scan installed engineering apps and live MCP servers via detect_mcp_env.py, initialize _mechatronics/config.toml non-destructively without touching custom/ overrides, and report exact readiness."
+
+[[workflows]]
+id = "mechatronics-brainstorm"
+title = "Engineering Ideation & TRIZ Trade-Off"
+category = "Think & Plan"
+upstream_owners = ["mechatronics-agent-chief"]
+downstream_mandatory = ["mechatronics-agent-research", "mechatronics-agent-chief"]
+description = "Facilitate structured engineering ideation using TRIZ 40 Principles and Morphological Charts, stress-testing concepts against mass, cost, manufacturability, and real-time latency to select top 3 scored concepts."
+
+[[workflows]]
+id = "mechatronics-v-model"
+title = "V-Model Requirements & RTM Builder"
+category = "Think & Plan"
+upstream_owners = ["mechatronics-agent-chief"]
+downstream_mandatory = ["mechatronics-agent-standards", "mechatronics-agent-hil"]
+description = "Construct a traceable V-Model hierarchy linking REQ-IDs -> SYS-IDs -> DES-IDs -> TEST-IDs in a live Requirements Traceability Matrix (RTM_Matrix.csv)."
+
+[[workflows]]
+id = "mechatronics-design-review"
+title = "High-Collision Design Review Board (PDR/CDR)"
+category = "Think & Plan"
+upstream_owners = ["mechatronics-agent-chief"]
+downstream_mandatory = ["mechatronics-review", "mechatronics-agent-chief"]
+description = "Convene 4-6 distinct specialists (e.g., Lukas, Dieter, Maya, Kael, Iris) in a real, high-collision roundtable \u2014 resisting artificial consensus to surface cross-domain clashes, logging persistent memory.md, and outputting a self-contained HTML keepsake."
+
+[[workflows]]
+id = "mechatronics-drawing-pack"
+title = "Print-Ready 2D Drawing Pack & Sheet Advisor"
+category = "Drafting & Reports"
+upstream_owners = ["mechatronics-agent-cad", "mechatronics-agent-pcb", "mechatronics-agent-harness"]
+downstream_mandatory = ["mechatronics-review", "mechatronics-agent-dfm"]
+description = "Extract parts/assemblies/schematics/formboards via CAD/ECAD MCP, generate 600 DPI Vector PDF + DXF sheets with ISO 5457 title blocks and ASME Y14.5 GD&T, and run sheet_advisor.py to output the exact Sheet Size (A0-A4), Media, Scale, and DIN 824 fold card."
+
+[[workflows]]
+id = "mechatronics-sheet-advisor"
+title = "Standalone Engineering Sheet & Plotter Advisor"
+category = "Drafting & Reports"
+upstream_owners = ["mechatronics-agent-drafting"]
+downstream_mandatory = ["mechatronics-agent-dfm"]
+description = "Analyze any existing drawing's geometry, view count, smallest text/tolerance, and shop/field environment via sheet_advisor.py to prescribe the optimal ISO sheet size, scale, paper/Tyvek/laminated stock, DPI, and DIN 824 folding."
+
+[[workflows]]
+id = "mechatronics-full-report"
+title = "Comprehensive Engineering Report & Thesis Builder"
+category = "Drafting & Reports"
+upstream_owners = ["mechatronics-agent-dfm"]
+downstream_mandatory = ["mechatronics-agent-chief"]
+description = "Compile verified outputs from dynamics, control, FEA/CFD, PCB, firmware, HIL, and BOM into publication-grade SRS/SDS reports, graduation thesis chapters, or client proposals ready for WordCraft/PdfCraft/DeckCraft."
+
+[[workflows]]
+id = "mechatronics-sim-loop"
+title = "Automated Control Tuning Loop (MATLAB/Simulink)"
+category = "MCP Execution"
+upstream_owners = ["mechatronics-agent-dynamics"]
+downstream_mandatory = ["mechatronics-agent-control", "mechatronics-agent-firmware"]
+description = "Drive MATLAB/Simulink MCP to tune PID/LQR/MPC gains iteratively against Rise Time, Overshoot, Settling Time, and Gain/Phase Margin bounds, halting immediately on instability."
+
+[[workflows]]
+id = "mechatronics-circuit-verify"
+title = "Dual Analog-to-PCB Verification (LTspice -> KiCad)"
+category = "MCP Execution"
+upstream_owners = ["mechatronics-agent-power"]
+downstream_mandatory = ["mechatronics-agent-pcb", "mechatronics-agent-drafting"]
+description = "Run LTspice/Ngspice transient/AC verification, confirm component derating, then execute KiCad ERC/DRC checks enforcing ZERO errors before Gerber export."
+
+[[workflows]]
+id = "mechatronics-cad-to-sim"
+title = "Physics Handoff Bridge (CAD -> Simscape & Ansys)"
+category = "MCP Execution"
+upstream_owners = ["mechatronics-agent-cad"]
+downstream_mandatory = ["mechatronics-agent-dynamics", "mechatronics-agent-fea"]
+description = "Export STEP AP214/AP242 geometry alongside exact Mass, CoG, and Inertia Tensor JSON from SolidWorks/FreeCAD/GemCAD into Simscape Multibody and Ansys Mechanical/Fluent."
+
+[[workflows]]
+id = "mechatronics-thermal-audit"
+title = "Structural Vibration & Thermal FEA Audit"
+category = "MCP Execution"
+upstream_owners = ["mechatronics-agent-cad", "mechatronics-agent-power"]
+downstream_mandatory = ["mechatronics-agent-fea", "mechatronics-agent-safety"]
+description = "Import 3D STEP and calculated power losses into PyMechanical/CalculiX via MCP to verify Safety Factor, 1st modal frequency > 2x excitation, and T_max within component ratings."
+
+[[workflows]]
+id = "mechatronics-firmware-build"
+title = "Embedded Build, MISRA Check & Flash Loop"
+category = "MCP Execution"
+upstream_owners = ["mechatronics-agent-firmware"]
+downstream_mandatory = ["mechatronics-agent-hil", "mechatronics-agent-commissioning"]
+description = "Compile STM32/ESP32 firmware via STM32CubeIDE/PlatformIO MCP with -Wall -Wextra -Werror, verify MISRA-C constraints, flash target hardware, and capture Serial/CAN verification logs."
+
+[[workflows]]
+id = "mechatronics-review"
+title = "6-Lens Parallel Independent Engineering Review"
+category = "Review & Release"
+upstream_owners = ["mechatronics-agent-drafting", "mechatronics-agent-firmware", "mechatronics-agent-pcb"]
+downstream_mandatory = ["mechatronics-bom-release", "mechatronics-agent-chief"]
+description = "Stage the artifact once as a file and spawn up to 6 independent review lenses in parallel (physics-sanity, gdt-printability, emc-power-safety, misra-realtime, iso-fmea-risk, adversarial-examiner requiring >=10 real findings) with canonical JSON/Markdown output and zero padding."
+
+[[workflows]]
+id = "mechatronics-bom-release"
+title = "Final Manufacturing & Release Gate (vX.Y)"
+category = "Review & Release"
+upstream_owners = ["mechatronics-agent-dfm", "mechatronics-review"]
+downstream_mandatory = ["mechatronics-agent-chief"]
+description = "Verify all quality gates (0 ERC/DRC, SF PASS, Print-Ready Drawings + Sheet Card, Signed DFMEA, Priced BOM), package Release_vX.Y (STEP+PDF+DXF+Gerber+BOM+FW+Reports), and route to Viktor (chief) for Final Sign-Off."

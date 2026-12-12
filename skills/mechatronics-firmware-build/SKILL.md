@@ -1,0 +1,15 @@
+---
+name: mechatronics-firmware-build
+description: 'Embedded Build, MISRA Check & Flash Loop (MCP Execution). Compile STM32/ESP32 firmware via STM32CubeIDE/PlatformIO MCP with -Wall -Wextra -Werror, verify MISRA-C constraints, flash target hardware, and capture Serial/CAN verification logs.'
+---
+# Embedded Build, MISRA Check & Flash Loop (`/mechatronics-firmware-build`)
+
+**Category:** `MCP Execution`
+**Mission:** Compile STM32/ESP32 firmware via STM32CubeIDE/PlatformIO MCP with -Wall -Wextra -Werror, verify MISRA-C constraints, flash target hardware, and capture Serial/CAN verification logs.
+
+## Execution Protocol
+1. Resolve customization via `resolve_customization.py --skill "{skill-root}" --project-root "{project-root}"`.
+2. Verify all required upstream artifacts exist from `/mechatronics-agent-firmware`. If an upstream artifact is missing or must be modified, trigger the **Upstream Rollback Guard** and advise re-invoking the owning upstream specialist first.
+3. Execute deterministically using real MCP tools and Python helper scripts (`STRICT_REAL_SOLVE` — zero fabricated outputs).
+4. **Controlled Failure Protocol:** On any tool/MCP/solver/check failure, emit `HALT: <REASON>`, diagnose root cause, present `INCIDENT_FIX_PLAN.md` (wait for user approval), verify the fix, then present `CONTINUATION_PLAN.md` (wait for second user approval) before continuing.
+5. **Mandatory Next-Step Card:** Close every completed run by reporting verified outputs and directing the user to the exact mandatory next step: `/mechatronics-agent-hil`, `/mechatronics-agent-commissioning` (and **Viktor** `/mechatronics-agent-chief` for Final Sign-Off on release).

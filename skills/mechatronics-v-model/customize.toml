@@ -1,0 +1,14 @@
+[workflow]
+id = "mechatronics-v-model"
+title = "V-Model Requirements & RTM Builder"
+category = "Think & Plan"
+activation_steps_prepend = []
+activation_steps_append = []
+persistent_facts = []
+on_complete = ""
+
+[sequence]
+upstream_owners = ["mechatronics-agent-chief"]
+downstream_mandatory = ["mechatronics-agent-standards", "mechatronics-agent-hil"]
+alpha_omega_reviewer = "mechatronics-agent-chief"
+on_failure_protocol = "halt_fix_plan_continuation_plan"

@@ -1,0 +1,21 @@
+# Secrets & local user overrides (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pat
+*.token
+*.user.toml
+_mechatronics/custom/*.user.toml
+
+# Python / Node / OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
