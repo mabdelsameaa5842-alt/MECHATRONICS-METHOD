@@ -1,6 +1,6 @@
 ---
 name: mechatronics-sheet-advisor
-description: 'Standalone Engineering Sheet & Plotter Advisor (Drafting & Reports). Analyze any existing drawing's geometry, view count, smallest text/tolerance, and shop/field environment via sheet_advisor.py to prescribe the optimal ISO sheet size, scale, paper/Tyvek/laminated stock, DPI, and DIN 824 folding.'
+description: "Standalone Engineering Sheet & Plotter Advisor (Drafting & Reports). Analyze any existing drawing's geometry, view count, smallest text/tolerance, and shop/field environment via sheet_advisor.py to prescribe the optimal ISO sheet size, scale, paper/Tyvek/laminated stock, DPI, and DIN 824 folding."
 ---
 # Standalone Engineering Sheet & Plotter Advisor (`/mechatronics-sheet-advisor`)
 
