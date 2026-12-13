@@ -1,15 +1,19 @@
 ---
 name: mechatronics-setup
-description: 'Environment & MCP Project Setup (Think & Plan). Scan installed engineering apps and live MCP servers via detect_mcp_env.py, initialize _mechatronics/config.toml non-destructively without touching custom/ overrides, and report exact readiness.'
+description: 'Environment, Full 10-Domain Toolchain/Alternatives & Experience Mode Setup (Think & Plan). Automatically scan all installed engineering apps, live MCP servers, and cloud/open-source alternatives via detect_mcp_env.py, configure experience_mode (beginner interactive course vs expert), initialize _mechatronics/config.toml + _Learning_Journey/, and report exact readiness.'
 ---
-# Environment & MCP Project Setup (`/mechatronics-setup`)
+# Environment, Toolchain Alternatives & Experience Mode Setup (`/mechatronics-setup`)
 
 **Category:** `Think & Plan`
-**Mission:** Scan installed engineering apps and live MCP servers via detect_mcp_env.py, initialize _mechatronics/config.toml non-destructively without touching custom/ overrides, and report exact readiness.
+**Mission:** Run a complete 10-domain scan of installed engineering software, live MCP servers, and cloud/open-source alternatives via `detect_mcp_env.py scan --markdown`, ask the user for `experience_mode` (`beginner` interactive course vs `expert`), and initialize `_mechatronics/config.toml`, `_Learning_Journey/`, and `_mechatronics/RAG_INDEX.md` non-destructively.
 
 ## Execution Protocol
 1. Resolve customization via `resolve_customization.py --skill "{skill-root}" --project-root "{project-root}"`.
-2. Verify all required upstream artifacts exist from User Request. If an upstream artifact is missing or must be modified, trigger the **Upstream Rollback Guard** and advise re-invoking the owning upstream specialist first.
-3. Execute deterministically using real MCP tools and Python helper scripts (`STRICT_REAL_SOLVE` — zero fabricated outputs).
-4. **Controlled Failure Protocol:** On any tool/MCP/solver/check failure, emit `HALT: <REASON>`, diagnose root cause, present `INCIDENT_FIX_PLAN.md` (wait for user approval), verify the fix, then present `CONTINUATION_PLAN.md` (wait for second user approval) before continuing.
-5. **Mandatory Next-Step Card:** Close every completed run by reporting verified outputs and directing the user to the exact mandatory next step: `/mechatronics-agent-chief` (and **Viktor** `/mechatronics-agent-chief` for Final Sign-Off on release).
+2. Run `python "{skill-root}/../mechatronics/scripts/detect_mcp_env.py" scan --markdown` and display the complete 10-domain table (Detected Local Apps + Live MCP Servers + Cloud/Open-Source Alternatives).
+3. Ask the user to confirm:
+   - **Visible Project Path** (never `.gemini/antigravity/scratch` or `AppData`),
+   - **Experience Mode:** `🎓 beginner` (Interactive Course Mode — every step explained like a course and saved in `_Learning_Journey/`) vs `⚡ expert` (Direct Engineering),
+   - **Tool Alternatives** for any domain not installed locally.
+4. Run `setup.py --project-root "{project-root}" --experience-mode <beginner|expert>` (or `--set-mode <beginner|expert>` to switch an existing project).
+5. **Controlled Failure Protocol:** On any tool/MCP/solver/check failure, emit `HALT: <REASON>`, diagnose root cause, present `INCIDENT_FIX_PLAN.md` (wait for user approval), verify the fix, then present `CONTINUATION_PLAN.md` (wait for second user approval) before continuing.
+6. **Mandatory Next-Step Card:** Close by reporting verified readiness and directing the user to `/mechatronics-agent-chief` (**Viktor**) — applying `references/beginner_course_mode.md` if `experience_mode = "beginner"`.

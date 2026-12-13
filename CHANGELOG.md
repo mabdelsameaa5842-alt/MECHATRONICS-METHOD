@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0] - 2026-12-13
+### Added
+- **Full 10-Domain Tool, MCP & Alternatives Scanner (`detect_mcp_env.py v2.2.0`):** Automatically runs on Turn 1 of `/mechatronics` and `/mechatronics-setup` to detect local Desktop apps (SOLIDWORKS, Ansys Workbench/Fluent/Discovery, MATLAB, KiCad, FreeCAD, LTspice, VS Code STM32CubeIDE extensions, PlatformIO, Visual Studio/.NET, ArtCraft), live MCP servers, and Cloud/Open-Source alternatives for every domain.
+- **Dual Experience Mode (`beginner` Interactive Course vs `expert`):** Added `[user_experience]` to `_mechatronics/config.toml`, `references/beginner_course_mode.md` (6-part Course Lesson protocol across all 25 agents & 15 workflows), auto-created `_Learning_Journey/` folder, and instant mode switching via `setup.py --set-mode beginner|expert`.
+### Fixed
+- Fixed Python 3.12 `SyntaxWarning` in `setup.py` `FORBIDDEN_SEGMENTS` using raw string literal.
+
 ## [2.1.0] - 2026-12-13
 ### Added
 - **Hard Hidden-Path Guard (`FORBID_HIDDEN_PATHS`) in `setup.py`:** Automatically blocks creating projects inside `.gemini`, `AppData`, or `scratch` folders with `HALT: FORBIDDEN_HIDDEN_PATH`.

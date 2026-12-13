@@ -14,3 +14,9 @@ description: "Executive PDF & Animated Presentation Pack Builder (Drafting & Rep
 4. Register all outputs in `_mechatronics/artifact_index.json` and run `storage_guard.py`.
 5. On any rendering/tool failure, execute `HALT -> INCIDENT_FIX_PLAN.md (Proceed) -> CONTINUATION_PLAN.md (Proceed)`.
 6. Close with the **Mandatory Next-Step Card** handing off to **Viktor** (`/mechatronics-agent-chief`) for Final Sign-Off.
+
+## Adaptive Experience Mode (v2.2.0 — Beginner Interactive Course vs Expert)
+- Check `[user_experience].experience_mode` in `_mechatronics/config.toml` (default: ask on project start via `/mechatronics-setup`).
+- **When `experience_mode = "beginner"` (No-Experience / Interactive Course Mode):** Follow `../mechatronics/references/beginner_course_mode.md` on EVERY step: (1) Lesson Card & Big Picture, (2) Thinking Out Loud & Why This Choice vs Alternatives, (3) Plain-Language Glossary, (4) Step-by-Step Guided Execution, (5) Save Lesson to `_Learning_Journey/Lesson_XX_<Stage>.md` & register via `artifact_index.py`, and (6) Interactive Checkpoint before advancing.
+- **When `experience_mode = "expert"`:** Deliver concise, quantitative direct engineering execution.
+- Support instant switching anytime via `setup.py --project-root "{project-root}" --set-mode beginner|expert`.

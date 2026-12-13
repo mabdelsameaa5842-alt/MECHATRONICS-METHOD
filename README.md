@@ -120,3 +120,7 @@ flowchart LR
 ## Security & License
 - **100% Local & Private:** Zero telemetry, zero hardcoded paths, CI-validated against secret leaks. See [`SECURITY.md`](SECURITY.md).
 - **License:** MIT — see [`LICENSE`](LICENSE).
+
+## Dual Experience Mode & Full 10-Domain Scanner (`v2.2.0`)
+- **Automatic Turn-1 Readiness & Alternatives Scan:** Every activation runs `detect_mcp_env.py scan --markdown` across 10 engineering domains (Desktop Apps + Live MCP Servers + Cloud/Open-Source Alternatives).
+- **Beginner Interactive Course Mode (`experience_mode = "beginner"`):** Transforms every engineering step across all 25 specialists & 15 workflows into a guided 6-part course lesson saved automatically in `_Learning_Journey/` and indexed in Live RAG (`_mechatronics/RAG_INDEX.md`). Switch anytime with `setup.py --set-mode beginner|expert`.
