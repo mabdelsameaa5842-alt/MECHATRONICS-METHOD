@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.1.0] - 2026-12-13
+### Added
+- **Hard Hidden-Path Guard (`FORBID_HIDDEN_PATHS`) in `setup.py`:** Automatically blocks creating projects inside `.gemini`, `AppData`, or `scratch` folders with `HALT: FORBIDDEN_HIDDEN_PATH`.
+- **Dual Deliverables = Live RAG (`_mechatronics/RAG_INDEX.md` + `artifact_index.py --scan` + `GLOBAL_RAG_REGISTRY.json`):** Every deliverable written by any of the 25 agents is simultaneously a clean file and an indexed RAG entry searchable across projects via `knowledge.py --rag`.
+
 ## [2.0.0] - 2026-12-13
 ### Added
 - **Agent #25 (`Julian` — `/mechatronics-agent-publisher`):** 50-Year Corporate & Institutional Publications Master & Mentor for all 24 agents — converts CAD/PCB/Simulink/FEA files into 300-600 DPI visual assets and embeds them into branded Executive PDFs and animated PPTX/HTML presentations.

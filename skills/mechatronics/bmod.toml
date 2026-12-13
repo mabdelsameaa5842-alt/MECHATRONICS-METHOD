@@ -1,7 +1,7 @@
 [module]
 code = "mechatronics"
 name = "MECHATRONICS-METHOD"
-version = "2.0.0"
+version = "2.1.0"
 description = "Universal Multi-Agent Engineering OS for Mechatronics, Robotics, Industrial Automation, Automotive/EV, and Formula Student — 25 Specialists (incl. Julian Executive Publications), 15 Workflows, File-First Delivery, Unified 3-Layer RAG & Storage Guard, Print-Ready Sheet Advisor, Real-Solver MCP Contracts, and 800-Expert Knowledge Canon."
 license = "MIT"
 repository = "https://github.com/mabdelsameaa5842-alt/MECHATRONICS-METHOD"

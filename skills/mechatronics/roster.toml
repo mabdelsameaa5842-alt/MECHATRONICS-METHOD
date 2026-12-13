@@ -1,5 +1,5 @@
 # Canonical 24-Agent Sequence Roster for MECHATRONICS-METHOD
-version = "2.0.0"
+version = "2.1.0"
 alpha_omega_reviewer = "mechatronics-agent-chief"
 
 [[agents]]

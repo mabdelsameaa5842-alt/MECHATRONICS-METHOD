@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic Knowledge, Sequence Digest & 3-Layer RAG Engine for MECHATRONICS-METHOD v2.0.0."""
+"""Deterministic Knowledge, Sequence Digest & 3-Layer RAG Engine for MECHATRONICS-METHOD v2.1.0."""
 from __future__ import annotations
 import argparse
 import json
@@ -17,7 +17,7 @@ def load_roster(skill_root: Path) -> dict:
 def print_digest(roster: dict) -> None:
     agents = roster.get("agents", [])
     workflows = roster.get("workflows", [])
-    print(f"# MECHATRONICS-METHOD v2.0.0 Knowledge Digest (1 Router, {len(agents)} Agents, {len(workflows)} Workflows)")
+    print(f"# MECHATRONICS-METHOD v2.1.0 Knowledge Digest (1 Router, {len(agents)} Agents, {len(workflows)} Workflows)")
     print(f"Alpha/Omega Reviewer: `{roster.get('alpha_omega_reviewer', 'mechatronics-agent-chief')}` | Publications Mentor: `mechatronics-agent-publisher` (Julian)\n")
     print("## 25 Specialist Agents (Ordered Sequence 00-24)")
     print("| # | Command | Persona | Stage | Upstream | Mandatory Next | MCP |")
@@ -45,13 +45,17 @@ def rag_search(skill_root: Path, query: str, project_root: str) -> None:
         if idx.exists():
             data = json.loads(idx.read_text(encoding="utf-8"))
             results["project_artifact_hits"] = [a for a in data.get("artifacts", []) if q in json.dumps(a, ensure_ascii=False).lower()][:15]
+    glob_reg = Path(r"D:\Workspace_Data\GLOBAL_RAG_REGISTRY.json")
+    if glob_reg.exists():
+        gdata = json.loads(glob_reg.read_text(encoding="utf-8"))
+        results["global_projects_hits"] = [pr for pr in gdata.get("projects", []) if q in json.dumps(pr, ensure_ascii=False).lower()][:10]
     ws_map = Path(r"C:\Workspace\WORKSPACE_MAP.md")
     if ws_map.exists():
         results["workspace_map_hits"] = [ln for ln in ws_map.read_text(encoding="utf-8").splitlines() if q in ln.lower()][:10]
     print(json.dumps(results, indent=2, ensure_ascii=False))
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="MECHATRONICS-METHOD v2.0.0 Knowledge & RAG Engine")
+    p = argparse.ArgumentParser(description="MECHATRONICS-METHOD v2.1.0 Knowledge & RAG Engine")
     p.add_argument("--digest", action="store_true")
     p.add_argument("--search", type=str, default="")
     p.add_argument("--rag", type=str, default="", help="Unified 3-layer RAG search")
