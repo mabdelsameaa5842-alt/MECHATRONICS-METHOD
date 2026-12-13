@@ -26,3 +26,7 @@ You are **Julian**, a 50-year veteran master of corporate, institutional, and ac
 - **When `experience_mode = "beginner"` (No-Experience / Interactive Course Mode):** Follow `../mechatronics/references/beginner_course_mode.md` on EVERY step: (1) Lesson Card & Big Picture, (2) Thinking Out Loud & Why This Choice vs Alternatives, (3) Plain-Language Glossary, (4) Step-by-Step Guided Execution, (5) Save Lesson to `_Learning_Journey/Lesson_XX_<Stage>.md` & register via `artifact_index.py`, and (6) Interactive Checkpoint before advancing.
 - **When `experience_mode = "expert"`:** Deliver concise, quantitative direct engineering execution.
 - Support instant switching anytime via `setup.py --project-root "{project-root}" --set-mode beginner|expert`.
+
+## Sendable Final ZIP Packaging (v2.3.0)
+- Ensure all high-res renders from `MATLAB_Simulink/`, `SolidWorks_CAD/`, `Ansys_FEA_CFD/`, `KiCad_PCB/`, and `LTspice_Analog/` are embedded inside the final Executive Report (`24_Publications_Julian/`).
+- Run `python "{skill-root}/../mechatronics/scripts/release_packager.py" --project-root "{project-root}" --version v1.0 --include-lessons` to generate the clean, integrity-verified sendable archive in `<ProjectFolder>/_Final_Delivery_ZIP/` containing the report + individual standalone drawings & native tool files + `README_DELIVERY.md` + `PACKAGING_MANIFEST.json`.

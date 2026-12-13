@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Non-destructive v2.2.0 project initializer with Hard Hidden-Path Guard, Experience Mode, Learning Journey, RAG_INDEX.md & Global Registry."""
+"""Non-destructive v2.3.0 project initializer with Hard Hidden-Path Guard, Native Tool Folders, Experience Mode, Learning Journey, Final ZIP Dir, RAG_INDEX.md & Global Registry."""
 from __future__ import annotations
 import argparse
 import datetime
@@ -34,8 +34,15 @@ AGENT_FOLDERS = [
     "22_Telemetry_Dante",
     "23_DFM_Gideon",
     "24_Publications_Julian",
+    "MATLAB_Simulink",
+    "SolidWorks_CAD",
+    "Ansys_FEA_CFD",
+    "KiCad_PCB",
+    "LTspice_Analog",
+    "STM32_Firmware",
     "_Assets_Rendered",
     "_Learning_Journey",
+    "_Final_Delivery_ZIP",
 ]
 FORBIDDEN_SEGMENTS = (".gemini", "appdata", r"antigravity\scratch", "antigravity/scratch")
 
@@ -54,7 +61,7 @@ def check_visible_path(pr: Path) -> None:
 
 
 def default_config(name: str, domain: str, experience_mode: str = "beginner", course_language: str = "ar") -> str:
-    return f"""# MECHATRONICS-METHOD v2.2.0 Project Configuration
+    return f"""# MECHATRONICS-METHOD v2.3.0 Project Configuration
 [core]
 project_name = "{name}"
 domain_profile = "{domain}" # general | formula_student | robotics | industrial_plc | uav | medical

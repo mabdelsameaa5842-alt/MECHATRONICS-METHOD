@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Deterministic Sendable Release ZIP Packager for MECHATRONICS-METHOD v2.3.0.
+
+Packages the Executive Report (with embedded high-res renders), standalone print-ready drawings,
+and individual native engineering files (MATLAB/Simulink, SolidWorks/CAD, Ansys FEA/CFD,
+KiCad PCB, LTspice Analog, STM32 Firmware, BOM/Safety) into a clean, sendable ZIP archive
+inside <ProjectRoot>/_Final_Delivery_ZIP/<ProjectName>_Release_<version>.zip.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import hashlib
+import json
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+EXCLUDED_DIRS = {
+    "__pycache__", ".git", ".pio", "node_modules", ".vs", "bin", "obj",
+    "debug", "release", ".venv", "venv", "backup", "_final_delivery_zip",
+}
+EXCLUDED_SUFFIXES = {".tmp", ".bak", ".log", ".lock", ".lck", ".pyc", ".pyo", ".o", ".d", ".elf"}
+HEAVY_SOLVER_SUFFIXES = {".rst", ".rth", ".full", ".esav", ".emat", ".db", ".dbb", ".mode", ".sub"}
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _should_skip(path: Path, include_heavy: bool) -> bool:
+    if path.name.startswith("~$") or path.name.startswith("."):
+        return True
+    for part in path.parts:
+        if part.lower() in EXCLUDED_DIRS:
+            return True
+    suf = path.suffix.lower()
+    if suf in EXCLUDED_SUFFIXES:
+        return True
+    if not include_heavy and suf in HEAVY_SOLVER_SUFFIXES:
+        return True
+    return False
+
+
+def _collect_sources(pr: Path, include_lessons: bool) -> list[tuple[str, list[Path]]]:
+    buckets: list[tuple[str, list[Path]]] = [
+        ("01_Executive_Report", [pr / "24_Publications_Julian", pr / "_Assets_Rendered"]),
+        ("02_Drawings_PrintReady", [pr / "16_Drafting_Arthur"]),
+        ("03_MATLAB_Simulink", [pr / "MATLAB_Simulink", pr / "04_Dynamics_Henrik", pr / "05_Control_Clara"]),
+        ("04_SolidWorks_CAD", [pr / "SolidWorks_CAD", pr / "13_CAD_Lukas", pr / "03_Chassis_Marco"]),
+        ("05_Ansys_FEA_CFD", [pr / "Ansys_FEA_CFD", pr / "14_FEA_Dieter", pr / "15_CFD_Freya"]),
+        ("06_ECAD_PCB_SPICE", [pr / "KiCad_PCB", pr / "LTspice_Analog", pr / "10_Power_Nikola", pr / "11_PCB_Maya", pr / "12_Harness_Celine"]),
+        ("07_Firmware_Code", [pr / "STM32_Firmware", pr / "17_Firmware_Kael", pr / "18_PLC_Bruno"]),
+        ("08_BOM_Safety_Standards", [pr / "00_Chief_Viktor", pr / "01_Research_Elena", pr / "02_Standards_Marcus", pr / "19_HIL_Owen", pr / "20_Safety_Iris", pr / "23_DFM_Gideon"]),
+    ]
+    if include_lessons:
+        buckets.append(("09_Learning_Journey", [pr / "_Learning_Journey"]))
+    return buckets
+
+
+def _build_readme(project_name: str, version: str, manifest_entries: list[dict]) -> str:
+    by_bucket: dict[str, int] = {}
+    for e in manifest_entries:
+        b = e["zip_path"].split("/")[0]
+        by_bucket[b] = by_bucket.get(b, 0) + 1
+
+    lines = [
+        f"# {project_name} — Final Engineering Release Package (`{version}`)",
+        "",
+        f"- **Packaged At (UTC):** {datetime.datetime.now(datetime.timezone.utc).isoformat()}",
+        f"- **Total Files Bundled:** {len(manifest_entries)}",
+        "- **Standard:** MECHATRONICS-METHOD v2.3.0 (Native Multi-Tool Deliverables + Embedded-Visual Executive Report)",
+        "",
+        "## Package Contents & How to Open Each Folder",
+        "",
+        "| Folder in ZIP | Files | Contents & Recommended Software |",
+        "| :--- | :---: | :--- |",
+        f"| `01_Executive_Report/` | {by_bucket.get('01_Executive_Report', 0)} | Final Engineering Report (PDF/MD) & Presentation Deck with embedded high-res renders (300-600 DPI PNG) |",
+        f"| `02_Drawings_PrintReady/` | {by_bucket.get('02_Drawings_PrintReady', 0)} | Standalone 600 DPI Vector PDF + DXF production drawings + ISO Sheet Advisor Card |",
+        f"| `03_MATLAB_Simulink/` | {by_bucket.get('03_MATLAB_Simulink', 0)} | Native `.m` / `.slx` / `.mlx` / `.mat` scripts & plots — open in **MATLAB / Simulink** (or MATLAB Online) |",
+        f"| `04_SolidWorks_CAD/` | {by_bucket.get('04_SolidWorks_CAD', 0)} | Native `.SLDPRT` / `.SLDASM` / `.SLDDRW` + neutral `.STEP` / `.DXF` / `.STL` — open in **SOLIDWORKS** or **FreeCAD** |",
+        f"| `05_Ansys_FEA_CFD/` | {by_bucket.get('05_Ansys_FEA_CFD', 0)} | Native `.wbpj` / `.wbpz` / PyMechanical / PyFluent scripts & contours — open in **Ansys Workbench / Fluent** |",
+        f"| `06_ECAD_PCB_SPICE/` | {by_bucket.get('06_ECAD_PCB_SPICE', 0)} | Native **KiCad** schematics/PCBs/Gerbers + **LTspice** `.asc` / `.cir` analog circuits |",
+        f"| `07_Firmware_Code/` | {by_bucket.get('07_Firmware_Code', 0)} | Clean embedded C/C++ firmware (`STM32CubeIDE` / `VS Code` / `PlatformIO`, build bloat excluded) |",
+        f"| `08_BOM_Safety_Standards/` | {by_bucket.get('08_BOM_Safety_Standards', 0)} | Architecture ICDs, Standards compliance, DFMEA, RTM, and Master BOM |",
+        f"| `09_Learning_Journey/` | {by_bucket.get('09_Learning_Journey', 0)} | Step-by-step course lessons (included when `--include-lessons` is enabled) |",
+        "",
+        "> Verify integrity anytime against `PACKAGING_MANIFEST.json` (SHA-256 checksums included for every file).",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def package_project(
+    pr: Path,
+    version: str,
+    include_lessons: bool,
+    include_heavy: bool,
+    register_rag: bool,
+) -> dict:
+    pr = pr.resolve()
+    project_name = pr.name
+    out_dir = pr / "_Final_Delivery_ZIP"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    safe_ver = version.strip().replace(" ", "_")
+    zip_name = f"{project_name}_Release_{safe_ver}.zip"
+    zip_path = out_dir / zip_name
+    manifest_path = out_dir / f"PACKAGING_MANIFEST_{safe_ver}.json"
+
+    entries: list[dict] = []
+    seen_zip_paths: set[str] = set()
+
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for bucket_name, src_dirs in _collect_sources(pr, include_lessons):
+            for sdir in src_dirs:
+                if not sdir.exists() or not sdir.is_dir():
+                    continue
+                for f in sorted(sdir.rglob("*")):
+                    if not f.is_file() or _should_skip(f, include_heavy):
+                        continue
+                    rel_from_sdir = f.relative_to(sdir).as_posix()
+                    # Prefix with source folder name only when multiple source folders feed the same bucket
+                    if len(src_dirs) > 1:
+                        arc_path = f"{bucket_name}/{sdir.name}/{rel_from_sdir}"
+                    else:
+                        arc_path = f"{bucket_name}/{rel_from_sdir}"
+                    if arc_path in seen_zip_paths:
+                        continue
+                    seen_zip_paths.add(arc_path)
+                    zf.write(f, arcname=arc_path)
+                    entries.append({
+                        "zip_path": arc_path,
+                        "source_rel": f.relative_to(pr).as_posix(),
+                        "size_bytes": f.stat().st_size,
+                        "sha256": _sha256(f),
+                    })
+
+        manifest_data = {
+            "version": "2.3.0",
+            "project_name": project_name,
+            "release_version": safe_ver,
+            "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "zip_file": zip_name,
+            "file_count": len(entries),
+            "include_lessons": include_lessons,
+            "include_heavy_solver_files": include_heavy,
+            "files": entries,
+        }
+        readme_text = _build_readme(project_name, safe_ver, entries)
+        manifest_text = json.dumps(manifest_data, indent=2, ensure_ascii=False)
+
+        zf.writestr("README_DELIVERY.md", readme_text.encode("utf-8"))
+        zf.writestr("PACKAGING_MANIFEST.json", manifest_text.encode("utf-8"))
+
+    manifest_path.write_text(manifest_text, encoding="utf-8")
+
+    # Verify ZIP archive integrity immediately
+    with zipfile.ZipFile(zip_path, "r") as zf_check:
+        bad = zf_check.testzip()
+        if bad is not None:
+            raise RuntimeError(f"ZIP integrity check failed on member: {bad}")
+
+    if register_rag:
+        idx_script = Path(__file__).resolve().parent / "artifact_index.py"
+        if idx_script.exists():
+            subprocess.run(
+                [
+                    sys.executable, str(idx_script),
+                    "--project-root", str(pr),
+                    "--add", f"_Final_Delivery_ZIP/{zip_name}",
+                    "--agent", "mechatronics-agent-publisher",
+                    "--status", "final",
+                    "--title", f"Final Sendable Release Package ({safe_ver})",
+                    "--tags", f"release-zip,{safe_ver},matlab,solidworks,ansys,report",
+                ],
+                check=False,
+                capture_output=True,
+            )
+
+    return {
+        "status": "packaged_verified",
+        "zip_path": str(zip_path),
+        "manifest_path": str(manifest_path),
+        "zip_size_kb": round(zip_path.stat().st_size / 1024, 2),
+        "files_bundled": len(entries),
+        "integrity_check": "PASS",
+    }
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description="Build a clean sendable engineering ZIP package (MECHATRONICS v2.3.0)")
+    p.add_argument("--project-root", required=True, help="Visible project root directory")
+    p.add_argument("--version", default="v1.0", help="Release version tag (e.g., v1.0, v1.1)")
+    p.add_argument("--include-lessons", action="store_true", help="Include _Learning_Journey lessons in the ZIP")
+    p.add_argument("--include-heavy", action="store_true", help="Include heavy solver result binaries (.rst/.rth/.db)")
+    p.add_argument("--no-register", action="store_true", help="Skip registering the ZIP in artifact_index.json")
+    args = p.parse_args()
+
+    res = package_project(
+        pr=Path(args.project_root),
+        version=args.version,
+        include_lessons=args.include_lessons,
+        include_heavy=args.include_heavy,
+        register_rag=not args.no_register,
+    )
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

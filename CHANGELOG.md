@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.3.0] - 2026-12-13
+### Added
+- **Dedicated Native Multi-Tool Folders (`setup.py v2.3.0`):** Automatically creates `MATLAB_Simulink/`, `SolidWorks_CAD/`, `Ansys_FEA_CFD/`, `KiCad_PCB/`, `LTspice_Analog/`, `STM32_Firmware/`, and `_Final_Delivery_ZIP/` alongside the 25 numbered specialist folders.
+- **Deterministic Sendable ZIP Packager (`release_packager.py`):** Compresses the Executive Report (with embedded high-res renders) + individual standalone print-ready drawings + native tool files + `README_DELIVERY.md` + SHA-256 `PACKAGING_MANIFEST.json` into `_Final_Delivery_ZIP/<ProjectName>_Release_vX.Y.zip`, excluding build bloat and auto-registering in Live RAG.
+
 ## [2.2.0] - 2026-12-13
 ### Added
 - **Full 10-Domain Tool, MCP & Alternatives Scanner (`detect_mcp_env.py v2.2.0`):** Automatically runs on Turn 1 of `/mechatronics` and `/mechatronics-setup` to detect local Desktop apps (SOLIDWORKS, Ansys Workbench/Fluent/Discovery, MATLAB, KiCad, FreeCAD, LTspice, VS Code STM32CubeIDE extensions, PlatformIO, Visual Studio/.NET, ArtCraft), live MCP servers, and Cloud/Open-Source alternatives for every domain.
