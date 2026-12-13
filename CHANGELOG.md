@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.0] - 2026-12-13
+### Added
+- **Agent #25 (`Julian` — `/mechatronics-agent-publisher`):** 50-Year Corporate & Institutional Publications Master & Mentor for all 24 agents — converts CAD/PCB/Simulink/FEA files into 300-600 DPI visual assets and embeds them into branded Executive PDFs and animated PPTX/HTML presentations.
+- **Workflow #15 (`/mechatronics-publish-pack`):** Automated visual rendering + Executive PDF + Animated Deck builder.
+- **File-First Delivery Architecture:** Viktor asks Project Name & Location on kickoff, creating 25 numbered agent folders (`00_Chief_Viktor/` .. `24_Publications_Julian/`) + `_Assets_Rendered/` + live `_mechatronics/artifact_index.json` (`artifact_index.py`).
+- **Unified 3-Layer RAG (`knowledge.py --rag`):** Searches across the 800-Expert Canon, workspace map, and project `artifact_index.json`.
+- **Execution Mode Selection (`[execution_modes]`):** Choose Desktop (`MATLAB`, `SolidWorks`, `Ansys`), Chrome Cloud (`MATLAB Online`, `Onshape`), or Open-Source (`FreeCAD`, `CalculiX`, `Python`).
+- **Storage Guard (`storage_guard.py`):** Permanent disk-space hygiene monitor + YAML frontmatter check in `validate_manifests.py`.
+
 ## [1.0.0] - 2026-12-12
 ### Added
 - Initial public release of **MECHATRONICS-METHOD**: Universal Multi-Agent Engineering OS for Mechatronics, Robotics, Industrial Automation, Automotive/EV, and Formula Student (FSAE).

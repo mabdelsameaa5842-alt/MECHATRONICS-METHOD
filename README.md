@@ -2,7 +2,7 @@
 
 **Universal Multi-Agent Engineering Operating System for Mechatronics, Robotics, Industrial Automation, Automotive/EV, and Formula Student (FSAE).**
 
-> 24 Sequence-Aware Specialist Engineers • 14 Engineering Workflows • Print-Ready 2D Drawing & Sheet Advisor (`ISO 5457 / ASME Y14.5 / DIN 824`) • Real-Solver MCP Contracts (`MATLAB`, `SolidWorks`, `FreeCAD`, `Ansys`, `KiCad`, `LTspice`, `STM32/PlatformIO`) • 800-Expert Knowledge Canon • 100% Local & Zero Telemetry.
+> 25 Sequence-Aware Specialist Engineers (incl. Julian Executive Publications) • 15 Engineering Workflows • File-First Delivery • Unified 3-Layer RAG • Storage Guard • Print-Ready 2D Drawing & Sheet Advisor (`ISO 5457 / ASME Y14.5 / DIN 824`) • Real-Solver MCP Contracts (`MATLAB`, `SolidWorks`, `FreeCAD`, `Ansys`, `KiCad`, `LTspice`, `STM32/PlatformIO`) • 800-Expert Knowledge Canon • 100% Local & Zero Telemetry.
 
 ---
 
@@ -59,7 +59,7 @@ flowchart LR
 | `/mechatronics help` | Displays the complete 24-Agent + 14-Workflow map and live MCP status |
 | `/mechatronics-setup` | Initializes `_mechatronics/config.toml` and scans installed engineering CLIs & MCPs |
 
-### 2. The 24 Specialist Engineering Agents (`00`–`23`)
+### 2. The 25 Specialist Engineering Agents (`00`–`24`)
 | # | Command | Persona | Specialty | Upstream | Mandatory Next | Bound MCP / Tools |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
 | `00` | `/mechatronics-agent-chief` | 🏗️ **Viktor** | Chief Mechatronics Systems Architect | user | mechatronics-agent-research, mechatronics-agent-standards | WORKSPACE_MAP, all |
@@ -85,9 +85,10 @@ flowchart LR
 | `20` | `/mechatronics-agent-safety` | 🛡️ **Iris** | Functional Safety, FMEA & Risk Assessment | mechatronics-agent-standards, mechatronics-agent-fea, mechatronics-agent-hil, mechatronics-agent-powertrain | mechatronics-agent-commissioning, mechatronics-agent-chief | kicad, stm32 |
 | `21` | `/mechatronics-agent-commissioning` | 🔧 **Toby** | Hardware Bring-Up, Bench Debug & Field Commissioning | mechatronics-agent-pcb, mechatronics-agent-harness, mechatronics-agent-firmware, mechatronics-agent-safety | mechatronics-agent-telemetry, mechatronics-agent-hil | stm32, platformio |
 | `22` | `/mechatronics-agent-telemetry` | 📊 **Dante** | Telemetry, Lap-Time Sim & Race/Field Data Analytics | mechatronics-agent-commissioning, mechatronics-agent-firmware | mechatronics-agent-control, mechatronics-agent-dfm | matlab, python |
+| `24` | `/mechatronics-agent-publisher` | 🎨 **Julian** | Executive Publications, Visual Renders & Animated Decks (50-Yr Mentor) | dfm, drafting, chief | publish-pack, chief | cad_cad, pdfcraft, deckcraft |
 | `23` | `/mechatronics-agent-dfm` | 📦 **Gideon** | DFMA, COTS Sourcing, BOM & Technical Reports | mechatronics-agent-cad, mechatronics-agent-drafting, mechatronics-agent-pcb, mechatronics-agent-telemetry | mechatronics-bom-release, mechatronics-agent-chief | cad_cad, wordcraft, pdfcraft, gridcraft, deckcraft |
 
-### 3. The 14 Engineering Workflows
+### 3. The 15 Engineering Workflows
 | Category | Command | Title | Purpose |
 | :--- | :--- | :--- | :--- |
 | `Think & Plan` | `/mechatronics-setup` | Environment & MCP Project Setup | Scan installed engineering apps and live MCP servers via detect_mcp_env.py, initialize _mechatronics/config.toml non-destructively without touching custom/ overrides, and report exact readiness. |
@@ -103,6 +104,7 @@ flowchart LR
 | `MCP Execution` | `/mechatronics-thermal-audit` | Structural Vibration & Thermal FEA Audit | Import 3D STEP and calculated power losses into PyMechanical/CalculiX via MCP to verify Safety Factor, 1st modal frequency > 2x excitation, and T_max within component ratings. |
 | `MCP Execution` | `/mechatronics-firmware-build` | Embedded Build, MISRA Check & Flash Loop | Compile STM32/ESP32 firmware via STM32CubeIDE/PlatformIO MCP with -Wall -Wextra -Werror, verify MISRA-C constraints, flash target hardware, and capture Serial/CAN verification logs. |
 | `Review & Release` | `/mechatronics-review` | 6-Lens Parallel Independent Engineering Review | Stage the artifact once as a file and spawn up to 6 independent review lenses in parallel (physics-sanity, gdt-printability, emc-power-safety, misra-realtime, iso-fmea-risk, adversarial-examiner requiring >=10 real findings) with canonical JSON/Markdown output and zero padding. |
+| `Drafting & Reports` | `/mechatronics-publish-pack` | Executive PDF & Animated Presentation Pack Builder | Converts CAD/PCB/Simulink/FEA to 300-600 DPI images & builds branded PDFs + animated PPTX/HTML decks |
 | `Review & Release` | `/mechatronics-bom-release` | Final Manufacturing & Release Gate (vX.Y) | Verify all quality gates (0 ERC/DRC, SF PASS, Print-Ready Drawings + Sheet Card, Signed DFMEA, Priced BOM), package Release_vX.Y (STEP+PDF+DXF+Gerber+BOM+FW+Reports), and route to Viktor (chief) for Final Sign-Off. |
 
 ---

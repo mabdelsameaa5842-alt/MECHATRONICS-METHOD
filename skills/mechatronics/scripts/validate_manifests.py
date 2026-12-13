@@ -40,6 +40,17 @@ def main() -> None:
         sdir = skills_dir / sk
         if not (sdir / "SKILL.md").exists():
             errors.append(f"Missing SKILL.md in {sk}")
+        else:
+            sk_txt = (sdir / "SKILL.md").read_text(encoding="utf-8")
+            fm = re.match(r"^---\s*\n(.*?)\n---", sk_txt, flags=re.S)
+            if not fm:
+                errors.append(f"Missing YAML frontmatter in {sk}/SKILL.md")
+            else:
+                for ln in fm.group(1).splitlines():
+                    if ln.startswith("description:"):
+                        val = ln.split(":", 1)[1].strip()
+                        if val.startswith("'") and val.endswith("'") and "'" in val[1:-1]:
+                            errors.append(f"YAML quote error in {sk}/SKILL.md: unescaped apostrophe inside single quotes")
         if not (sdir / "customize.toml").exists():
             errors.append(f"Missing customize.toml in {sk}")
         else:

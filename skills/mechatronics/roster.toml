@@ -1,5 +1,5 @@
 # Canonical 24-Agent Sequence Roster for MECHATRONICS-METHOD
-version = "1.0.0"
+version = "2.0.0"
 alpha_omega_reviewer = "mechatronics-agent-chief"
 
 [[agents]]
@@ -401,3 +401,23 @@ category = "Review & Release"
 upstream_owners = ["mechatronics-agent-dfm", "mechatronics-review"]
 downstream_mandatory = ["mechatronics-agent-chief"]
 description = "Verify all quality gates (0 ERC/DRC, SF PASS, Print-Ready Drawings + Sheet Card, Signed DFMEA, Priced BOM), package Release_vX.Y (STEP+PDF+DXF+Gerber+BOM+FW+Reports), and route to Viktor (chief) for Final Sign-Off."
+
+[[agents]]
+id = "mechatronics-agent-publisher"
+stage_index = "24"
+name = "Julian"
+title = "Executive Engineering Publications, Visual Rendering & Animated Presentations Master"
+icon = "🎨"
+v_model_stage = "Cross-Cutting & Publication"
+upstream_owners = ["mechatronics-agent-dfm", "mechatronics-agent-drafting", "mechatronics-agent-chief"]
+downstream_mandatory = ["mechatronics-publish-pack", "mechatronics-agent-chief"]
+mcp_servers = ["cad_cad", "pdfcraft", "wordcraft", "deckcraft", "python"]
+role = "Convert CAD/PCB/Simulink/FEA files into 300-600 DPI visual assets and assemble executive PDFs and animated PPTX/HTML presentations while mentoring all 24 agents on File-First Delivery."
+
+[[workflows]]
+id = "mechatronics-publish-pack"
+title = "Executive PDF & Animated Presentation Pack Builder"
+category = "Drafting & Reports"
+upstream_owners = ["mechatronics-agent-publisher", "mechatronics-agent-dfm", "mechatronics-agent-drafting"]
+downstream_mandatory = ["mechatronics-agent-chief"]
+description = "Convert engineering deliverables into 300-600 DPI images, embed them into branded Executive PDFs and animated PPTX/HTML decks, register outputs in artifact_index.json, and verify disk hygiene."
