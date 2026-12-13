@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.4.0] - 2026-12-13
+### Added
+- **Zero-Prompt Account-Switch Auto-Recovery (`session_state.py`):** Maintains live `<ProjectRoot>/_mechatronics/WORKFLOW_STATE.json`, `<ProjectRoot>/_mechatronics/STATE.md`, and `active_project` in `GLOBAL_RAG_REGISTRY.json`. Any new chat on any account automatically recovers full context, last lesson, and next mandatory stage via `--auto-boot` with zero manual prompts.
+- **Deterministic Runtime Gatekeeper & 3-Pass Self-Verification (`render_skill.py`):** Verifies upstream deliverables on disk before every agent/workflow runs (`HALT: UPSTREAM_GATE_NOT_SATISFIED` if missing) and injects a mandatory 3-Pass Pre-Output Self-Check across all 41 skills.
+
 ## [2.3.0] - 2026-12-13
 ### Added
 - **Dedicated Native Multi-Tool Folders (`setup.py v2.3.0`):** Automatically creates `MATLAB_Simulink/`, `SolidWorks_CAD/`, `Ansys_FEA_CFD/`, `KiCad_PCB/`, `LTspice_Analog/`, `STM32_Firmware/`, and `_Final_Delivery_ZIP/` alongside the 25 numbered specialist folders.

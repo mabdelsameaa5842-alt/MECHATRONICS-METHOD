@@ -24,3 +24,10 @@ description: "Executive PDF & Animated Presentation Pack Builder (Drafting & Rep
 ## Sendable Final ZIP Packaging (v2.3.0)
 - Ensure all high-res renders from `MATLAB_Simulink/`, `SolidWorks_CAD/`, `Ansys_FEA_CFD/`, `KiCad_PCB/`, and `LTspice_Analog/` are embedded inside the final Executive Report (`24_Publications_Julian/`).
 - Run `python "{skill-root}/../mechatronics/scripts/release_packager.py" --project-root "{project-root}" --version v1.0 --include-lessons` to generate the clean, integrity-verified sendable archive in `<ProjectFolder>/_Final_Delivery_ZIP/` containing the report + individual standalone drawings & native tool files + `README_DELIVERY.md` + `PACKAGING_MANIFEST.json`.
+
+## Deterministic Gatekeeper & 3-Pass Self-Verification (v2.4.0)
+- **Pre-Flight Gate (Mandatory):** Run `python "{skill-root}/../mechatronics/scripts/render_skill.py" --project-root "{project-root}" --skill "mechatronics-publish-pack"` before executing. If it emits `HALT: UPSTREAM_GATE_NOT_SATISFIED`, STOP immediately and redirect to the missing upstream owner.
+- **3-Pass Mandatory Self-Check (Before Answering):**
+  1. *Pass 1 (Sequence & Evidence):* Upstream files verified on disk; zero fabricated solver/simulation numbers (`STRICT_REAL_SOLVE`).
+  2. *Pass 2 (Mode & Tool Folders):* Enforced `experience_mode` (`beginner` 6-part course lesson saved in `_Learning_Journey/` vs `expert`) and native tool folders (`MATLAB_Simulink/`, `SolidWorks_CAD/`, `Ansys_FEA_CFD/`, `KiCad_PCB/`, `LTspice_Analog/`, `STM32_Firmware/`).
+  3. *Pass 3 (Zero-Prompt State Save):* Registered all deliverables via `artifact_index.py` AND saved live state via `session_state.py --project-root "{project-root}" --checkpoint --stage "mechatronics-publish-pack" --next-agent "<next-id>"` so any future chat or account resumes automatically without prompts.
