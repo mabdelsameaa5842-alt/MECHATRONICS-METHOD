@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.5.0] - 2026-12-13
+### Added
+- **Pro-Tools-First Hard Lock & Zero Silent Fallback (`render_skill.py --verify-deliverables`, `session_state.py`, `mcp_routing.md`):** Locks Tier 1 Pro Desktop tools (`SOLIDWORKS`, `Ansys Mechanical/Workbench/Fluent`, `MATLAB/Simulink`, `LTspice`, `KiCad`, `STM32`) as mandatory Priority #1. Automatically emits `HALT: PRO_TOOL_BYPASS_DETECTED` (exit code `4`) if an agent silently substitutes `FreeCAD` or analytical `Python` scripts without explicit user approval.
+
 ## [2.4.0] - 2026-12-13
 ### Added
 - **Zero-Prompt Account-Switch Auto-Recovery (`session_state.py`):** Maintains live `<ProjectRoot>/_mechatronics/WORKFLOW_STATE.json`, `<ProjectRoot>/_mechatronics/STATE.md`, and `active_project` in `GLOBAL_RAG_REGISTRY.json`. Any new chat on any account automatically recovers full context, last lesson, and next mandatory stage via `--auto-boot` with zero manual prompts.

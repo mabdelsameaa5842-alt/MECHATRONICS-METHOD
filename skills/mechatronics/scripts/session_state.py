@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Zero-Prompt Auto-Boot & Live Workflow State Machine (MECHATRONICS-METHOD v2.4.0).
+"""Zero-Prompt Auto-Boot, Live Workflow State Machine & Pro-Tool Lock Verifier (MECHATRONICS-METHOD v2.5.0).
 
 Maintains deterministic on-disk state in <ProjectRoot>/_mechatronics/WORKFLOW_STATE.json
 and human-readable <ProjectRoot>/_mechatronics/STATE.md so ANY new chat on ANY account
 automatically resumes the exact active project, stage, lesson, and experience_mode with
-ZERO manual copy-paste prompts.
+ZERO manual copy-paste prompts — while enforcing the Pro-Tools-First Hard Lock.
 """
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import argparse
 import datetime
 import json
 import re
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -22,13 +23,19 @@ def _now_utc() -> str:
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 
-def _read_experience_mode(pr: Path) -> str:
+def _read_config(pr: Path) -> dict[str, Any]:
     cfg = pr / "_mechatronics" / "config.toml"
     if cfg.exists():
-        m = re.search(r'experience_mode\s*=\s*"([^"]+)"', cfg.read_text(encoding="utf-8"))
-        if m:
-            return m.group(1)
-    return "beginner"
+        try:
+            return tomllib.loads(cfg.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
+
+
+def _read_experience_mode(pr: Path) -> str:
+    cfg = _read_config(pr)
+    return cfg.get("user_experience", {}).get("experience_mode", "beginner")
 
 
 def _scan_lessons(pr: Path) -> list[str]:
@@ -47,6 +54,104 @@ def _load_artifacts(pr: Path) -> list[dict[str, Any]]:
         return data.get("artifacts", [])
     except Exception:
         return []
+
+
+def check_pro_tool_lock(pr: Path, skill_filter: str = "") -> dict[str, Any]:
+    """Verify Tier 1 Pro native deliverables exist whenever execution_modes locks a Pro tool."""
+    cfg = _read_config(pr)
+    modes = cfg.get("execution_modes", {})
+    cad_mode = modes.get("cad_mode", "desktop_solidworks")
+    fea_mode = modes.get("fea_cfd_mode", "desktop_ansys")
+    matlab_mode = modes.get("matlab_mode", "desktop")
+
+    rules = [
+        {
+            "domain": "SOLIDWORKS_CAD",
+            "skills": {"mechatronics-agent-cad", "mechatronics-agent-chassis"},
+            "locked": cad_mode == "desktop_solidworks",
+            "folder": pr / "SolidWorks_CAD",
+            "required_exts": {".sldprt", ".sldasm"},
+            "forbidden_only_exts": {".fcstd", ".fcbak", ".py"},
+            "expected_desc": "Native SOLIDWORKS (.SLDPRT / .SLDASM)",
+        },
+        {
+            "domain": "SOLIDWORKS_DRAFTING",
+            "skills": {"mechatronics-agent-drafting", "mechatronics-drawing-pack"},
+            "locked": cad_mode == "desktop_solidworks",
+            "folder": pr / "SolidWorks_CAD",
+            "required_exts": {".slddrw"},
+            "forbidden_only_exts": {".py"},
+            "expected_desc": "Native SOLIDWORKS 2D Drawing (.SLDDRW)",
+        },
+        {
+            "domain": "ANSYS_FEA_CFD",
+            "skills": {"mechatronics-agent-fea", "mechatronics-agent-cfd", "mechatronics-thermal-audit"},
+            "locked": fea_mode == "desktop_ansys",
+            "folder": pr / "Ansys_FEA_CFD",
+            "required_exts": {".wbpj", ".wbpz", ".db", ".rst", ".rth", ".cas.h5", ".dat.h5", ".out", ".trn"},
+            "forbidden_only_exts": {".py"},
+            "expected_desc": "Native Ansys 2025 R2 Project/Solver Output (.wbpj/.wbpz/.db/.rst/.cas.h5/.out/.trn)",
+        },
+        {
+            "domain": "MATLAB_SIMULINK",
+            "skills": {"mechatronics-agent-dynamics", "mechatronics-agent-control", "mechatronics-sim-loop"},
+            "locked": matlab_mode == "desktop",
+            "folder": pr / "MATLAB_Simulink",
+            "required_exts": {".m", ".slx", ".mlx", ".mat"},
+            "forbidden_only_exts": {".py"},
+            "expected_desc": "Native MATLAB/Simulink (.m/.slx/.mat)",
+        },
+        {
+            "domain": "LTSPICE_ANALOG",
+            "skills": {"mechatronics-agent-power"},
+            "locked": True,
+            "folder": pr / "LTspice_Analog",
+            "required_exts": {".cir", ".asc", ".raw"},
+            "forbidden_only_exts": {".py"},
+            "expected_desc": "Native LTspice (.cir/.asc + .raw)",
+        },
+        {
+            "domain": "KICAD_PCB",
+            "skills": {"mechatronics-agent-pcb"},
+            "locked": True,
+            "folder": pr / "KiCad_PCB",
+            "required_exts": {".kicad_pcb"},
+            "forbidden_only_exts": {".py"},
+            "expected_desc": "Native KiCad PCB (.kicad_pcb)",
+        },
+    ]
+
+    violations: list[dict[str, Any]] = []
+    checked: list[str] = []
+
+    for r in rules:
+        if not r["locked"]:
+            continue
+        if skill_filter and skill_filter not in r["skills"]:
+            continue
+        folder: Path = r["folder"]
+        files = [f for f in folder.rglob("*") if f.is_file() and "__pycache__" not in f.parts] if folder.exists() else []
+        # If no skill_filter (global audit), only flag folders that already have files in them
+        if not skill_filter and not files:
+            continue
+        checked.append(r["domain"])
+        names_lower = [f.name.lower() for f in files]
+        has_native = any(any(n.endswith(ext) for ext in r["required_exts"]) for n in names_lower)
+        if not has_native:
+            found_rel = [f.relative_to(pr).as_posix() for f in files[:15]]
+            violations.append({
+                "domain": r["domain"],
+                "expected": r["expected_desc"],
+                "folder": folder.relative_to(pr).as_posix() if folder.exists() else str(folder.name),
+                "found_files": found_rel,
+                "reason": "Missing locked Tier 1 Pro native deliverable; silent fallback to FreeCAD or analytical Python scripts is FORBIDDEN.",
+            })
+
+    return {
+        "status": "BYPASS_DETECTED" if violations else "PASS",
+        "checked": checked,
+        "violations": violations,
+    }
 
 
 def _find_active_project() -> Path | None:
@@ -70,8 +175,8 @@ def _find_active_project() -> Path | None:
 def _set_global_active_project(pr: Path) -> None:
     if not GLOBAL_REGISTRY.parent.exists():
         return
-    data = json.loads(GLOBAL_REGISTRY.read_text(encoding="utf-8")) if GLOBAL_REGISTRY.exists() else {"version": "2.4.0", "projects": []}
-    data["version"] = "2.4.0"
+    data = json.loads(GLOBAL_REGISTRY.read_text(encoding="utf-8")) if GLOBAL_REGISTRY.exists() else {"version": "2.5.0", "projects": []}
+    data["version"] = "2.5.0"
     data["active_project"] = str(pr.resolve())
     GLOBAL_REGISTRY.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -88,10 +193,11 @@ def write_state_files(pr: Path, state: dict[str, Any]) -> None:
     lessons_lines = "\n".join(f"- `{l}`" for l in state.get("lessons_saved", [])) or "- *(None yet)*"
     md = f"""# LIVE WORKFLOW STATE — {state.get('project_name', pr.name)}
 
-> Auto-maintained by `session_state.py` (`MECHATRONICS-METHOD v2.4.0`). Read automatically on Turn 1 of ANY chat on ANY account — **Zero manual resume prompts required.**
+> Auto-maintained by `session_state.py` (`MECHATRONICS-METHOD v2.5.0`). Read automatically on Turn 1 of ANY chat on ANY account — **Zero manual resume prompts required.**
 
 - **Project Root:** `{pr.resolve()}`
 - **Experience Mode:** `{state.get('experience_mode', 'beginner')}`
+- **Pro-Tool Priority Lock:** `ENABLED (SOLIDWORKS / Ansys / MATLAB / LTspice / KiCad / STM32 First — Zero Silent Fallback)`
 - **Last Completed Stage:** `{state.get('last_completed_stage', 'none')}`
 - **Next Mandatory Stage / Agent:** `{state.get('next_mandatory_agent', 'mechatronics-agent-chief')}`
 - **Indexed Deliverables Count:** `{state.get('indexed_deliverables', 0)}`
@@ -120,7 +226,7 @@ def load_or_init_state(pr: Path) -> dict[str, Any]:
     else:
         completed = sorted({a.get("agent", "") for a in artifacts if a.get("agent") and a.get("status") == "final"})
         state = {
-            "version": "2.4.0",
+            "version": "2.5.0",
             "project_name": pr.name,
             "project_root": str(pr.resolve()),
             "experience_mode": exp_mode,
@@ -130,7 +236,7 @@ def load_or_init_state(pr: Path) -> dict[str, Any]:
             "pending_decision": "None",
         }
 
-    state["version"] = "2.4.0"
+    state["version"] = "2.5.0"
     state["project_root"] = str(pr.resolve())
     state["experience_mode"] = exp_mode
     state["indexed_deliverables"] = len(artifacts)
@@ -145,10 +251,12 @@ def verify_3pass(pr: Path) -> dict[str, Any]:
     missing_files = [a["path"] for a in artifacts if a.get("path") and not (pr / a["path"]).exists()]
     required_tool_dirs = ["MATLAB_Simulink", "SolidWorks_CAD", "Ansys_FEA_CFD", "KiCad_PCB", "LTspice_Analog", "STM32_Firmware", "_Final_Delivery_ZIP", "_Learning_Journey"]
     missing_dirs = [d for d in required_tool_dirs if not (pr / d).exists()]
+    pro_lock = check_pro_tool_lock(pr)
     return {
         "pass_1_state_and_files": "PASS" if not missing_files else "FAIL",
         "missing_indexed_files": missing_files,
-        "pass_2_rules_and_folders": "PASS" if not missing_dirs else "WARN",
+        "pass_2_pro_tool_lock": pro_lock["status"],
+        "pro_tool_violations": pro_lock["violations"],
         "missing_tool_dirs": missing_dirs,
         "experience_mode": state["experience_mode"],
         "pass_3_continuity_ready": "PASS" if (pr / "_mechatronics" / "WORKFLOW_STATE.json").exists() and (pr / "_mechatronics" / "RAG_INDEX.md").exists() else "WARN",
@@ -159,14 +267,14 @@ def verify_3pass(pr: Path) -> dict[str, Any]:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Zero-Prompt Auto-Boot & Live Workflow State Machine (v2.4.0)")
+    p = argparse.ArgumentParser(description="Zero-Prompt Auto-Boot, Live Workflow State & Pro-Tool Lock (v2.5.0)")
     p.add_argument("--project-root", default="", help="Project root (auto-detected from GLOBAL_RAG_REGISTRY if omitted)")
     p.add_argument("--auto-boot", action="store_true", help="Zero-prompt auto-discovery & state summary for Turn 1")
     p.add_argument("--checkpoint", action="store_true", help="Save stage checkpoint to WORKFLOW_STATE.json & STATE.md")
     p.add_argument("--stage", default="", help="Stage/agent ID just completed")
     p.add_argument("--next-agent", default="", help="Next mandatory agent/workflow ID")
     p.add_argument("--pending", default="None", help="Pending user decision or note")
-    p.add_argument("--verify-3pass", action="store_true", help="Run 3-Pass Mandatory Self-Verification")
+    p.add_argument("--verify-3pass", action="store_true", help="Run 3-Pass Mandatory Self-Verification + Pro-Tool Lock")
     args = p.parse_args()
 
     pr = Path(args.project_root) if args.project_root else _find_active_project()
@@ -192,13 +300,13 @@ def main() -> None:
         print(json.dumps(verify_3pass(pr), indent=2, ensure_ascii=False))
         return
 
-    # Default / --auto-boot
     write_state_files(pr, state)
     boot_payload = {
         "status": "AUTO_RESUMED",
         "project_name": state["project_name"],
         "project_root": state["project_root"],
         "experience_mode": state["experience_mode"],
+        "pro_tool_lock_audit": check_pro_tool_lock(pr),
         "completed_stages": state["completed_stages"],
         "last_completed_stage": state["last_completed_stage"],
         "next_mandatory_agent": state["next_mandatory_agent"],

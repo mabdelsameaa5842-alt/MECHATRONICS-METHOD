@@ -121,14 +121,18 @@ flowchart LR
 - **100% Local & Private:** Zero telemetry, zero hardcoded paths, CI-validated against secret leaks. See [`SECURITY.md`](SECURITY.md).
 - **License:** MIT — see [`LICENSE`](LICENSE).
 
-## Dual Experience Mode & Full 10-Domain Scanner (`v2.4.0`)
+## Dual Experience Mode & Full 10-Domain Scanner (`v2.5.0`)
 - **Automatic Turn-1 Readiness & Alternatives Scan:** Every activation runs `detect_mcp_env.py scan --markdown` across 10 engineering domains (Desktop Apps + Live MCP Servers + Cloud/Open-Source Alternatives).
 - **Beginner Interactive Course Mode (`experience_mode = "beginner"`):** Transforms every engineering step across all 25 specialists & 15 workflows into a guided 6-part course lesson saved automatically in `_Learning_Journey/` and indexed in Live RAG (`_mechatronics/RAG_INDEX.md`). Switch anytime with `setup.py --set-mode beginner|expert`.
 
-## Native Multi-Tool Folders & Sendable ZIP Packager (`v2.4.0`)
+## Native Multi-Tool Folders & Sendable ZIP Packager (`v2.5.0`)
 - Every project creates dedicated folders by tool name (`MATLAB_Simulink/`, `SolidWorks_CAD/`, `Ansys_FEA_CFD/`, `KiCad_PCB/`, `LTspice_Analog/`, `STM32_Firmware/`, `_Final_Delivery_ZIP/`).
 - `release_packager.py` bundles the Executive Report (with embedded 300–600 DPI renders) + standalone drawings + individual native tool files + `README_DELIVERY.md` + SHA-256 `PACKAGING_MANIFEST.json` into a clean sendable `.zip` archive.
 
-## Zero-Prompt Continuity & Deterministic Gatekeeper (`v2.4.0`)
+## Zero-Prompt Continuity & Deterministic Gatekeeper (`v2.5.0`)
 - `session_state.py --auto-boot` automatically recovers the active project, completed stages, `STATE.md`, `RAG_INDEX.md`, and `experience_mode` across any new chat or account switch with zero manual prompts.
 - `render_skill.py` enforces hard upstream sequence gates (`HALT:` on missing prerequisites) and a Mandatory 3-Pass Self-Verification loop before every handoff.
+
+## Pro-Tools-First Hard Lock (`v2.5.0`)
+- Tier 1 Pro Desktop tools (`SOLIDWORKS`, `Ansys`, `MATLAB`, `LTspice`, `KiCad`, `STM32`) are strictly locked as Priority #1.
+- `render_skill.py --verify-deliverables` verifies native tool extensions on disk and halts (`PRO_TOOL_BYPASS_DETECTED`) on any unauthorized silent fallback to FreeCAD or analytical Python workarounds.

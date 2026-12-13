@@ -31,3 +31,8 @@ description: "Executive PDF & Animated Presentation Pack Builder (Drafting & Rep
   1. *Pass 1 (Sequence & Evidence):* Upstream files verified on disk; zero fabricated solver/simulation numbers (`STRICT_REAL_SOLVE`).
   2. *Pass 2 (Mode & Tool Folders):* Enforced `experience_mode` (`beginner` 6-part course lesson saved in `_Learning_Journey/` vs `expert`) and native tool folders (`MATLAB_Simulink/`, `SolidWorks_CAD/`, `Ansys_FEA_CFD/`, `KiCad_PCB/`, `LTspice_Analog/`, `STM32_Firmware/`).
   3. *Pass 3 (Zero-Prompt State Save):* Registered all deliverables via `artifact_index.py` AND saved live state via `session_state.py --project-root "{project-root}" --checkpoint --stage "mechatronics-publish-pack" --next-agent "<next-id>"` so any future chat or account resumes automatically without prompts.
+
+## Pro-Tools-First Hard Lock & Zero Silent Fallback (v2.5.0)
+- **Tier 1 Pro Desktop Mandatory:** Always execute your locked Tier 1 Pro tool from `_mechatronics/config.toml` (`SOLIDWORKS` -> `.SLDPRT`/`.SLDDRW`, `Ansys` -> `.wbpj`/solver output, `MATLAB` -> `.m`/`.slx`/`.mat`, `LTspice` -> `.cir`/`.raw`, `KiCad` -> `.kicad_pcb`, `STM32/PlatformIO`).
+- **ZERO Silent Fallback:** NEVER silently substitute `FreeCAD` (`.FCStd`) or analytical `Python` equations when a Tier 1 Pro tool is locked. If the Pro tool fails, emit `HALT: PRO_TOOL_UNAVAILABLE` and present a Fix Plan (or ask explicit user permission for a Tier 2 fallback).
+- **Mandatory Post-Step Verification:** Run `python "{skill-root}/../mechatronics/scripts/render_skill.py" --project-root "{project-root}" --skill "mechatronics-publish-pack" --verify-deliverables` before closing this stage (`HALT: PRO_TOOL_BYPASS_DETECTED` if Tier 1 native deliverables are missing).
