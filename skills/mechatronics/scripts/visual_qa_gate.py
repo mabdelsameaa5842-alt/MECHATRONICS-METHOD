@@ -1,23 +1,44 @@
 #!/usr/bin/env python3
-"""Automated Visual & Bilingual Document QA Gatekeeper (MECHATRONICS-METHOD v3.0.0 — Claire Stage 25).
+"""Automated Visual, Bilingual & Zero-Agent-Name Document QA Gatekeeper (MECHATRONICS-METHOD v3.1.0).
 
-Inspects PDF and PPTX deliverables using PyMuPDF (fitz) and python-pptx:
+Inspects PDF and PPTX deliverables using PyMuPDF (pymupdf) and python-pptx:
 1. Detects horizontal/vertical word bounding-box collisions (e.g., ReportLab raw-string table bleed).
 2. Detects text overflowing outside page margins.
 3. Detects PDF size > 10 MB (WhatsApp delivery budget).
 4. Checks PPTX slide count, speaker notes, and XML transitions/animations.
-5. Optionally checks full 4-file Bilingual Pack (_EN.pdf, _AR.pdf, _EN.pptx, _AR.pptx).
-6. Renders sample pages to PNG for visual human/agent inspection.
+5. Enforces ZERO_AGENT_NAMES_IN_DELIVERABLES — rejects ANY PDF or PPTX (including speaker notes)
+   that leaks internal agent names (Viktor, Elena, Nadia, Claire, Julian, etc.) or framework names.
+6. Optionally checks full 4-file Bilingual Pack (_EN.pdf, _AR.pdf, _EN.pptx, _AR.pptx).
 Exits with code 5 (`HALT: VISUAL_QA_REJECTED`) on ANY defect!
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import zipfile
 from pathlib import Path
 from typing import Any
+
+FORBIDDEN_AGENT_NAMES = [
+    "Viktor", "Elena", "Marcus", "Marco", "Henrik", "Clara", "Sora", "Mateo",
+    "Aria", "Soren", "Nikola", "Maya", "Celine", "Lukas", "Dieter", "Freya",
+    "Arthur", "Kael", "Bruno", "Owen", "Iris", "Toby", "Dante", "Gideon",
+    "Julian", "Claire", "Nadia", "MECHATRONICS-METHOD", "mechatronics-agent-",
+    "فيكتور", "إيلينا", "ماركوس", "ماركو", "هنريك", "كلارا", "سورا", "ماتيو",
+    "آريا", "سورين", "نيكولا", "مايا", "سيلين", "لوكاس", "ديتر", "فريا",
+    "آرثر", "كايل", "برونو", "أوين", "أيريس", "توبي", "دانتي", "جيديون",
+    "جوليان", "كلير", "نادية",
+]
+
+
+def _find_agent_leaks(text: str) -> list[str]:
+    found: list[str] = []
+    for name in FORBIDDEN_AGENT_NAMES:
+        if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text, flags=re.IGNORECASE):
+            found.append(name)
+    return found
 
 
 def _boxes_overlap(a: tuple[float, float, float, float], b: tuple[float, float, float, float], tol: float = 1.5) -> bool:
@@ -42,6 +63,15 @@ def inspect_pdf(pdf_path: Path, render_dir: Path | None = None) -> dict[str, Any
     for pno in range(len(doc)):
         page = doc[pno]
         rect = page.rect
+        page_text = page.get_text("text")
+        leaks = _find_agent_leaks(page_text)
+        if leaks:
+            defects.append({
+                "type": "AGENT_NAME_LEAK",
+                "page": pno + 1,
+                "leaked_names": sorted(set(leaks))[:10],
+                "detail": "Internal agent/framework names are STRICTLY FORBIDDEN in user-facing PDFs; attribute all work to the engineer/project team.",
+            })
         words = page.get_text("words")  # (x0, y0, x1, y1, word, block_no, line_no, word_no)
 
         # 1. Check page margin overflow
@@ -116,14 +146,31 @@ def inspect_pptx(pptx_path: Path) -> dict[str, Any]:
 
     notes_count = 0
     for idx, slide in enumerate(prs.slides, 1):
+        slide_texts: list[str] = []
         if slide.has_notes_slide and slide.notes_slide.notes_text_frame.text.strip():
             notes_count += 1
+            slide_texts.append(slide.notes_slide.notes_text_frame.text)
         # Check shape bounds against slide width/height
         sw, sh = prs.slide_width, prs.slide_height
+        overflow_flagged = False
         for shp in slide.shapes:
-            if shp.left < -50000 or (shp.left + shp.width) > (sw + 100000) or (shp.top + shp.height) > (sh + 100000):
+            if shp.has_text_frame:
+                slide_texts.append(shp.text_frame.text)
+            if shp.has_table:
+                for row in shp.table.rows:
+                    for cell in row.cells:
+                        slide_texts.append(cell.text)
+            if not overflow_flagged and (shp.left < -50000 or (shp.left + shp.width) > (sw + 100000) or (shp.top + shp.height) > (sh + 100000)):
                 defects.append({"type": "SLIDE_SHAPE_OVERFLOW", "slide": idx, "shape": shp.name})
-                break
+                overflow_flagged = True
+        leaks = _find_agent_leaks("\n".join(slide_texts))
+        if leaks:
+            defects.append({
+                "type": "AGENT_NAME_LEAK",
+                "slide": idx,
+                "leaked_names": sorted(set(leaks))[:10],
+                "detail": "Internal agent/framework names are STRICTLY FORBIDDEN in user-facing PPTX slides & speaker notes.",
+            })
 
     if notes_count < max(1, slide_count // 2):
         defects.append({"type": "MISSING_SPEAKER_NOTES", "detail": f"Only {notes_count}/{slide_count} slides have speaker notes"})

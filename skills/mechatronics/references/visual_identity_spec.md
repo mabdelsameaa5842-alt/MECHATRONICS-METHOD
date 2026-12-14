@@ -27,3 +27,7 @@ Before ANY publication is shown to the user or zipped, **Claire** (`/mechatronic
 - Detects **unshaped/broken Arabic glyphs** in `_AR.pdf`.
 - Verifies **all 4 bilingual files exist**, PDF size `<= 10 MB`, PPTX has `Speaker Notes` & `Transitions/Animations`, and exports PNG snapshots of key pages for direct visual inspection.
 - Emits **`HALT: VISUAL_QA_REJECTED` (Exit Code `5`)** on ANY defect — forcing **Julian** to fix and re-submit until `0` defects!
+## 4. Strict Zero-Agent-Name Attribution Law (`ZERO_AGENT_NAMES_IN_DELIVERABLES` — v3.1.0)
+- NEVER write any internal agent name (`Viktor`, `Elena`, `Nadia`, `Claire`, `Julian`, etc. — English or Arabic) or internal framework label (`MECHATRONICS-METHOD`) inside any PDF, PPTX, HTML, or speaker notes.
+- Attribute 100% of engineering discoveries, calculations, audits, and design modifications directly to the engineer/project team so the document is 100% ready for university professors.
+- Enforced automatically by `visual_qa_gate.py` (`AGENT_NAME_LEAK` -> `HALT: VISUAL_QA_REJECTED`, exit code `5`).

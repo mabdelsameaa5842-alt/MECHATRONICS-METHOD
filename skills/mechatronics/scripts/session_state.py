@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-Prompt Auto-Boot, Live Workflow State Machine & Pro-Tool Lock Verifier (MECHATRONICS-METHOD v2.5.0).
+"""Zero-Prompt Auto-Boot, Live Workflow State Machine & Pro-Tool Lock Verifier (MECHATRONICS-METHOD v3.1.0).
 
 Maintains deterministic on-disk state in <ProjectRoot>/_mechatronics/WORKFLOW_STATE.json
 and human-readable <ProjectRoot>/_mechatronics/STATE.md so ANY new chat on ANY account
@@ -188,8 +188,8 @@ def _find_active_project() -> Path | None:
 def _set_global_active_project(pr: Path) -> None:
     if not GLOBAL_REGISTRY.parent.exists():
         return
-    data = json.loads(GLOBAL_REGISTRY.read_text(encoding="utf-8")) if GLOBAL_REGISTRY.exists() else {"version": "2.5.0", "projects": []}
-    data["version"] = "2.5.0"
+    data = json.loads(GLOBAL_REGISTRY.read_text(encoding="utf-8")) if GLOBAL_REGISTRY.exists() else {"version": "3.1.0", "projects": []}
+    data["version"] = "3.1.0"
     data["active_project"] = str(pr.resolve())
     GLOBAL_REGISTRY.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -206,7 +206,7 @@ def write_state_files(pr: Path, state: dict[str, Any]) -> None:
     lessons_lines = "\n".join(f"- `{l}`" for l in state.get("lessons_saved", [])) or "- *(None yet)*"
     md = f"""# LIVE WORKFLOW STATE — {state.get('project_name', pr.name)}
 
-> Auto-maintained by `session_state.py` (`MECHATRONICS-METHOD v2.5.0`). Read automatically on Turn 1 of ANY chat on ANY account — **Zero manual resume prompts required.**
+> Auto-maintained by `session_state.py` (`MECHATRONICS-METHOD v3.1.0`). Read automatically on Turn 1 of ANY chat on ANY account — **Zero manual resume prompts required.**
 
 - **Project Root:** `{pr.resolve()}`
 - **Experience Mode:** `{state.get('experience_mode', 'beginner')}`
@@ -239,7 +239,7 @@ def load_or_init_state(pr: Path) -> dict[str, Any]:
     else:
         completed = sorted({a.get("agent", "") for a in artifacts if a.get("agent") and a.get("status") == "final"})
         state = {
-            "version": "2.5.0",
+            "version": "3.1.0",
             "project_name": pr.name,
             "project_root": str(pr.resolve()),
             "experience_mode": exp_mode,
@@ -249,7 +249,7 @@ def load_or_init_state(pr: Path) -> dict[str, Any]:
             "pending_decision": "None",
         }
 
-    state["version"] = "2.5.0"
+    state["version"] = "3.1.0"
     state["project_root"] = str(pr.resolve())
     state["experience_mode"] = exp_mode
     state["indexed_deliverables"] = len(artifacts)

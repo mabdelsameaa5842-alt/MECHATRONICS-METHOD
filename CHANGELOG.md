@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.1.0] - 2026-12-14
+### Added
+- **Full-System Digital-Twin Assembly & Coupled Multi-Physics Simulation Protocol (`references/full_system_digital_twin_protocol.md`):** Mandates building bare-to-full-system SOLIDWORKS assemblies (`.SLDASM`) + coupled Ansys full-system FEA/thermal + coupled MATLAB/Simulink vehicle+controller closed-loop simulations whenever real chassis/machine drawings are provided, with full professor-grade quantitative documentation.
+- **Strict Zero-Agent-Name Attribution Law (`ZERO_AGENT_NAMES_IN_DELIVERABLES` + `visual_qa_gate.py` `AGENT_NAME_LEAK` detector):** Prohibits any internal agent name (English or Arabic) or framework name from appearing in any user-facing PDF, PPTX, Speaker Notes, HTML, or `README_DELIVERY.md` (auto-rejected with exit code `5`).
+
 ## [3.0.0] - 2026-12-14
 ### Added
 - **2 New Independent QA & Audit Specialists (27 Agents + 15 Workflows = 43 Skills):**

@@ -27,3 +27,6 @@ Every final project delivery led by **Julian** (`/mechatronics-agent-publisher` 
 ## 3. Interactive HTML Deck (`.html`) + Sendable ZIP Archive (`_Final_Delivery_ZIP/`)
 - Self-contained interactive HTML deck for browser backup + deterministic ZIP built via `release_packager.py --project-root "{project-root}" --version vX.Y --include-lessons`.
 - **Hard Verification Gate:** Run `render_skill.py --project-root "{project-root}" --skill "mechatronics-agent-publisher" --verify-deliverables` — emits `HALT: PRO_TOOL_BYPASS_DETECTED` if either `.pdf` or `.pptx` is missing!
+## 4. Full-System Digital-Twin Narrative & Zero-Agent-Name Attribution (`v3.1.0`)
+- Document the complete engineering journey quantitatively from initial concept (*how and why we thought this way*) through bare-to-full-system CAD assembly (`Full_System_Assembly.SLDASM`) and coupled multi-physics simulation (Ansys + MATLAB/Simulink + LTspice + KiCad + STM32 + Proteus) so engineering professors can verify every number.
+- **ZERO internal agent names** in any PDF, PPTX, Speaker Notes, HTML, or `README_DELIVERY.md` — verified automatically by `visual_qa_gate.py`.

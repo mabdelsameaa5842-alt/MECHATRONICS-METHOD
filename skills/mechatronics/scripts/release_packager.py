@@ -74,7 +74,7 @@ def _build_readme(project_name: str, version: str, manifest_entries: list[dict])
         "",
         f"- **Packaged At (UTC):** {datetime.datetime.now(datetime.timezone.utc).isoformat()}",
         f"- **Total Files Bundled:** {len(manifest_entries)}",
-        "- **Standard:** MECHATRONICS-METHOD v2.7.0 (Native Multi-Tool Deliverables + Self-Contained PDF + Animated PPTX + Interactive HTML)",
+        "- **Standard:** Full-System Digital-Twin Engineering Package (Native Multi-Tool Deliverables + Bilingual Self-Contained PDFs + Animated PPTXs)",
         "",
         "## Package Contents & How to Open Each Folder",
         "",
@@ -150,7 +150,7 @@ def package_project(
                     })
 
         manifest_data = {
-            "version": "2.7.0",
+            "version": "3.1.0",
             "project_name": project_name,
             "release_version": safe_ver,
             "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
