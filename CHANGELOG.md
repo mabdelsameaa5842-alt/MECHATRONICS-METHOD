@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.2.0] - 2026-12-14
+### Added
+- **Deterministic Physical Completeness Gate (`scripts/engineering_quality_gate.py` — Exit Code 6):** Rejects sparse/unrouted schematic-less KiCad PCBs (`<25` footprints or `<40` copper traces or missing `.kicad_sch`), blank undimensioned 2D DXF drawings (`<6` real `DIMENSION` entities), and ignored user CAD assets (`USER_INPUT_ASSETS.json`).
+- **Engineering Craftsmanship & Mandatory Visual Inspection Standard (`references/engineering_visual_craftsmanship_standard.md`):** Mandates opening EVERY CAD/2D/PCB/FEA `.png` via `read_file` before any `PASS`, bans primitive floating-block CAD, and requires `assert feat is not None` + `CloseDoc()` in SOLIDWORKS COM scripts.
+
 ## [3.1.0] - 2026-12-14
 ### Added
 - **Full-System Digital-Twin Assembly & Coupled Multi-Physics Simulation Protocol (`references/full_system_digital_twin_protocol.md`):** Mandates building bare-to-full-system SOLIDWORKS assemblies (`.SLDASM`) + coupled Ansys full-system FEA/thermal + coupled MATLAB/Simulink vehicle+controller closed-loop simulations whenever real chassis/machine drawings are provided, with full professor-grade quantitative documentation.
