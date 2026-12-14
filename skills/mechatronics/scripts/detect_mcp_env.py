@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only 10-domain engineering toolchain, MCP & alternatives detector (MECHATRONICS-METHOD v2.2.0)."""
+"""Read-only 12-domain engineering toolchain, Proteus VSM, Measuring/DAQ, MCP & alternatives detector (MECHATRONICS-METHOD v2.6.0)."""
 from __future__ import annotations
 
 import argparse
@@ -109,7 +109,7 @@ def scan() -> dict[str, Any]:
     # Python engineering packages
     py_pkgs = {
         pkg: _has_py_pkg(pkg)
-        for pkg in ("win32com", "numpy", "scipy", "sympy", "control", "matplotlib", "ezdxf", "pptx", "reportlab")
+        for pkg in ("win32com", "numpy", "scipy", "sympy", "control", "matplotlib", "ezdxf", "pptx", "reportlab", "pyvisa", "can", "serial")
     }
 
     # 10 Engineering Domains with Detected Primary Tools + Alternatives
@@ -289,6 +289,44 @@ def scan() -> dict[str, Any]:
                 "WeasyPrint / ReportLab / python-pptx / Reveal.js",
             ],
         },
+        {
+            "id": "proteus_cosim",
+            "domain": "MCU & Circuit Co-Simulation (Proteus VSM)",
+            "detected": {
+                "Proteus_Design_Suite": _find_first_glob([
+                    "Labcenter Electronics/Proteus*/BIN/PDS.EXE",
+                    "Labcenter Electronics/Proteus*/BIN/ISIS.EXE",
+                ]),
+                "Renode_Simulator": _which_any(["renode"]),
+                "QEMU_ARM": _which_any(["qemu-system-arm"]),
+            },
+            "mcp_bridges": [s for s in mcp_servers if "platformio" in s.lower()],
+            "alternatives": [
+                "Proteus 8/9 VSM (.pdsprj + compiled .hex/.elf + Virtual Oscilloscope)",
+                "Wokwi (Browser MCU + Circuit Simulator)",
+                "Renode (Open-Source Deterministic STM32F4 Co-Simulator)",
+                "LTspice (Analog Power) + PlatformIO Unit Tests (Zero-Conflict Split)",
+            ],
+        },
+        {
+            "id": "measuring_daq",
+            "domain": "Measuring, Metrology & Instrumentation (DAQ / Scope / Logic)",
+            "detected": {
+                "STM32CubeMonitor": _find_first_glob(["STMicroelectronics/STM32CubeMonitor*/STM32CubeMonitor.exe"]),
+                "Saleae_Logic": _find_first_glob(["Logic/Logic.exe", "Saleae*/Logic.exe"]),
+                "PulseView_sigrok": _which_any(["sigrok-cli", "pulseview"]) or _find_first_glob(["sigrok/PulseView/pulseview.exe"]),
+                "NI_LabVIEW_or_DAQ": _find_first_glob(["National Instruments/LabVIEW*/LabVIEW.exe"]),
+                "SavvyCAN": _find_first_glob(["SavvyCAN*/SavvyCAN.exe"]),
+                "Python_PyVISA": "available" if py_pkgs["pyvisa"] else None,
+                "Python_CAN_Serial": "available" if (py_pkgs["can"] or py_pkgs["serial"]) else None,
+            },
+            "mcp_bridges": [s for s in mcp_servers if "platformio" in s.lower()],
+            "alternatives": [
+                "Proteus VSM Virtual Oscilloscope & Logic Analyzer (Pre-Hardware)",
+                "STM32CubeMonitor + PlatformIO Serial/CAN Capture",
+                "PulseView / sigrok + SavvyCAN + PyVISA + GUM ISO 17025 Calibration Sheet",
+            ],
+        },
     ]
 
     for d in domains:
@@ -296,7 +334,7 @@ def scan() -> dict[str, Any]:
         d["ready"] = bool(d["installed_list"] or d["mcp_bridges"])
 
     return {
-        "version": "2.2.0",
+        "version": "2.6.0",
         "os": platform.platform(),
         "runtimes": {k: v for k, v in runtimes.items() if v},
         "mcp_servers": mcp_servers,

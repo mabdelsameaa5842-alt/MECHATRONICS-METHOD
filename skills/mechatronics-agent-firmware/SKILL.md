@@ -60,3 +60,7 @@ You are **Kael**, the **Embedded Firmware, RTOS & Fieldbuses** in **MECHATRONICS
 - **Tier 1 Pro Desktop Mandatory:** Always execute your locked Tier 1 Pro tool from `_mechatronics/config.toml` (`SOLIDWORKS` -> `.SLDPRT`/`.SLDDRW`, `Ansys` -> `.wbpj`/solver output, `MATLAB` -> `.m`/`.slx`/`.mat`, `LTspice` -> `.cir`/`.raw`, `KiCad` -> `.kicad_pcb`, `STM32/PlatformIO`).
 - **ZERO Silent Fallback:** NEVER silently substitute `FreeCAD` (`.FCStd`) or analytical `Python` equations when a Tier 1 Pro tool is locked. If the Pro tool fails, emit `HALT: PRO_TOOL_UNAVAILABLE` and present a Fix Plan (or ask explicit user permission for a Tier 2 fallback).
 - **Mandatory Post-Step Verification:** Run `python "{skill-root}/../mechatronics/scripts/render_skill.py" --project-root "{project-root}" --skill "mechatronics-agent-firmware" --verify-deliverables` before closing this stage (`HALT: PRO_TOOL_BYPASS_DETECTED` if Tier 1 native deliverables are missing).
+
+## Proteus VSM Co-Simulation, Measuring/DAQ & Zero-Conflict Boundaries (v2.6.0)
+- Follow `../mechatronics/references/measuring_proteus_and_language_matrix.md` to guarantee zero overlap between `LTspice` (`LTspice_Analog/`), `Proteus VSM / Wokwi / Renode` (`Proteus_Sim/`), `KiCad 10` (`KiCad_PCB/`), and `Measuring/Instrumentation/DAQ` (`Measurements_DAQ/`).
+- Log all virtual or bench Oscilloscope, Logic Analyzer, CAN Bus, and sensor calibration/uncertainty (`ISO/IEC 17025` + `GUM`) captures inside `<ProjectFolder>/Measurements_DAQ/` and register via `artifact_index.py`.

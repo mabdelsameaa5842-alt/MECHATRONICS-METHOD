@@ -14,6 +14,8 @@
 | **Analog & Power SPICE** | **LTspice Desktop** | `.cir` / `.asc` + `.raw` solver waveforms + 300 DPI plots in `LTspice_Analog/` | Ngspice, Python analytical estimates | Nikola, Soren |
 | **PCB & ECAD** | **KiCad 9/10 / Altium / Allegro** | `.kicad_pcb` + `drc_report.json` (0 errors) + Gerbers + `.step` in `KiCad_PCB/` | EasyEDA | Maya, Celine |
 | **Embedded Firmware** | **STM32CubeIDE (VS Code Extensions) / PlatformIO** | Clean `.c`/`.h`/`.ioc`/`platformio.ini` + verified build log in `STM32_Firmware/` | Wokwi, QEMU | Kael, Owen, Toby |
+| **MCU + Circuit Co-Simulation** | **Proteus Design Suite VSM** *(when installed)* | `.pdsprj` + compiled `.hex`/`.elf` + Virtual Scope captures in `Proteus_Sim/` (Zero conflict with LTspice/KiCad) | Wokwi (Browser), Renode (STM32), STM32CubeMonitor | Owen, Kael, Nikola |
+| **Measuring, Metrology & DAQ** | **Oscilloscope / Logic Analyzer / CAN Analyzer / STM32CubeMonitor / NI DAQ** | Calibration sheets (`ISO 17025` / `GUM`), Scope/Logic/CAN captures in `Measurements_DAQ/` | Proteus Virtual Scope/Logic, PulseView/sigrok, SavvyCAN, PyVISA | Mateo, Owen, Toby |
 
 ## Mandatory HALT Rule on Tier 1 Failure
 If a Tier 1 Pro tool (e.g., SOLIDWORKS 2027, Ansys 2025 R2, MATLAB R2026b) fails to launch, errors out, or lacks an active COM/MCP bridge:

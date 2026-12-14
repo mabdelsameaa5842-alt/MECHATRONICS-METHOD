@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.0] - 2026-12-14
+### Added
+- **12-Domain Toolchain Scanner (`detect_mcp_env.py v2.6.0`):** Expanded from 10 to 12 domains by adding `#11 MCU & Circuit Co-Simulation (Proteus VSM / Wokwi / Renode)` and `#12 Measuring, Metrology & Instrumentation (STM32CubeMonitor / Saleae / PulseView / NI LabVIEW / SavvyCAN / PyVISA)`.
+- **Zero-Conflict Boundaries & Optimal Language Matrix (`references/measuring_proteus_and_language_matrix.md`):** Clearly separates `LTspice` vs `Proteus VSM` vs `KiCad 10`, codifies `MATLAB` vs `Embedded C` vs `APDL` vs `SPICE` vs `Python Automation`, and adds `Proteus_Sim/` + `Measurements_DAQ/` folders to `setup.py` and `release_packager.py`.
+### Fixed
+- **RAG Build-Bloat Filter (`artifact_index.py v2.6.0`):** Automatically excludes and prunes `.pio/build/*.o`, `__pycache__`, and Ansys solver scratch binaries (`*.esav`, `*.full`, `*.mode`, `*.page`) so `RAG_INDEX.md` indexes only clean engineering deliverables.
+
 ## [2.5.0] - 2026-12-13
 ### Added
 - **Pro-Tools-First Hard Lock & Zero Silent Fallback (`render_skill.py --verify-deliverables`, `session_state.py`, `mcp_routing.md`):** Locks Tier 1 Pro Desktop tools (`SOLIDWORKS`, `Ansys Mechanical/Workbench/Fluent`, `MATLAB/Simulink`, `LTspice`, `KiCad`, `STM32`) as mandatory Priority #1. Automatically emits `HALT: PRO_TOOL_BYPASS_DETECTED` (exit code `4`) if an agent silently substitutes `FreeCAD` or analytical `Python` scripts without explicit user approval.

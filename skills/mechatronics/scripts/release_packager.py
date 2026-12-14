@@ -54,9 +54,9 @@ def _collect_sources(pr: Path, include_lessons: bool) -> list[tuple[str, list[Pa
         ("03_MATLAB_Simulink", [pr / "MATLAB_Simulink", pr / "04_Dynamics_Henrik", pr / "05_Control_Clara"]),
         ("04_SolidWorks_CAD", [pr / "SolidWorks_CAD", pr / "13_CAD_Lukas", pr / "03_Chassis_Marco"]),
         ("05_Ansys_FEA_CFD", [pr / "Ansys_FEA_CFD", pr / "14_FEA_Dieter", pr / "15_CFD_Freya"]),
-        ("06_ECAD_PCB_SPICE", [pr / "KiCad_PCB", pr / "LTspice_Analog", pr / "10_Power_Nikola", pr / "11_PCB_Maya", pr / "12_Harness_Celine"]),
+        ("06_ECAD_PCB_SPICE_Proteus", [pr / "KiCad_PCB", pr / "LTspice_Analog", pr / "Proteus_Sim", pr / "10_Power_Nikola", pr / "11_PCB_Maya", pr / "12_Harness_Celine"]),
         ("07_Firmware_Code", [pr / "STM32_Firmware", pr / "17_Firmware_Kael", pr / "18_PLC_Bruno"]),
-        ("08_BOM_Safety_Standards", [pr / "00_Chief_Viktor", pr / "01_Research_Elena", pr / "02_Standards_Marcus", pr / "19_HIL_Owen", pr / "20_Safety_Iris", pr / "23_DFM_Gideon"]),
+        ("08_Measurements_DAQ_BOM_Safety", [pr / "Measurements_DAQ", pr / "00_Chief_Viktor", pr / "01_Research_Elena", pr / "02_Standards_Marcus", pr / "07_Estimation_Mateo", pr / "19_HIL_Owen", pr / "20_Safety_Iris", pr / "21_Commissioning_Toby", pr / "23_DFM_Gideon"]),
     ]
     if include_lessons:
         buckets.append(("09_Learning_Journey", [pr / "_Learning_Journey"]))
