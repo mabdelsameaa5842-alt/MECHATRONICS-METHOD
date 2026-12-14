@@ -38,3 +38,7 @@ When `_mechatronics/config.toml` has `experience_mode = "beginner"` (or the user
   `python "{skill-root}/scripts/setup.py" --project-root "{project-root}" --set-mode beginner`
 - To switch a project to Expert Direct Mode:
   `python "{skill-root}/scripts/setup.py" --project-root "{project-root}" --set-mode expert`
+## Deep Expanded Learning & Hard Exit Gate (`v4.0.0`)
+- **Never abbreviate in `beginner` mode:** Expand and study every equation, design trade-off, failure mode, and tool command in full depth so BOTH the Engineering Director (`lead_engineer_name`) masters the craft AND every future agent learns from the indexed lesson via Live RAG (`artifact_index.json` + `RAG_INDEX.md`).
+- **Always announce who is acting in live chat** (`Icon + Name`) while keeping formal professor PDFs/PPTXs 100% free of internal agent names.
+- **Hard Exit Gate:** Closing any stage in `beginner` mode requires `session_state.py --checkpoint --require-lesson <Lesson_XX_...md>` (`HALT: MISSING_BEGINNER_LESSON`, exit code `7` if omitted).

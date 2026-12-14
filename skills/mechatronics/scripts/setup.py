@@ -64,8 +64,14 @@ def check_visible_path(pr: Path) -> None:
             sys.exit(2)
 
 
-def default_config(name: str, domain: str, experience_mode: str = "beginner", course_language: str = "ar") -> str:
-    return f"""# MECHATRONICS-METHOD v2.3.0 Project Configuration
+def default_config(
+    name: str,
+    domain: str,
+    experience_mode: str = "beginner",
+    course_language: str = "ar",
+    director_name: str = "Engineering Director",
+) -> str:
+    return f"""# MECHATRONICS-METHOD v4.0.0 Project Configuration
 [core]
 project_name = "{name}"
 domain_profile = "{domain}" # general | formula_student | robotics | industrial_plc | uav | medical
@@ -76,8 +82,10 @@ forbid_hidden_paths = true
 on_failure_protocol = "halt_fix_plan_continuation_plan"
 
 [user_experience]
-experience_mode = "{experience_mode}" # beginner (interactive_course) | expert (direct_engineering)
+lead_engineer_name = "{director_name}" # Project Engineering Director addressed in chat & credited in formal reports
+experience_mode = "{experience_mode}" # beginner (deep_expanded_learning) | expert (direct_engineering)
 course_language = "{course_language}" # ar | en
+deep_expanded_learning = true
 auto_save_lessons = true
 checkpoint_quizzes = true
 
@@ -98,17 +106,27 @@ render_dpi = 300
 """
 
 
-def update_experience_mode(cfg: Path, mode: str, lang: str = "ar") -> bool:
+def update_experience_mode(cfg: Path, mode: str, lang: str = "ar", director_name: str = "") -> bool:
     if not cfg.exists():
         return False
     txt = cfg.read_text(encoding="utf-8")
     if "[user_experience]" in txt:
         txt = re.sub(r'experience_mode\s*=\s*"[^"]*"', f'experience_mode = "{mode}"', txt)
         txt = re.sub(r'course_language\s*=\s*"[^"]*"', f'course_language = "{lang}"', txt)
+        if director_name:
+            if "lead_engineer_name" in txt:
+                txt = re.sub(r'lead_engineer_name\s*=\s*"[^"]*"', f'lead_engineer_name = "{director_name}"', txt)
+            else:
+                txt = txt.replace("[user_experience]", f'[user_experience]\nlead_engineer_name = "{director_name}"')
+        if "deep_expanded_learning" not in txt:
+            txt = txt.replace("[user_experience]", "[user_experience]\ndeep_expanded_learning = true")
     else:
+        dn = director_name or "Engineering Director"
         block = f"""\n[user_experience]
-experience_mode = "{mode}" # beginner (interactive_course) | expert (direct_engineering)
+lead_engineer_name = "{dn}"
+experience_mode = "{mode}" # beginner (deep_expanded_learning) | expert (direct_engineering)
 course_language = "{lang}" # ar | en
+deep_expanded_learning = true
 auto_save_lessons = true
 checkpoint_quizzes = true
 """
@@ -145,6 +163,7 @@ def main() -> None:
     p.add_argument("--domain", default="general")
     p.add_argument("--experience-mode", choices=["beginner", "expert"], default="beginner")
     p.add_argument("--course-language", choices=["ar", "en"], default="ar")
+    p.add_argument("--director-name", default="", help="Name & title of the Engineering Director (user)")
     p.add_argument("--set-mode", choices=["beginner", "expert"], default="", help="Switch experience_mode on an existing project")
     p.add_argument("--status", action="store_true")
     args = p.parse_args()
@@ -179,10 +198,10 @@ def main() -> None:
     active_mode = args.set_mode or args.experience_mode
     created = False
     if not cfg.exists():
-        cfg.write_text(default_config(args.project_name, args.domain, active_mode, args.course_language), encoding="utf-8")
+        cfg.write_text(default_config(args.project_name, args.domain, active_mode, args.course_language, args.director_name or "Engineering Director"), encoding="utf-8")
         created = True
-    elif args.set_mode:
-        update_experience_mode(cfg, args.set_mode, args.course_language)
+    elif args.set_mode or args.director_name:
+        update_experience_mode(cfg, active_mode, args.course_language, args.director_name)
 
     if not idx.exists():
         idx.write_text(json.dumps({"version": "2.2.0", "project_name": args.project_name, "artifacts": []}, indent=2), encoding="utf-8")

@@ -1,22 +1,59 @@
 #!/usr/bin/env python3
-"""Deterministic Runtime Gatekeeper, Pro-Tools-First Hard Lock & 3-Pass Renderer (MECHATRONICS-METHOD v2.5.0).
+"""Live Deterministic Runtime Compiler, Interconnection Injector & Hard Gatekeeper (MECHATRONICS-METHOD v4.0.0).
 
-Executed before ANY agent or workflow runs (and with --verify-deliverables after execution):
-1. Reads live project state (WORKFLOW_STATE.json, config.toml, artifact_index.json, roster.toml).
-2. Enforces hard upstream sequence gates — emits `HALT: UPSTREAM_GATE_NOT_SATISFIED` (exit 3) if prerequisites are missing.
-3. Enforces hard Pro-Tools-First Priority Lock (`--verify-deliverables`) — emits `HALT: PRO_TOOL_BYPASS_DETECTED` (exit 4)
-   if SOLIDWORKS / Ansys / MATLAB / LTspice / KiCad native deliverables were silently bypassed with FreeCAD or analytical Python scripts.
-4. Renders the exact live execution brief + Mandatory 3-Pass Pre-Output Self-Verification Checklist.
+Executed before ANY specialist or workflow runs (`--require-version 4`), and with `--verify-deliverables` after execution:
+1. Enforces `--require-version` lock so stale cached instructions halt immediately.
+2. Enforces hard upstream sequence gates (`HALT: UPSTREAM_GATE_NOT_SATISFIED`, exit 3).
+3. Enforces hard Pro-Tools-First Lock (`--verify-deliverables` -> `HALT: PRO_TOOL_BYPASS_DETECTED`, exit 4).
+4. Dynamically compiles & injects the LIVE execution brief:
+   - Engineering Director identity (`lead_engineer_name`) addressed in chat & credited in formal reports.
+   - Mandatory Chat Speaker Prefix (`Icon + Name`, required in chat / strictly forbidden in PDF & PPTX).
+   - Full-Employee Workflow Contract (Pro Tool -> Julian Stage Report -> Visual `read_file` & Peer QA -> Packaged ZIP).
+   - Live Upstream Handoff Files (`artifact_index.json` + `USER_INPUT_ASSETS.json`).
+   - Full 6-Part Expanded Learning Mode Contract + exact `next_lesson_file` whenever `experience_mode == "beginner"`.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import tomllib
 from pathlib import Path
 
 from session_state import check_pro_tool_lock, load_or_init_state
+
+RENDERER_VERSION = 4
+
+AGENT_ICONS = {
+    "mechatronics-agent-chief": "🏗️",
+    "mechatronics-agent-research": "🔬",
+    "mechatronics-agent-standards": "📜",
+    "mechatronics-agent-chassis": "🏎️",
+    "mechatronics-agent-dynamics": "⚙️",
+    "mechatronics-agent-control": "🎛️",
+    "mechatronics-agent-robotics": "🤖",
+    "mechatronics-agent-estimation": "📡",
+    "mechatronics-agent-autonomy": "👁️‍🗨️",
+    "mechatronics-agent-powertrain": "⚡",
+    "mechatronics-agent-power": "🔋",
+    "mechatronics-agent-pcb": "🟩",
+    "mechatronics-agent-harness": "🔌",
+    "mechatronics-agent-cad": "📐",
+    "mechatronics-agent-fea": "🔥",
+    "mechatronics-agent-cfd": "💨",
+    "mechatronics-agent-drafting": "🖨️",
+    "mechatronics-agent-firmware": "💻",
+    "mechatronics-agent-plc": "🏭",
+    "mechatronics-agent-hil": "🧪",
+    "mechatronics-agent-safety": "⛑️",
+    "mechatronics-agent-commissioning": "🔧",
+    "mechatronics-agent-telemetry": "📊",
+    "mechatronics-agent-dfm": "📦",
+    "mechatronics-agent-publisher": "🎨",
+    "mechatronics-agent-qa-visual": "👁️",
+    "mechatronics-agent-auditor": "🛡️",
+}
 
 
 def _find_node(roster: dict, skill_id: str) -> dict | None:
@@ -27,14 +64,72 @@ def _find_node(roster: dict, skill_id: str) -> dict | None:
     return None
 
 
+def _read_director_name(pr: Path) -> str:
+    cfg = pr / "_mechatronics" / "config.toml"
+    if cfg.exists():
+        try:
+            data = tomllib.loads(cfg.read_text(encoding="utf-8"))
+            dn = data.get("user_experience", {}).get("lead_engineer_name", "")
+            if dn:
+                return dn
+        except Exception:
+            pass
+    return "Engineering Director (ask user for their preferred name if not set in config.toml)"
+
+
+def _collect_upstream_handoff(pr: Path, upstream_ids: list[str]) -> dict:
+    idx = pr / "_mechatronics" / "artifact_index.json"
+    matched: list[str] = []
+    if idx.exists():
+        try:
+            arts = json.loads(idx.read_text(encoding="utf-8")).get("artifacts", [])
+            for a in arts:
+                if a.get("agent") in upstream_ids and a.get("path"):
+                    matched.append(a["path"])
+        except Exception:
+            pass
+    user_assets_path = pr / "_mechatronics" / "USER_INPUT_ASSETS.json"
+    user_assets = []
+    if user_assets_path.exists():
+        try:
+            user_assets = json.loads(user_assets_path.read_text(encoding="utf-8")).get("cad_assets", [])
+        except Exception:
+            pass
+    return {
+        "upstream_verified_files": matched[:20],
+        "user_real_cad_assets": user_assets,
+    }
+
+
+def _next_lesson_filename(lessons: list[str], skill_id: str) -> str:
+    max_num = 0
+    for l in lessons:
+        m = re.match(r"Lesson_(\d+)_", l)
+        if m:
+            max_num = max(max_num, int(m.group(1)))
+    short = skill_id.replace("mechatronics-agent-", "").replace("mechatronics-", "").replace("-", "_").title()
+    return f"_Learning_Journey/Lesson_{max_num + 1:02d}_{short}.md"
+
+
 def main() -> None:
-    p = argparse.ArgumentParser(description="Deterministic Sequence Gatekeeper & Pro-Tool Lock (v2.5.0)")
+    p = argparse.ArgumentParser(description="Live Runtime Compiler & Hard Gatekeeper (MECHATRONICS v4.0.0)")
     p.add_argument("--project-root", required=True)
     p.add_argument("--skill", required=True, help="Skill ID (e.g., mechatronics-agent-cad, mechatronics-agent-fea)")
+    p.add_argument("--require-version", type=int, default=0, help="Require minimum renderer version (e.g., 4)")
     p.add_argument("--verify-deliverables", action="store_true", help="Enforce Pro-Tools-First native deliverable lock for this skill")
     p.add_argument("--user-approved-fallback", action="store_true", help="Allow Tier 2 fallback ONLY when user explicitly approved")
     p.add_argument("--force-override", action="store_true", help="Allow upstream gate bypass only when explicitly approved")
     args = p.parse_args()
+
+    if args.require_version > RENDERER_VERSION:
+        print(json.dumps({
+            "status": "HALT",
+            "reason": "STALE_RENDERER_VERSION",
+            "required": args.require_version,
+            "installed": RENDERER_VERSION,
+            "action_required": "Update MECHATRONICS-METHOD skills before running this workflow.",
+        }, indent=2), file=sys.stderr)
+        sys.exit(2)
 
     pr = Path(args.project_root).resolve()
 
@@ -46,11 +141,12 @@ def main() -> None:
                 "reason": "PRO_TOOL_BYPASS_DETECTED",
                 "skill": args.skill,
                 "violations": lock_res["violations"],
-                "action_required": "Delete the unauthorized workaround files and re-run natively in the locked Tier 1 Pro tool (SOLIDWORKS / Ansys / MATLAB / LTspice / KiCad) — OR obtain explicit user permission before using a Tier 2 fallback.",
+                "action_required": "Delete unauthorized workaround files and re-run natively in the locked Tier 1 Pro tool (SOLIDWORKS / Ansys / MATLAB / LTspice / KiCad) — OR obtain explicit user permission before using a Tier 2 fallback.",
             }, indent=2, ensure_ascii=False), file=sys.stderr)
             sys.exit(4)
         print(json.dumps({
             "status": "PRO_TOOL_LOCK_VERIFIED",
+            "renderer_version": RENDERER_VERSION,
             "skill": args.skill,
             "checked": lock_res["checked"],
             "fallback_approved": args.user_approved_fallback,
@@ -88,22 +184,49 @@ def main() -> None:
         sys.exit(3)
 
     exp_mode = state.get("experience_mode", "beginner")
+    director_name = _read_director_name(pr)
+    icon = AGENT_ICONS.get(args.skill, "⚙️")
+    agent_name = node.get("name", args.skill) if node else args.skill
+    agent_title = node.get("title", "Mechatronics Specialist") if node else "Mechatronics Specialist"
+    next_lesson = _next_lesson_filename(state.get("lessons_saved", []), args.skill)
+
     brief = {
         "status": "GATE_PASS",
+        "renderer_version": RENDERER_VERSION,
         "skill": args.skill,
         "project_name": state["project_name"],
         "project_root": state["project_root"],
-        "experience_mode": exp_mode,
-        "pro_tool_priority_lock": "ENABLED (Tier 1 Pro Desktop Mandatory: SOLIDWORKS / Ansys / MATLAB / LTspice / KiCad / STM32 — ZERO silent fallback to FreeCAD or analytical Python scripts!)",
+        "engineering_director": director_name,
+        "chat_speaker_prefix": f"{icon} **{agent_name} ({agent_title}):**  [MANDATORY IN LIVE CHAT — STRICTLY FORBIDDEN IN PDF/PPTX REPORTS!]",
+        "employee_workflow_contract": [
+            f"1. Report directly to {director_name} as a dedicated specialist employee.",
+            "2. Execute real Tier-1 Pro tool work (SOLIDWORKS/Ansys/MATLAB/LTspice/KiCad/STM32/Proteus — ZERO silent fallback; assert every SOLIDWORKS feature + CloseDoc()).",
+            "3. Hand verified numbers & 300-600 DPI visuals to Julian (/mechatronics-agent-publisher) for clean stage/final reporting.",
+            "4. Visually inspect EVERY rendered PNG via read_file + pass engineering_quality_gate.py & peer/Nadia/Claire audit (ZERO self-sign-off).",
+            "5. Register all files via artifact_index.py, append PROJECT_CHRONICLE.md, and package cleanly via release_packager.py --clean-old.",
+        ],
+        "live_upstream_handoff": _collect_upstream_handoff(pr, upstream),
         "upstream_owners": upstream,
         "downstream_mandatory": downstream,
-        "completed_stages": sorted(completed),
-        "last_lesson": state.get("last_lesson", "none"),
-        "mandatory_3_pass_self_check": [
-            "PASS 1 (Sequence & Pro-Tool Lock): Verified upstream deliverables exist on disk; used locked Tier 1 Pro tool natively (ZERO silent fallback to FreeCAD or analytical Python scripts); ran render_skill.py --verify-deliverables.",
-            f"PASS 2 (Mode & Tool Folders): Enforced experience_mode='{exp_mode}' (if beginner -> 6-part course lesson saved in _Learning_Journey/) AND saved native tool files in MATLAB_Simulink/ | SolidWorks_CAD/ | Ansys_FEA_CFD/ | KiCad_PCB/ | LTspice_Analog/ | STM32_Firmware/ + 300-600 DPI renders in _Assets_Rendered/.",
-            "PASS 3 (Persistence & Continuity): Registered all new files via artifact_index.py AND updated live state via session_state.py --checkpoint so the next chat/account resumes with ZERO prompts.",
-        ],
+        "experience_mode": exp_mode,
+        "expanded_learning_contract": (
+            {
+                "ACTIVE": True,
+                "mandatory_lesson_file": next_lesson,
+                "rules": [
+                    "DO NOT abbreviate or skip teaching! Expand and deeply explain EVERY concept, equation, tool step, and design trade-off to teach BOTH the Engineering Director AND enrich the team's Live RAG.",
+                    "1. Lesson Card & Big Picture (Why this stage now?)",
+                    "2. Engineering Mindset & Alternatives (Why this choice over alternatives?)",
+                    "3. Plain-Language Glossary (Define every technical term & unit with real-world analogies)",
+                    "4. Step-by-Step Guided Walkthrough (Explain every number, equation, CAD/FEA/PCB/code action)",
+                    f"5. Save full expanded lesson to `{next_lesson}` & register via artifact_index.py",
+                    "6. Interactive Checkpoint (1-2 quick questions + Wait for Director approval before next stage)",
+                    f"HARD EXIT GATE: session_state.py --checkpoint --require-lesson \"{Path(next_lesson).name}\" will HALT (Exit 7) if this lesson is missing!",
+                ],
+            }
+            if exp_mode == "beginner"
+            else {"ACTIVE": False, "mode": "expert_direct_engineering"}
+        ),
     }
     print(json.dumps(brief, indent=2, ensure_ascii=False))
 

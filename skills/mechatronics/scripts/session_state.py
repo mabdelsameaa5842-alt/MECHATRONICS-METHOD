@@ -12,6 +12,7 @@ import argparse
 import datetime
 import json
 import re
+import sys
 import tomllib
 from pathlib import Path
 from typing import Any
@@ -287,6 +288,7 @@ def main() -> None:
     p.add_argument("--stage", default="", help="Stage/agent ID just completed")
     p.add_argument("--next-agent", default="", help="Next mandatory agent/workflow ID")
     p.add_argument("--pending", default="None", help="Pending user decision or note")
+    p.add_argument("--require-lesson", default="", help="Hard Beginner-Lesson Gate: filename inside _Learning_Journey/ that MUST exist when experience_mode=beginner (HALT exit 7 if missing)")
     p.add_argument("--verify-3pass", action="store_true", help="Run 3-Pass Mandatory Self-Verification + Pro-Tool Lock")
     p.add_argument("--chronicle", action="store_true", help="Append a full engineering history & issue-resolution entry to _mechatronics/PROJECT_CHRONICLE.md")
     p.add_argument("--event", default="", help="Chronicle event title")
@@ -319,6 +321,17 @@ def main() -> None:
     state = load_or_init_state(pr)
 
     if args.checkpoint:
+        if args.require_lesson and state.get("experience_mode") == "beginner":
+            lesson_path = pr / "_Learning_Journey" / Path(args.require_lesson).name
+            if not lesson_path.exists() or lesson_path.stat().st_size < 200:
+                print(json.dumps({
+                    "status": "HALT",
+                    "reason": "MISSING_BEGINNER_LESSON",
+                    "expected_lesson": str(lesson_path),
+                    "experience_mode": "beginner",
+                    "action_required": "experience_mode is 'beginner' (Deep Expanded Learning). You MUST write and save the complete 6-part expanded lesson in _Learning_Journey/ and explain it to the Engineering Director before closing this stage!",
+                }, indent=2, ensure_ascii=False), file=sys.stderr)
+                sys.exit(7)
         if args.stage:
             if args.stage not in state["completed_stages"]:
                 state["completed_stages"].append(args.stage)

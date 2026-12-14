@@ -1,5 +1,11 @@
 # Changelog
 
+## [4.0.0] - 2026-12-14
+### Added
+- **Live Deterministic Runtime Compiler (`render_skill.py`, `RENDERER_VERSION = 4` + `--require-version 4`):** Dynamically injects the Engineering Director identity (`lead_engineer_name`), mandatory live Chat Speaker Prefix (`Icon + Name`), Full-Employee Workflow Contract, live upstream handoff files (`artifact_index.json` + `USER_INPUT_ASSETS.json`), and the full 6-Part Deep Expanded Learning Contract whenever `experience_mode = "beginner"`.
+- **Hard Beginner-Lesson Exit Gate (`session_state.py --checkpoint --require-lesson`):** Emits `HALT: MISSING_BEGINNER_LESSON` (exit code `7`) if a stage attempts to close in `beginner` mode without saving its expanded lesson inside `_Learning_Journey/`.
+- **Clear Separation of Chat Transparency vs Formal Report Attribution:** Live chat always shows the acting specialist & teaches in full depth; formal PDFs/PPTXs remain 100% free of internal agent names and credited to the Engineering Director.
+
 ## [3.2.0] - 2026-12-14
 ### Added
 - **Deterministic Physical Completeness Gate (`scripts/engineering_quality_gate.py` — Exit Code 6):** Rejects sparse/unrouted schematic-less KiCad PCBs (`<25` footprints or `<40` copper traces or missing `.kicad_sch`), blank undimensioned 2D DXF drawings (`<6` real `DIMENSION` entities), and ignored user CAD assets (`USER_INPUT_ASSETS.json`).
