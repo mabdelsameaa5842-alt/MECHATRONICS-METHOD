@@ -1,7 +1,7 @@
 # MECHATRONICS Setup Protocol (Check -> Mode & Alternatives -> Fix)
 
-1. **Check (Full 10-Domain Scan):** Run `scripts/setup.py --status --project-root "{project-root}"` and `scripts/detect_mcp_env.py scan --markdown` in parallel.
-2. **Report Tools & Alternatives:** Show the complete 10-Domain Readiness Table (locally installed Desktop apps, live MCP servers, AND Cloud/Open-Source alternatives for every domain).
+1. **Check (Full 12-Domain Scan):** Run `scripts/setup.py --status --project-root "{project-root}"` and `scripts/detect_mcp_env.py scan --markdown` in parallel.
+2. **Report Tools & Alternatives:** Show the complete 12-Domain Readiness Table (locally installed Desktop apps, live MCP servers, AND Cloud/Open-Source alternatives for every domain).
 3. **Ask Experience Mode & Execution Preferences:** If `_mechatronics/config.toml` does not exist yet (or lacks `[user_experience]`), ask the user to choose:
    - `experience_mode`: `beginner` (Interactive Course Journey — `references/beginner_course_mode.md`) vs `expert` (Direct Engineering).
    - Preferred tool mode per domain (`Desktop` vs `Chrome Cloud` vs `Open-Source`).

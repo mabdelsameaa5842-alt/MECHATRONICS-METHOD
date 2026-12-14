@@ -119,6 +119,16 @@ def check_pro_tool_lock(pr: Path, skill_filter: str = "") -> dict[str, Any]:
             "forbidden_only_exts": {".py"},
             "expected_desc": "Native KiCad PCB (.kicad_pcb)",
         },
+        {
+            "domain": "PUBLICATION_PACK_PDF_AND_PPTX",
+            "skills": {"mechatronics-agent-publisher", "mechatronics-publish-pack"},
+            "locked": True,
+            "folder": pr / "24_Publications_Julian",
+            "required_all_exts": {".pdf", ".pptx"},
+            "required_exts": {".pdf", ".pptx"},
+            "forbidden_only_exts": {".html", ".py"},
+            "expected_desc": "BOTH Self-Contained Comprehensive PDF (.pdf <= 10 MB) AND Native Animated PowerPoint (.pptx)",
+        },
     ]
 
     violations: list[dict[str, Any]] = []
@@ -136,7 +146,10 @@ def check_pro_tool_lock(pr: Path, skill_filter: str = "") -> dict[str, Any]:
             continue
         checked.append(r["domain"])
         names_lower = [f.name.lower() for f in files]
-        has_native = any(any(n.endswith(ext) for ext in r["required_exts"]) for n in names_lower)
+        if "required_all_exts" in r:
+            has_native = all(any(n.endswith(ext) for n in names_lower) for ext in r["required_all_exts"])
+        else:
+            has_native = any(any(n.endswith(ext) for ext in r["required_exts"]) for n in names_lower)
         if not has_native:
             found_rel = [f.relative_to(pr).as_posix() for f in files[:15]]
             violations.append({

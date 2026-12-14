@@ -1,15 +1,15 @@
 ---
 name: mechatronics-setup
-description: 'Environment, Full 10-Domain Toolchain/Alternatives & Experience Mode Setup (Think & Plan). Automatically scan all installed engineering apps, live MCP servers, and cloud/open-source alternatives via detect_mcp_env.py, configure experience_mode (beginner interactive course vs expert), initialize _mechatronics/config.toml + _Learning_Journey/, and report exact readiness.'
+description: 'Environment, Full 12-Domain Toolchain/Alternatives & Experience Mode Setup (Think & Plan). Automatically scan all installed engineering apps, live MCP servers, and cloud/open-source alternatives via detect_mcp_env.py, configure experience_mode (beginner interactive course vs expert), initialize _mechatronics/config.toml + _Learning_Journey/, and report exact readiness.'
 ---
 # Environment, Toolchain Alternatives & Experience Mode Setup (`/mechatronics-setup`)
 
 **Category:** `Think & Plan`
-**Mission:** Run a complete 10-domain scan of installed engineering software, live MCP servers, and cloud/open-source alternatives via `detect_mcp_env.py scan --markdown`, ask the user for `experience_mode` (`beginner` interactive course vs `expert`), and initialize `_mechatronics/config.toml`, `_Learning_Journey/`, and `_mechatronics/RAG_INDEX.md` non-destructively.
+**Mission:** Run a complete 12-domain scan of installed engineering software, live MCP servers, and cloud/open-source alternatives via `detect_mcp_env.py scan --markdown`, ask the user for `experience_mode` (`beginner` interactive course vs `expert`), and initialize `_mechatronics/config.toml`, `_Learning_Journey/`, and `_mechatronics/RAG_INDEX.md` non-destructively.
 
 ## Execution Protocol
 1. Resolve customization via `resolve_customization.py --skill "{skill-root}" --project-root "{project-root}"`.
-2. Run `python "{skill-root}/../mechatronics/scripts/detect_mcp_env.py" scan --markdown` and display the complete 10-domain table (Detected Local Apps + Live MCP Servers + Cloud/Open-Source Alternatives).
+2. Run `python "{skill-root}/../mechatronics/scripts/detect_mcp_env.py" scan --markdown` and display the complete 12-domain table (Detected Local Apps + Live MCP Servers + Cloud/Open-Source Alternatives).
 3. Ask the user to confirm:
    - **Visible Project Path** (never `.gemini/antigravity/scratch` or `AppData`),
    - **Experience Mode:** `🎓 beginner` (Interactive Course Mode — every step explained like a course and saved in `_Learning_Journey/`) vs `⚡ expert` (Direct Engineering),

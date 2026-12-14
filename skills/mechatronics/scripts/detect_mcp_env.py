@@ -112,7 +112,7 @@ def scan() -> dict[str, Any]:
         for pkg in ("win32com", "numpy", "scipy", "sympy", "control", "matplotlib", "ezdxf", "pptx", "reportlab", "pyvisa", "can", "serial")
     }
 
-    # 10 Engineering Domains with Detected Primary Tools + Alternatives
+    # 12 Engineering Domains with Detected Primary Tools + Alternatives
     domains: list[dict[str, Any]] = [
         {
             "id": "cad_3d",

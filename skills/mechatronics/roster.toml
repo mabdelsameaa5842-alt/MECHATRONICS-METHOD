@@ -412,7 +412,7 @@ v_model_stage = "Cross-Cutting & Publication"
 upstream_owners = ["mechatronics-agent-dfm", "mechatronics-agent-drafting", "mechatronics-agent-chief"]
 downstream_mandatory = ["mechatronics-publish-pack", "mechatronics-agent-chief"]
 mcp_servers = ["cad_cad", "pdfcraft", "wordcraft", "deckcraft", "python"]
-role = "Convert CAD/PCB/Simulink/FEA files into 300-600 DPI visual assets and assemble executive PDFs and animated PPTX/HTML presentations while mentoring all 24 agents on File-First Delivery."
+role = "Convert CAD/PCB/Simulink/FEA files into 300-600 DPI visual assets and assemble executive PDFs and comprehensive self-contained PDF (<=10MB) + native animated PPTX + interactive HTML presentations while mentoring all 25 agents on File-First Delivery."
 
 [[workflows]]
 id = "mechatronics-publish-pack"

@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.7.0] - 2026-12-14
+### Added
+- **Triple Executive Publication Mandate (`references/executive_publication_standard.md` + `session_state.py` `PUBLICATION_PACK` gate):** Enforces delivering BOTH a Self-Contained Comprehensive Engineering Report (`.pdf <= 10 MB`, WhatsApp-ready) AND a Native Animated PowerPoint (`.pptx` with Transitions, Entrance Animations & Speaker Notes) PLUS Interactive `.html` and Sendable `.zip`. `render_skill.py --skill mechatronics-agent-publisher --verify-deliverables` halts if either `.pdf` or `.pptx` is missing.
+- **Automated Zero-Conflict CI Checks (`validate_manifests.py`):** Prevents stale count or ZIP-bucket regressions automatically.
+### Fixed
+- Fixed `release_packager.py` `README_DELIVERY.md` bucket keys (`06_ECAD_PCB_SPICE_Proteus` & `08_Measurements_DAQ_BOM_Safety`) so file counts match the actual ZIP folders 100%.
+- Unified all stale references (`25 agents`, `15 workflows`, `12 domains`) across all 41 skills, `roster.toml`, `help.md`, `setup.md`, and `detect_mcp_env.py`.
+
 ## [2.6.0] - 2026-12-14
 ### Added
 - **12-Domain Toolchain Scanner (`detect_mcp_env.py v2.6.0`):** Expanded from 10 to 12 domains by adding `#11 MCU & Circuit Co-Simulation (Proteus VSM / Wokwi / Renode)` and `#12 Measuring, Metrology & Instrumentation (STM32CubeMonitor / Saleae / PulseView / NI LabVIEW / SavvyCAN / PyVISA)`.

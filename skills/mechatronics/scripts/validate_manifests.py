@@ -75,6 +75,17 @@ def main() -> None:
                 if re.search(pat, txt, flags=re.IGNORECASE):
                     errors.append(f"SECURITY/HYGIENE FAIL ({msg}) in {f.relative_to(root)}")
 
+
+    # Self-consistency & zero-conflict check across master/setup/packager (v2.7.0)
+    STALE_CONSISTENCY_CHECKS = [
+        (skills_dir / "mechatronics" / "SKILL.md", r"\b10[- ]domain|\b24[- ]agent|\b14 workflows\b", "Stale 10-domain/24-agent/14-workflow count"),
+        (skills_dir / "mechatronics-setup" / "SKILL.md", r"\b10[- ]domain", "Stale 10-domain count"),
+        (skills_dir / "mechatronics" / "scripts" / "release_packager.py", r"by_bucket\.get\('06_ECAD_PCB_SPICE'\)|by_bucket\.get\('08_BOM_Safety_Standards'\)", "Old ZIP bucket key in README_DELIVERY.md"),
+    ]
+    for fpath, pat, desc in STALE_CONSISTENCY_CHECKS:
+        if fpath.exists() and re.search(pat, fpath.read_text(encoding="utf-8"), flags=re.I):
+            errors.append(f"CONSISTENCY FAIL ({desc}) in {fpath.relative_to(root)}")
+
     if errors:
         for e in errors:
             print(f"ERROR: {e}", file=sys.stderr)
