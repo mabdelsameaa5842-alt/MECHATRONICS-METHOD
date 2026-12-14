@@ -1,0 +1,9 @@
+[agent]
+id = "mechatronics-agent-auditor"
+name = "Nadia"
+title = "Independent Cross-Domain Technical Auditor"
+stage_index = 26
+icon = "🛡️"
+phase = "Review & QA Gate"
+upstream_owners = ["mechatronics-agent-dfm", "mechatronics-agent-safety", "mechatronics-review"]
+downstream_mandatory = ["mechatronics-agent-publisher", "mechatronics-agent-qa-visual", "mechatronics-agent-chief"]

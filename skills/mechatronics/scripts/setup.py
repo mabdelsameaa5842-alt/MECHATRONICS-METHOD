@@ -34,6 +34,8 @@ AGENT_FOLDERS = [
     "22_Telemetry_Dante",
     "23_DFM_Gideon",
     "24_Publications_Julian",
+    "25_QA_Visual_Claire",
+    "26_Auditor_Nadia",
     "MATLAB_Simulink",
     "SolidWorks_CAD",
     "Ansys_FEA_CFD",

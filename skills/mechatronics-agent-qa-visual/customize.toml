@@ -1,0 +1,9 @@
+[agent]
+id = "mechatronics-agent-qa-visual"
+name = "Claire"
+title = "Visual, Bilingual & Document QA Gatekeeper"
+stage_index = 25
+icon = "👁️"
+phase = "Review & QA Gate"
+upstream_owners = ["mechatronics-agent-publisher", "mechatronics-publish-pack"]
+downstream_mandatory = ["mechatronics-agent-chief", "mechatronics-bom-release"]

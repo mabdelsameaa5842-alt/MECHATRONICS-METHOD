@@ -101,6 +101,7 @@ def package_project(
     include_lessons: bool,
     include_heavy: bool,
     register_rag: bool,
+    clean_old: bool = False,
 ) -> dict:
     pr = pr.resolve()
     project_name = pr.name
@@ -111,6 +112,14 @@ def package_project(
     zip_name = f"{project_name}_Release_{safe_ver}.zip"
     zip_path = out_dir / zip_name
     manifest_path = out_dir / f"PACKAGING_MANIFEST_{safe_ver}.json"
+
+    if clean_old:
+        for old in list(out_dir.glob("*.zip")) + list(out_dir.glob("PACKAGING_MANIFEST_*.json")):
+            if old.name not in (zip_name, manifest_path.name):
+                try:
+                    old.unlink()
+                except Exception:
+                    pass
 
     entries: list[dict] = []
     seen_zip_paths: set[str] = set()
@@ -199,6 +208,7 @@ def main() -> None:
     p.add_argument("--include-lessons", action="store_true", help="Include _Learning_Journey lessons in the ZIP")
     p.add_argument("--include-heavy", action="store_true", help="Include heavy solver result binaries (.rst/.rth/.db)")
     p.add_argument("--no-register", action="store_true", help="Skip registering the ZIP in artifact_index.json")
+    p.add_argument("--clean-old", action="store_true", help="Delete older superseded ZIPs/manifests in _Final_Delivery_ZIP/ so only the latest verified release remains")
     args = p.parse_args()
 
     res = package_project(
@@ -207,6 +217,7 @@ def main() -> None:
         include_lessons=args.include_lessons,
         include_heavy=args.include_heavy,
         register_rag=not args.no_register,
+        clean_old=args.clean_old,
     )
     print(json.dumps(res, indent=2, ensure_ascii=False))
 

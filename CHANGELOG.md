@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.0.0] - 2026-12-14
+### Added
+- **2 New Independent QA & Audit Specialists (27 Agents + 15 Workflows = 43 Skills):**
+  - **Claire (`/mechatronics-agent-qa-visual`, Stage 25):** Automated PDF/PPTX visual & bilingual QA gatekeeper (`scripts/visual_qa_gate.py` using `PyMuPDF` word-bbox collision/overflow detection + `python-pptx` checks). Emits `HALT: VISUAL_QA_REJECTED` (exit 5) on any overlapping table text, page overflow, broken Arabic RTL, or missing animations/speaker notes.
+  - **Nadia (`/mechatronics-agent-auditor`, Stage 26):** Independent cross-domain technical auditor enforcing 2nd/3rd-pass cross-tool verification and zero self-sign-off.
+- **Official Light Academic Visual Identity & Mandatory Bilingual EN+AR Editions (`references/visual_identity_spec.md`):** Modeled on clean light academic slides (`Arial/Calibri/Tahoma`, `Paragraph()` wrapped tables, `arabic-reshaper` + `python-bidi` RTL shaping) delivering `_EN.pdf`, `_AR.pdf`, `_EN.pptx`, and `_AR.pptx`.
+- **Full Project History Ledger (`session_state.py --chronicle` -> `_mechatronics/PROJECT_CHRONICLE.md`)** and **`release_packager.py --clean-old`** (retains only the latest verified release ZIP).
+### Changed
+- **Token Optimization (~45–60% Boilerplate Compression):** Consolidated repeated v2.0–v2.6 boilerplate across all sub-skills into one compact `v3.0.0` runtime contract dynamically enforced by `render_skill.py`.
+
 ## [2.7.0] - 2026-12-14
 ### Added
 - **Triple Executive Publication Mandate (`references/executive_publication_standard.md` + `session_state.py` `PUBLICATION_PACK` gate):** Enforces delivering BOTH a Self-Contained Comprehensive Engineering Report (`.pdf <= 10 MB`, WhatsApp-ready) AND a Native Animated PowerPoint (`.pptx` with Transitions, Entrance Animations & Speaker Notes) PLUS Interactive `.html` and Sendable `.zip`. `render_skill.py --skill mechatronics-agent-publisher --verify-deliverables` halts if either `.pdf` or `.pptx` is missing.

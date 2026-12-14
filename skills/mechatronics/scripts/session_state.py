@@ -288,11 +288,32 @@ def main() -> None:
     p.add_argument("--next-agent", default="", help="Next mandatory agent/workflow ID")
     p.add_argument("--pending", default="None", help="Pending user decision or note")
     p.add_argument("--verify-3pass", action="store_true", help="Run 3-Pass Mandatory Self-Verification + Pro-Tool Lock")
+    p.add_argument("--chronicle", action="store_true", help="Append a full engineering history & issue-resolution entry to _mechatronics/PROJECT_CHRONICLE.md")
+    p.add_argument("--event", default="", help="Chronicle event title")
+    p.add_argument("--issue", default="None", help="Problem or error encountered")
+    p.add_argument("--fix", default="", help="Engineering fix & rationale")
+    p.add_argument("--reviewers", default="Independent Peer + Nadia (Auditor)", help="Reviewers who verified this entry")
     args = p.parse_args()
 
     pr = Path(args.project_root) if args.project_root else _find_active_project()
     if not pr or not pr.exists():
         print(json.dumps({"status": "NO_ACTIVE_PROJECT", "message": "No active project found in GLOBAL_RAG_REGISTRY.json. Ask user for project name & visible folder."}, indent=2))
+        return
+
+    if args.chronicle:
+        chron = pr / "_mechatronics" / "PROJECT_CHRONICLE.md"
+        chron.parent.mkdir(parents=True, exist_ok=True)
+        if not chron.exists():
+            chron.write_text(f"# PROJECT CHRONICLE — Full Engineering History & Decision Ledger ({pr.name})\n\n> Auto-maintained by `session_state.py --chronicle` (`MECHATRONICS-METHOD v3.0.0`). Every problem, rejected workaround, engineering fix, and multi-engineer sign-off is permanently recorded here and included in the Final Comprehensive Report (EN & AR).\n\n", encoding="utf-8")
+        entry = (
+            f"## [{_now_utc()}] Stage `{args.stage or 'general'}` — {args.event or 'Engineering Milestone'}\n"
+            f"- **Issue / Trigger:** {args.issue}\n"
+            f"- **Engineering Fix & Rationale:** {args.fix or 'Completed per spec'}\n"
+            f"- **Independent Reviewers & Sign-Off:** {args.reviewers}\n\n"
+        )
+        with chron.open("a", encoding="utf-8") as f:
+            f.write(entry)
+        print(json.dumps({"status": "CHRONICLE_APPENDED", "chronicle_path": str(chron)}, indent=2, ensure_ascii=False))
         return
 
     state = load_or_init_state(pr)
