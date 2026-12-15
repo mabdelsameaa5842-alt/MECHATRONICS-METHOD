@@ -48,7 +48,26 @@ def _should_skip(path: Path, include_heavy: bool) -> bool:
 
 
 def _collect_sources(pr: Path, include_lessons: bool) -> list[tuple[str, list[Path]]]:
-    buckets: list[tuple[str, list[Path]]] = [
+    final_dir = pr / "00_FINAL_DELIVERABLES"
+    internal_dir = pr / "_INTERNAL_TEAM_OFFICE"
+    if final_dir.exists():
+        # Clean Two-Zone v5.1.0 Layout: Package ONLY verified final deliverables (zero internal agent drafts/memories!)
+        native = final_dir / "03_Native_Pro_Models"
+        buckets: list[tuple[str, list[Path]]] = [
+            ("01_Executive_Report", [final_dir / "01_Reports_EN_AR", pr / "_Assets_Rendered"]),
+            ("02_Drawings_PrintReady", [final_dir / "02_Drawings_PrintReady"]),
+            ("03_MATLAB_Simulink", [native / "MATLAB_Simulink"]),
+            ("04_SolidWorks_CAD", [native / "SolidWorks_CAD"]),
+            ("05_Ansys_FEA_CFD", [native / "Ansys_FEA_CFD"]),
+            ("06_ECAD_PCB_SPICE_Proteus", [native / "KiCad_PCB", native / "LTspice_Analog", native / "Proteus_Sim"]),
+            ("07_Firmware_RTL_OS", [native / "STM32_Firmware", native / "RTL_Verilog_Sim", native / "OS_QEMU_Sim"]),
+            ("08_Measurements_DAQ_BOM_Safety", [native / "Measurements_DAQ"]),
+        ]
+        if include_lessons:
+            buckets.append(("09_Learning_Journey", [internal_dir / "_Learning_Journey", pr / "_Learning_Journey"]))
+        return buckets
+
+    buckets = [
         ("01_Executive_Report", [pr / "24_Publications_Julian", pr / "_Assets_Rendered"]),
         ("02_Drawings_PrintReady", [pr / "16_Drafting_Arthur"]),
         ("03_MATLAB_Simulink", [pr / "MATLAB_Simulink", pr / "04_Dynamics_Henrik", pr / "05_Control_Clara"]),

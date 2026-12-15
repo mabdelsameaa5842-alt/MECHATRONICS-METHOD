@@ -34,9 +34,16 @@ def print_digest(roster: dict) -> None:
         dn = ", ".join(wf.get("downstream_mandatory", []))
         print(f"| {wf['category']} | `/{wf['id']}` | {wf['title']} | {dn} |")
 
-def rag_search(skill_root: Path, query: str, project_root: str) -> None:
+def rag_search(skill_root: Path, query: str, project_root: str, agent_id: str = "") -> None:
     q = query.lower()
-    results = {"query": query, "experts_canon_hits": [], "project_artifact_hits": [], "workspace_map_hits": []}
+    results = {"query": query, "scoped_agent": agent_id or None, "agent_private_rag": None, "experts_canon_hits": [], "project_artifact_hits": [], "workspace_map_hits": []}
+    if agent_id:
+        try:
+            from agent_memory import recall_agent
+            pr = Path(project_root) if project_root else None
+            results["agent_private_rag"] = recall_agent(pr, agent_id, query)
+        except Exception as exc:
+            results["agent_private_rag"] = {"error": str(exc)}
     canon = skill_root / "references" / "experts_canon.md"
     if canon.exists():
         results["experts_canon_hits"] = [ln for ln in canon.read_text(encoding="utf-8").splitlines() if q in ln.lower()][:15]
@@ -69,7 +76,7 @@ def main() -> None:
     roster = load_roster(skill_root)
 
     if args.rag or args.search:
-        rag_search(skill_root, args.rag or args.search, args.project_root)
+        rag_search(skill_root, args.rag or args.search, args.project_root, agent_id=args.agent)
         return
     if args.agent:
         match = [a for a in roster["agents"] if args.agent in (a["id"], a["name"].lower())]

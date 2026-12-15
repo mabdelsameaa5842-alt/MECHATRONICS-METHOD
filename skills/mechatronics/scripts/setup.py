@@ -167,6 +167,7 @@ def main() -> None:
     p.add_argument("--experience-mode", choices=["beginner", "expert"], default="beginner")
     p.add_argument("--course-language", choices=["ar", "en"], default="ar")
     p.add_argument("--director-name", default="", help="Name & title of the Engineering Director (user)")
+    p.add_argument("--layout", choices=["two_zone", "legacy"], default="two_zone", help="Clean Two-Zone (00_FINAL_DELIVERABLES + _INTERNAL_TEAM_OFFICE) or legacy flat layout")
     p.add_argument("--set-mode", choices=["beginner", "expert"], default="", help="Switch experience_mode on an existing project")
     p.add_argument("--status", action="store_true")
     args = p.parse_args()
@@ -195,8 +196,41 @@ def main() -> None:
         return
 
     (m_dir / "custom").mkdir(parents=True, exist_ok=True)
-    for folder in AGENT_FOLDERS:
-        (pr / folder).mkdir(parents=True, exist_ok=True)
+    if args.layout == "two_zone" and not (pr / "00_Chief_Viktor").exists():
+        # Clean Two-Zone v5.1.0 File Empire
+        for sub in (
+            "00_FINAL_DELIVERABLES/01_Reports_EN_AR",
+            "00_FINAL_DELIVERABLES/02_Drawings_PrintReady",
+            "00_FINAL_DELIVERABLES/03_Native_Pro_Models/MATLAB_Simulink",
+            "00_FINAL_DELIVERABLES/03_Native_Pro_Models/SolidWorks_CAD",
+            "00_FINAL_DELIVERABLES/03_Native_Pro_Models/Ansys_FEA_CFD",
+            "00_FINAL_DELIVERABLES/03_Native_Pro_Models/KiCad_PCB",
+            "00_FINAL_DELIVERABLES/03_Native_Pro_Models/LTspice_Analog",
+            "00_FINAL_DELIVERABLES/03_Native_Pro_Models/Proteus_Sim",
+            "00_FINAL_DELIVERABLES/03_Native_Pro_Models/STM32_Firmware",
+            "00_FINAL_DELIVERABLES/03_Native_Pro_Models/RTL_Verilog_Sim",
+            "00_FINAL_DELIVERABLES/03_Native_Pro_Models/OS_QEMU_Sim",
+            "00_FINAL_DELIVERABLES/03_Native_Pro_Models/Measurements_DAQ",
+            "00_FINAL_DELIVERABLES/04_Release_ZIP",
+            "_INTERNAL_TEAM_OFFICE/War_Room_Logs",
+            "_INTERNAL_TEAM_OFFICE/_Brainstorming",
+            "_INTERNAL_TEAM_OFFICE/_Learning_Journey",
+            "_Assets_Rendered",
+        ):
+            (pr / sub).mkdir(parents=True, exist_ok=True)
+        for folder in AGENT_FOLDERS[:27]:
+            (pr / "_INTERNAL_TEAM_OFFICE" / "Agents" / folder / "Work_Notes").mkdir(parents=True, exist_ok=True)
+    else:
+        for folder in AGENT_FOLDERS:
+            (pr / folder).mkdir(parents=True, exist_ok=True)
+
+    # Auto-initialize Permanent Cross-Project Company Brain + Per-Agent Private Memory & Scoped RAG
+    try:
+        from agent_memory import init_brain, init_project
+        init_brain()
+        init_project(pr)
+    except Exception:
+        pass
 
     active_mode = args.set_mode or args.experience_mode
     created = False

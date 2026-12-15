@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.1.0] - 2026-12-15
+### Added
+- **Permanent Cross-Project Self-Learning Company Brain (`agent_memory.py` -> `D:\Workspace_Data\Mechatronics_Company_Brain\`):** Every one of the 27 specialists owns a permanent lifetime headquarters (`IDENTITY_CARD.md`, `CAREER_EXPERIENCE_LOG.md`, `REUSABLE_PLAYBOOK.md`, `PERSONAL_RAG_INDEX.json`) that accumulates speed-ups, verified snippets, and avoided pitfalls across ALL projects.
+- **Per-Agent Private Project Memory & Scoped RAG (`AGENT_MEMORY.md` + `AGENT_RAG.json` + `knowledge.py --agent <id> --rag`):** Isolates every specialist's private project memory and file index from other domains, auto-injected into every isolated task by `render_skill.py`.
+- **Clean Two-Zone Project Architecture (`setup.py` + `release_packager.py`):** Strictly separates clean final deliverables (`00_FINAL_DELIVERABLES/`) from internal specialist offices (`_INTERNAL_TEAM_OFFICE/Agents/`, `War_Room_Logs/`, `_Brainstorming/`, `_Learning_Journey/`), with 100% backward compatibility for existing projects.
+
 ## [5.0.0] - 2026-12-15
 ### Added
 - **True Isolated-Subagent Execution & 3-Round High-Collision War Room (`references/war_room_and_subagent_protocol.md` + `RENDERER_VERSION = 5`):** Eliminates monolithic roleplay soup (`Elena + Freya + Viktor:` in 1 turn). Enforces 1 dedicated visible task/subagent per active specialist (`1..K`), followed by 3 separate War Room rounds (`Round 1: Cross-Domain Clashes` -> `Round 2: Forced Redesign BEFORE -> AFTER` -> `Round 3: Nadia + Claire + Iris Adversarial Stress-Test`), closing ALWAYS with **Viktor's Binding Final Verdict** (`APPROVE` | `REJECT & REWORK <Specialist>` | `ESCALATE TO ENGINEERING DIRECTOR`).

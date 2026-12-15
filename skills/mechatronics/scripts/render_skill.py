@@ -21,6 +21,7 @@ import sys
 import tomllib
 from pathlib import Path
 
+from agent_memory import AGENT_MAP, recall_agent
 from session_state import check_pro_tool_lock, load_or_init_state
 
 RENDERER_VERSION = 5
@@ -200,6 +201,17 @@ def main() -> None:
     agent_title = node.get("title", "Mechatronics Specialist") if node else "Mechatronics Specialist"
     next_lesson = _next_lesson_filename(state.get("lessons_saved", []), args.skill)
 
+    agent_brain_context = None
+    if args.skill in AGENT_MAP:
+        try:
+            agent_brain_context = recall_agent(pr, args.skill)
+            agent_brain_context["mandatory_self_learning_commands"] = {
+                "log_project_memory": f'python "{{skill-root}}/../mechatronics/scripts/agent_memory.py" --log --project-root "{pr}" --agent "{args.skill}" --kind <decision|clash|mutation|pitfall> --text "<concise technical takeaway>"',
+                "distill_permanent_career_brain": f'python "{{skill-root}}/../mechatronics/scripts/agent_memory.py" --distill-career --agent "{args.skill}" --project "{pr.name}" --lesson "<reusable engineering insight>" --playbook "<reusable formula/snippet/rule>"',
+            }
+        except Exception:
+            agent_brain_context = None
+
     brief = {
         "status": "GATE_PASS",
         "renderer_version": RENDERER_VERSION,
@@ -237,6 +249,7 @@ def main() -> None:
                 "Step K+4 (ALWAYS FINAL): Viktor — Chief Architect Final Verdict (explicitly issues APPROVE, REJECT & REWORK <Specialist>, or ESCALATE TO ENGINEERING DIRECTOR).",
             ],
             "protocol_reference": "references/war_room_and_subagent_protocol.md",
+            "agent_private_memory_and_brain": agent_brain_context,
         },
         "live_upstream_handoff": _collect_upstream_handoff(pr, upstream),
         "upstream_owners": upstream,
