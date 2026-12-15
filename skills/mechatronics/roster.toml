@@ -309,6 +309,16 @@ phase = "Review & QA Gate"
 upstream_owners = ["mechatronics-agent-dfm", "mechatronics-agent-safety", "mechatronics-review"]
 downstream_mandatory = ["mechatronics-agent-publisher", "mechatronics-agent-qa-visual", "mechatronics-agent-chief"]
 
+[[agents]]
+id = "mechatronics-agent-voice-brief"
+name = "Karim"
+title = "Egyptian Executive Voice Briefing & Dialect QA Lead"
+stage_index = 27
+icon = "🎙️"
+phase = "Final Fixed Audio Delivery"
+upstream_owners = ["mechatronics-agent-chief", "mechatronics-agent-publisher", "mechatronics-agent-qa-visual"]
+downstream_mandatory = ["user"]
+
 [[workflows]]
 id = "mechatronics-setup"
 title = "Environment & MCP Project Setup"

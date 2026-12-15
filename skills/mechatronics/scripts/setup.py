@@ -36,6 +36,7 @@ AGENT_FOLDERS = [
     "24_Publications_Julian",
     "25_QA_Visual_Claire",
     "26_Auditor_Nadia",
+    "27_Voice_Brief_Karim",
     "MATLAB_Simulink",
     "SolidWorks_CAD",
     "Ansys_FEA_CFD",
@@ -218,7 +219,7 @@ def main() -> None:
             "_Assets_Rendered",
         ):
             (pr / sub).mkdir(parents=True, exist_ok=True)
-        for folder in AGENT_FOLDERS[:27]:
+        for folder in AGENT_FOLDERS[:28]:
             (pr / "_INTERNAL_TEAM_OFFICE" / "Agents" / folder / "Work_Notes").mkdir(parents=True, exist_ok=True)
     else:
         for folder in AGENT_FOLDERS:

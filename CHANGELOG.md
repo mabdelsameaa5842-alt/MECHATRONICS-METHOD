@@ -1,5 +1,10 @@
 # Changelog
 
+## [5.2.0] - 2026-12-15
+### Added
+- **Specialist #28 (`Stage 27` — `🎙️ Karim` / `/mechatronics-agent-voice-brief`) — Permanent Final Fixed Task (`44` Skills Total):** Independent Egyptian Arabic Executive Voice Briefing & Dialect QA Lead permanently wired as `Step K+5` after Viktor's Verdict.
+- **Studio Egyptian Voice Engine (`voice_brief_engine.py` + `egyptian_dialect_master_prompt.md` + `egyptian_engineering_lexicon.json`):** Strictly bans robotic `gTTS`; uses Tier-1 `Gemini Native TTS` (`gemini-3.8-flash-tts`) or Tier-2 `Microsoft Neural Egyptian Arabic` (`ar-EG-ShakirNeural` / `ar-EG-SalmaNeural`) + `ffmpeg -14 LUFS` mastering, self-learning pronunciation lexicon RAG, and mandatory 3-Pass Audio Listen-Back QA via `read_file`.
+
 ## [5.1.0] - 2026-12-15
 ### Added
 - **Permanent Cross-Project Self-Learning Company Brain (`agent_memory.py` -> `D:\Workspace_Data\Mechatronics_Company_Brain\`):** Every one of the 27 specialists owns a permanent lifetime headquarters (`IDENTITY_CARD.md`, `CAREER_EXPERIENCE_LOG.md`, `REUSABLE_PLAYBOOK.md`, `PERSONAL_RAG_INDEX.json`) that accumulates speed-ups, verified snippets, and avoided pitfalls across ALL projects.

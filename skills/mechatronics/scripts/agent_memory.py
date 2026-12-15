@@ -49,6 +49,7 @@ AGENT_MAP: dict[str, tuple[str, str]] = {
     "mechatronics-agent-publisher": ("24_Publications_Julian", "Julian"),
     "mechatronics-agent-qa-visual": ("25_QA_Visual_Claire", "Claire"),
     "mechatronics-agent-auditor": ("26_Auditor_Nadia", "Nadia"),
+    "mechatronics-agent-voice-brief": ("27_Voice_Brief_Karim", "Karim"),
 }
 
 

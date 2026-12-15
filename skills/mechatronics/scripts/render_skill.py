@@ -54,6 +54,7 @@ AGENT_ICONS = {
     "mechatronics-agent-publisher": "🎨",
     "mechatronics-agent-qa-visual": "👁️",
     "mechatronics-agent-auditor": "🛡️",
+    "mechatronics-agent-voice-brief": "🎙️",
 }
 
 
@@ -246,7 +247,8 @@ def main() -> None:
                 "Step K+1: War Room Round 1 — Cross-Domain Clashes & Contradictions (each specialist speaks in distinct voice; >= 2 hard physics/interface clashes required; zero polite agreement).",
                 "Step K+2: War Room Round 2 — Forced Redesign & Counter-Proposals (each challenged specialist visibly mutates their own design/numbers in an explicit BEFORE -> AFTER delta table).",
                 "Step K+3: War Room Round 3 — Independent Adversarial Stress-Test (Nadia + Claire + Iris verify zero residual cross-domain contradictions or visual defects).",
-                "Step K+4 (ALWAYS FINAL): Viktor — Chief Architect Final Verdict (explicitly issues APPROVE, REJECT & REWORK <Specialist>, or ESCALATE TO ENGINEERING DIRECTOR).",
+                "Step K+4: Viktor — Chief Architect Final Verdict (explicitly issues APPROVE, REJECT & REWORK <Specialist>, or ESCALATE TO ENGINEERING DIRECTOR).",
+                "Step K+5 (ALWAYS FINAL FIXED TASK): Karim (/mechatronics-agent-voice-brief) — Analyzes ONLY verified completed deliverables, generates broadcast-grade Egyptian Arabic Voice Note (.mp3, -14 LUFS; gTTS strictly banned), and passes 3-round read_file audio listen-back QA.",
             ],
             "protocol_reference": "references/war_room_and_subagent_protocol.md",
             "agent_private_memory_and_brain": agent_brain_context,
