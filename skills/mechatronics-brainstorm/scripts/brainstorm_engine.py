@@ -89,6 +89,7 @@ def main() -> None:
 
     s_open = sub.add_parser("open-composer", help="Open brainstorm-composer.html in Chrome")
     s_open.add_argument("--no-launch", action="store_true", help="Only print path without launching browser")
+    s_open.add_argument("--keep-alive", action="store_true", help="Wait while Chrome is open (use with IsDaemon=true when Chrome is not already running)")
 
     s_list = sub.add_parser("list", help="List available engineering ideation techniques")
     s_list.add_argument("--category", default="")
@@ -119,8 +120,17 @@ def main() -> None:
             "status": "COMPOSER_READY",
             "html_path": str(html.resolve()),
             "launched_with": launched,
+            "keep_alive": bool(args.keep_alive),
             "methods_count": len(_load_methods()),
-        }, indent=2, ensure_ascii=False))
+        }, indent=2, ensure_ascii=False), flush=True)
+        if args.keep_alive and not args.no_launch and os.name == "nt":
+            import time
+            time.sleep(2.5)
+            while True:
+                chk = subprocess.run(["tasklist", "/FI", "IMAGENAME eq chrome.exe"], capture_output=True, text=True)
+                if "chrome.exe" not in chk.stdout.lower():
+                    break
+                time.sleep(3.0)
         return
 
     if args.cmd == "list":

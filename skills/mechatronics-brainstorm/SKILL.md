@@ -9,12 +9,12 @@ description: 'Interactive Engineering Brainstorming Studio & TRIZ Trade-Off (Thi
 
 ## Execution Protocol (v4.1.0)
 1. **Pre-Flight Compiler:** Run `python "{skill-root}/../mechatronics/scripts/render_skill.py" --project-root "{project-root}" --skill "mechatronics-brainstorm" --require-version 4`.
-2. **Launch Interactive Chrome Brainstorm Composer (Default):**
-   - If the user has NOT yet pasted a composed technique batch, launch the offline Chrome UI immediately:
+2. **Launch Interactive Chrome Brainstorm Composer (Default — Persistent Daemon Mode on Windows):**
+   - If the user has NOT yet pasted a composed technique batch, launch the offline Chrome UI using **`--keep-alive` with `IsDaemon: true` and `WaitMsBeforeAsync: 2500`** (CRITICAL on Windows: without `--keep-alive` + `IsDaemon: true`, if Chrome was not already running, the terminal job object closes Chrome as soon as the command exits!):
      ```bash
-     python "{skill-root}/scripts/brainstorm_engine.py" open-composer
+     python "{skill-root}/scripts/brainstorm_engine.py" open-composer --keep-alive
      ```
-   - Tell the Engineering Director in one clear sentence: *"فتحت لك استوديو العصف الذهني الهندسي في Chrome (`brainstorm-composer.html`) — اختر أسلوب الجلسة والطرق التي تفضلها واضغط **Copy Prompt** ثم الصقه هنا (أو قل لي 'نكمل داخل الشات')."*
+   - Never blindly claim "Chrome opened" without confirming a live Chrome window (`Get-Process chrome`). Always also provide the clickable path to `_Brainstorm_Studio.html` and say: *"حاولت فتح استوديو العصف الذهني في المتصفح (`_Brainstorm_Studio.html`) — اختر أسلوب الجلسة والطرق التي تفضلها واضغط **Copy Session Prompt** ثم الصقه هنا (ولو لم تظهر النافذة اضغط مباشرةً على الرابط أو قل لي 'نكمل داخل الشات')."*
 3. **Persist Every Idea (`brainstorm_engine.py`):**
    - Run `brainstorm_engine.py start --project-root "{project-root}" --topic "<topic>" --goal "<goal>" --mode <facilitator|co-inventor|autonomous>`.
    - Log every generated idea, critique, technique switch, and decision via `brainstorm_engine.py add ...` into `_Brainstorming/<slug>/ideas.md` (auto-indexed in Live RAG).
