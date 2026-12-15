@@ -41,12 +41,41 @@ def _slugify(text: str) -> str:
 
 
 def _open_in_chrome(html_path: Path) -> str:
-    url = html_path.resolve().as_uri()
+    # Copy to a clean ASCII path when available to avoid Windows Arabic-path URI quirks
+    target = html_path.resolve()
+    ascii_mirror = Path(r"D:\Workspace_Data\Mechatronics_Projects\_Brainstorm_Studio.html")
+    if ascii_mirror.parent.exists():
+        try:
+            ascii_mirror.write_text(target.read_text(encoding="utf-8"), encoding="utf-8")
+            target = ascii_mirror
+        except Exception:
+            pass
+
+    url = target.as_uri()
     chrome_candidates = [
         Path(os.environ.get("ProgramFiles", "")) / "Google/Chrome/Application/chrome.exe",
         Path(os.environ.get("ProgramFiles(x86)", "")) / "Google/Chrome/Application/chrome.exe",
         Path(os.environ.get("LOCALAPPDATA", "")) / "Google/Chrome/Application/chrome.exe",
     ]
+    if os.name == "nt":
+        flags = 0x00000008 | 0x00000200 | 0x01000000  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_BREAKAWAY_FROM_JOB
+        for ch in chrome_candidates:
+            if ch.exists():
+                try:
+                    subprocess.Popen(
+                        [str(ch), "--new-window", url],
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        creationflags=flags,
+                        close_fds=True,
+                    )
+                    return f"chrome_detached ({ch}) -> {url}"
+                except Exception:
+                    os.startfile(str(target))
+                    return f"os.startfile -> {target}"
+        os.startfile(str(target))
+        return f"os.startfile -> {target}"
+
     for ch in chrome_candidates:
         if ch.exists():
             subprocess.Popen([str(ch), url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
