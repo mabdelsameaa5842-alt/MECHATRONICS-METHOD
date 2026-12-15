@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.0.0] - 2026-12-15
+### Added
+- **True Isolated-Subagent Execution & 3-Round High-Collision War Room (`references/war_room_and_subagent_protocol.md` + `RENDERER_VERSION = 5`):** Eliminates monolithic roleplay soup (`Elena + Freya + Viktor:` in 1 turn). Enforces 1 dedicated visible task/subagent per active specialist (`1..K`), followed by 3 separate War Room rounds (`Round 1: Cross-Domain Clashes` -> `Round 2: Forced Redesign BEFORE -> AFTER` -> `Round 3: Nadia + Claire + Iris Adversarial Stress-Test`), closing ALWAYS with **Viktor's Binding Final Verdict** (`APPROVE` | `REJECT & REWORK <Specialist>` | `ESCALATE TO ENGINEERING DIRECTOR`).
+- **27-Specialist Engineering Persona DNA (`references/specialist_personas_dna.md`):** Distinct engineering voices, non-negotiable physics red lines, and primary War Room clash partners injected live via `render_skill.py --require-version 5`.
+- **160-Method High-Precision Chrome Brainstorming Studio (`brainstorm-composer.html` + `mechatronics-methods.csv`):** Expanded from 50 to **160 deep mechatronics methods across 14 engineering domains**, with `Great For` Goal Filters, `AI Chooses +1`, `Invent +1`, `Random 4`, **Zero-Stub Rich Precision Prompts** (full execution directive + mandatory quantitative deliverable + v5.0.0 War Room protocol), Obsidian/Emerald/Lime UI, EN default + instant `EN | عربي` RTL toggle, and `--keep-alive` persistent Chrome launch.
+
 ## [4.1.1] - 2026-12-15
 ### Changed
 - **Premium `MohamedPortfolio`-Grade Chrome Brainstorming UI (`brainstorm-composer.html`):** Upgraded to Obsidian Dark Studio aesthetic (`#07090c` + Emerald `#10b981` + Electric Lime `#a3f717` + Architectural Blueprint Grid + Floating Glass Pill Navbar + Dark/Light Theme toggle), **English (`EN`) default** with instant **`EN | عربي`** full LTR/RTL switcher, live removable selected-method pills tray, `/` keyboard search shortcut, and animated copy toast (100% offline).

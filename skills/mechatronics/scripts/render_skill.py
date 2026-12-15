@@ -23,7 +23,7 @@ from pathlib import Path
 
 from session_state import check_pro_tool_lock, load_or_init_state
 
-RENDERER_VERSION = 4
+RENDERER_VERSION = 5
 
 AGENT_ICONS = {
     "mechatronics-agent-chief": "🏗️",
@@ -99,6 +99,16 @@ def _collect_upstream_handoff(pr: Path, upstream_ids: list[str]) -> dict:
         "upstream_verified_files": matched[:20],
         "user_real_cad_assets": user_assets,
     }
+
+
+def _read_persona_dna(scripts_dir: Path, agent_name: str) -> str:
+    dna_file = scripts_dir.parent / "references" / "specialist_personas_dna.md"
+    if dna_file.exists() and agent_name:
+        key = f"**{agent_name}**"
+        for line in dna_file.read_text(encoding="utf-8").splitlines():
+            if key in line:
+                return line.strip()
+    return "Distinct quantitative engineering specialist — enforce domain physics red lines and resist artificial consensus."
 
 
 def _next_lesson_filename(lessons: list[str], skill_id: str) -> str:
@@ -214,6 +224,19 @@ def main() -> None:
                 "Pass 3 (Independent Adversarial Audit — Nadia & Claire): Challenge hidden assumptions, check cross-domain numerical contradictions, inspect visual outputs via read_file, and confirm zero premature sign-off.",
             ],
             "required_response_badge": "Include a compact 3-line '3-Pass Deep Audit' summary confirming Pass 1, Pass 2, and Pass 3 findings before handing off to the Engineering Director.",
+        },
+        "isolated_execution_and_war_room_v5": {
+            "ACTIVE": True,
+            "specialist_persona_dna": _read_persona_dna(scripts_dir, agent_name),
+            "anti_roleplay_soup_guard": "STRICTLY FORBIDDEN to lump multiple specialists into one monolithic reply (e.g., 'Elena + Freya + Viktor:') with 3 generic checklist steps! Every participating specialist MUST execute in its OWN isolated task/subagent with its own visible checklist row.",
+            "mandatory_visible_task_blueprint": [
+                "Steps 1..K: 1 dedicated visible update_steps row + isolated invoke_subagent per active specialist (each carrying only its own Persona DNA and producing its own standalone file/numbers).",
+                "Step K+1: War Room Round 1 — Cross-Domain Clashes & Contradictions (each specialist speaks in distinct voice; >= 2 hard physics/interface clashes required; zero polite agreement).",
+                "Step K+2: War Room Round 2 — Forced Redesign & Counter-Proposals (each challenged specialist visibly mutates their own design/numbers in an explicit BEFORE -> AFTER delta table).",
+                "Step K+3: War Room Round 3 — Independent Adversarial Stress-Test (Nadia + Claire + Iris verify zero residual cross-domain contradictions or visual defects).",
+                "Step K+4 (ALWAYS FINAL): Viktor — Chief Architect Final Verdict (explicitly issues APPROVE, REJECT & REWORK <Specialist>, or ESCALATE TO ENGINEERING DIRECTOR).",
+            ],
+            "protocol_reference": "references/war_room_and_subagent_protocol.md",
         },
         "live_upstream_handoff": _collect_upstream_handoff(pr, upstream),
         "upstream_owners": upstream,

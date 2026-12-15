@@ -7,12 +7,13 @@ description: 'High-Collision Design Review Board (PDR/CDR) (Think & Plan). Conve
 **Category:** `Think & Plan`
 **Mission:** Convene 4-6 distinct specialists (e.g., Lukas, Dieter, Maya, Kael, Iris) in a real, high-collision roundtable — resisting artificial consensus to surface cross-domain clashes, logging persistent memory.md, and outputting a self-contained HTML keepsake.
 
-## Execution Protocol
-1. Resolve customization via `resolve_customization.py --skill "{skill-root}" --project-root "{project-root}"`.
-2. Verify all required upstream artifacts exist from `/mechatronics-agent-chief`. If an upstream artifact is missing or must be modified, trigger the **Upstream Rollback Guard** and advise re-invoking the owning upstream specialist first.
-3. Execute deterministically using real MCP tools and Python helper scripts (`STRICT_REAL_SOLVE` — zero fabricated outputs).
-4. **Controlled Failure Protocol:** On any tool/MCP/solver/check failure, emit `HALT: <REASON>`, diagnose root cause, present `INCIDENT_FIX_PLAN.md` (wait for user approval), verify the fix, then present `CONTINUATION_PLAN.md` (wait for second user approval) before continuing.
-5. **Mandatory Next-Step Card:** Close every completed run by reporting verified outputs and directing the user to the exact mandatory next step: `/mechatronics-review`, `/mechatronics-agent-chief` (and **Viktor** `/mechatronics-agent-chief` for Final Sign-Off on release).
+## Execution Protocol (`v5.0.0` — Isolated Specialists + 3-Round War Room + Viktor Final Veto)
+1. Run `render_skill.py --project-root "{project-root}" --skill "mechatronics-design-review" --require-version 5` to load `specialist_personas_dna.md` and `war_room_and_subagent_protocol.md`.
+2. **Steps `1..K` (Isolated Specialist Briefs — Zero Roleplay Soup):** Publish a visible live checklist (`update_steps`, up to 12 steps) with **1 dedicated isolated subagent/task per active specialist** (e.g., Lukas, Dieter, Freya, Maya, Kael, Gideon, Iris). Each specialist independently audits the design from their own `Persona DNA` and red lines.
+3. **Step `K+1` (`⚔️ War Room Round 1 — Clashes & Contradictions`):** Convene all specialists in distinct, unmistakable voices to attack cross-domain clashes (thermal vs mechanical, EMC vs firmware, local cost vs safety). **Artificial consensus is strictly forbidden.**
+4. **Step `K+2` (`🔧 War Room Round 2 — Forced Redesign BEFORE -> AFTER`):** Every challenged specialist visibly mutates their own numbers/geometry/architecture and publishes an explicit `BEFORE -> AFTER` delta table.
+5. **Step `K+3` (`🛡️ War Room Round 3 — Adversarial Audit`):** **Nadia**, **Claire**, and **Iris** independently stress-test all converged numbers, tolerances, safety margins, and visuals.
+6. **Step `K+4` (`🧠 Viktor — Chief Architect Final Verdict`, ALWAYS FINAL):** **Viktor** reviews all 3 rounds and issues a binding verdict: **`✅ APPROVE`**, **`🔁 REJECT & REWORK (<Specialist>)`**, or **`⚖️ ESCALATE TO ENGINEERING DIRECTOR`**. Log persistent `memory.md` and output a self-contained HTML keepsake.
 
 ## MECHATRONICS v4.0.0 Compact Runtime Contract (Zero-Bloat)
 - **Pre-Flight & Post-Flight:** Run `render_skill.py --project-root "{project-root}" --skill "mechatronics-design-review" --require-version 4` before work (`HALT` on missing upstream), and `--verify-deliverables` after work (`Pro-Tools-First Hard Lock`: SOLIDWORKS/Ansys/MATLAB/LTspice/KiCad/STM32 — zero silent fallback).
