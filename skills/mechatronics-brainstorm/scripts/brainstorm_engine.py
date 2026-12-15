@@ -41,7 +41,7 @@ def _slugify(text: str) -> str:
 
 
 def _open_in_chrome(html_path: Path) -> str:
-    # Copy to a clean ASCII path when available to avoid Windows Arabic-path URI quirks
+    # Mirror to a clean ASCII path when available to avoid Windows Arabic-path URI quirks
     target = html_path.resolve()
     ascii_mirror = Path(r"D:\Workspace_Data\Mechatronics_Projects\_Brainstorm_Studio.html")
     if ascii_mirror.parent.exists():
@@ -52,36 +52,17 @@ def _open_in_chrome(html_path: Path) -> str:
             pass
 
     url = target.as_uri()
-    chrome_candidates = [
-        Path(os.environ.get("ProgramFiles", "")) / "Google/Chrome/Application/chrome.exe",
-        Path(os.environ.get("ProgramFiles(x86)", "")) / "Google/Chrome/Application/chrome.exe",
-        Path(os.environ.get("LOCALAPPDATA", "")) / "Google/Chrome/Application/chrome.exe",
-    ]
     if os.name == "nt":
-        flags = 0x00000008 | 0x00000200 | 0x01000000  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_BREAKAWAY_FROM_JOB
-        for ch in chrome_candidates:
-            if ch.exists():
-                try:
-                    subprocess.Popen(
-                        [str(ch), "--new-window", url],
-                        stdout=subprocess.DEVNULL,
-                        stderr=subprocess.DEVNULL,
-                        creationflags=flags,
-                        close_fds=True,
-                    )
-                    return f"chrome_detached ({ch}) -> {url}"
-                except Exception:
-                    os.startfile(str(target))
-                    return f"os.startfile -> {target}"
-        os.startfile(str(target))
-        return f"os.startfile -> {target}"
+        # Open via Windows shell `start` (attaches to the user's already-running default browser, e.g. Brave/Chrome/Edge, so it stays open permanently!)
+        try:
+            os.startfile(str(target))
+            return f"windows_default_browser (start) -> {target}"
+        except Exception:
+            subprocess.Popen(["cmd", "/c", "start", "", str(target)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return f"cmd_start -> {target}"
 
-    for ch in chrome_candidates:
-        if ch.exists():
-            subprocess.Popen([str(ch), url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            return f"chrome ({ch})"
     webbrowser.open(url)
-    return "default_browser"
+    return f"default_browser -> {url}"
 
 
 def _register_rag(project_root: Path, rel_path: str, title: str) -> None:
