@@ -1,5 +1,11 @@
 # Changelog
 
+## [4.1.1] - 2026-12-15
+### Changed
+- **Premium `MohamedPortfolio`-Grade Chrome Brainstorming UI (`brainstorm-composer.html`):** Upgraded to Obsidian Dark Studio aesthetic (`#07090c` + Emerald `#10b981` + Electric Lime `#a3f717` + Architectural Blueprint Grid + Floating Glass Pill Navbar + Dark/Light Theme toggle), **English (`EN`) default** with instant **`EN | عربي`** full LTR/RTL switcher, live removable selected-method pills tray, `/` keyboard search shortcut, and animated copy toast (100% offline).
+### Fixed
+- Fixed RFC-4180 CSV quoting in `mechatronics-methods.csv` so all 50 English and Arabic method descriptions parse cleanly with zero split fields.
+
 ## [4.1.0] - 2026-12-15
 ### Added
 - **Interactive Chrome Brainstorming Studio (`/mechatronics-brainstorm v4.1.0`):** Self-contained offline bilingual (Arabic/English) Chrome UI (`assets/brainstorm-composer.html` + `assets/mechatronics-methods.csv` + `scripts/brainstorm_engine.py`) with **50 engineering ideation methods** across 8 categories, Agent Stance selector (`facilitator`, `co-inventor`, `autonomous`), Random Pick, Invent N, 1-click Copy Prompt, and persistent `_Brainstorming/<slug>/ideas.md` logging + Live RAG indexing.
