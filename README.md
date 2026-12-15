@@ -2,7 +2,7 @@
 
 **Universal Multi-Agent Engineering Operating System for Mechatronics, Robotics, Industrial Automation, Automotive/EV, and Formula Student (FSAE).**
 
-> 25 Sequence-Aware Specialist Engineers (incl. Julian Executive Publications) • 15 Engineering Workflows • File-First Delivery • Unified 3-Layer RAG • Storage Guard • Print-Ready 2D Drawing & Sheet Advisor (`ISO 5457 / ASME Y14.5 / DIN 824`) • Real-Solver MCP Contracts (`MATLAB`, `SolidWorks`, `FreeCAD`, `Ansys`, `KiCad`, `LTspice`, `STM32/PlatformIO`) • 800-Expert Knowledge Canon • 100% Local & Zero Telemetry.
+> **v4.1.0:** 27 Sequence-Aware Specialist Engineers (incl. Julian Executive Publications, Claire Visual/Bilingual QA, Nadia Independent Auditor) • 15 Engineering Workflows • Interactive Chrome Brainstorming Studio (50 Engineering Methods) • Universal 3-Pass Deep Audit • 14 Engineering Domains & 41 Standardized Folders • File-First Delivery • Unified Live RAG • Print-Ready 2D Drawing & Sheet Advisor (`ISO 5457 / ASME Y14.5 / DIN 824`) • Real-Solver MCP Contracts (`MATLAB`, `SOLIDWORKS`, `Ansys`, `KiCad`, `LTspice`, `Proteus VSM`, `STM32/PlatformIO`, `Icarus Verilog + GTKWave`, `QEMU RISC-V/ARM`) • 100% Local & Zero Telemetry.
 
 ---
 

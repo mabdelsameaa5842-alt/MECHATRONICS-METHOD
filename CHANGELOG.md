@@ -1,5 +1,11 @@
 # Changelog
 
+## [4.1.0] - 2026-12-15
+### Added
+- **Interactive Chrome Brainstorming Studio (`/mechatronics-brainstorm v4.1.0`):** Self-contained offline bilingual (Arabic/English) Chrome UI (`assets/brainstorm-composer.html` + `assets/mechatronics-methods.csv` + `scripts/brainstorm_engine.py`) with **50 engineering ideation methods** across 8 categories, Agent Stance selector (`facilitator`, `co-inventor`, `autonomous`), Random Pick, Invent N, 1-click Copy Prompt, and persistent `_Brainstorming/<slug>/ideas.md` logging + Live RAG indexing.
+- **14 Engineering Domains & 41 Standardized Project Folders:** Expanded `detect_mcp_env.py`, `setup.py`, `release_packager.py`, and `references/mcp_routing.md` with `#13 Digital IC, FPGA & RTL Processor Simulation (Icarus Verilog + GTKWave -> RTL_Verilog_Sim/)` and `#14 OS, RISC-V & ARM Full-System Emulation (QEMU -> OS_QEMU_Sim/)`, plus `_Brainstorming/`.
+- **Universal 3-Pass Deep Audit (`UNIVERSAL_3PASS_DEEP_AUDIT`):** Injected into EVERY specialist & workflow via `render_skill.py` (`universal_3pass_deep_audit_contract`) and Law 20 of `SKILL.md` so even text responses, engineering math, architecture decisions, and code undergo 3 deep passes (Self-Physics -> Adjacent-Domain Peer -> Independent Nadia/Claire Audit) before reaching the Engineering Director.
+
 ## [4.0.0] - 2026-12-14
 ### Added
 - **Live Deterministic Runtime Compiler (`render_skill.py`, `RENDERER_VERSION = 4` + `--require-version 4`):** Dynamically injects the Engineering Director identity (`lead_engineer_name`), mandatory live Chat Speaker Prefix (`Icon + Name`), Full-Employee Workflow Contract, live upstream handoff files (`artifact_index.json` + `USER_INPUT_ASSETS.json`), and the full 6-Part Deep Expanded Learning Contract whenever `experience_mode = "beginner"`.

@@ -55,8 +55,8 @@ def _collect_sources(pr: Path, include_lessons: bool) -> list[tuple[str, list[Pa
         ("04_SolidWorks_CAD", [pr / "SolidWorks_CAD", pr / "13_CAD_Lukas", pr / "03_Chassis_Marco"]),
         ("05_Ansys_FEA_CFD", [pr / "Ansys_FEA_CFD", pr / "14_FEA_Dieter", pr / "15_CFD_Freya"]),
         ("06_ECAD_PCB_SPICE_Proteus", [pr / "KiCad_PCB", pr / "LTspice_Analog", pr / "Proteus_Sim", pr / "10_Power_Nikola", pr / "11_PCB_Maya", pr / "12_Harness_Celine"]),
-        ("07_Firmware_Code", [pr / "STM32_Firmware", pr / "17_Firmware_Kael", pr / "18_PLC_Bruno"]),
-        ("08_Measurements_DAQ_BOM_Safety", [pr / "Measurements_DAQ", pr / "00_Chief_Viktor", pr / "01_Research_Elena", pr / "02_Standards_Marcus", pr / "07_Estimation_Mateo", pr / "19_HIL_Owen", pr / "20_Safety_Iris", pr / "21_Commissioning_Toby", pr / "23_DFM_Gideon"]),
+        ("07_Firmware_RTL_OS", [pr / "STM32_Firmware", pr / "RTL_Verilog_Sim", pr / "OS_QEMU_Sim", pr / "17_Firmware_Kael", pr / "18_PLC_Bruno"]),
+        ("08_Measurements_DAQ_BOM_Safety", [pr / "Measurements_DAQ", pr / "_Brainstorming", pr / "00_Chief_Viktor", pr / "01_Research_Elena", pr / "02_Standards_Marcus", pr / "07_Estimation_Mateo", pr / "19_HIL_Owen", pr / "20_Safety_Iris", pr / "21_Commissioning_Toby", pr / "23_DFM_Gideon"]),
     ]
     if include_lessons:
         buckets.append(("09_Learning_Journey", [pr / "_Learning_Journey"]))
@@ -86,8 +86,8 @@ def _build_readme(project_name: str, version: str, manifest_entries: list[dict])
         f"| `04_SolidWorks_CAD/` | {by_bucket.get('04_SolidWorks_CAD', 0)} | Native `.SLDPRT` / `.SLDASM` / `.SLDDRW` + neutral `.STEP` / `.DXF` / `.STL` — open in **SOLIDWORKS** |",
         f"| `05_Ansys_FEA_CFD/` | {by_bucket.get('05_Ansys_FEA_CFD', 0)} | Native `.inp` / `.wbpj` / `.wbpz` / `.db` / `.rst` / `.rth` / contours — open in **Ansys Workbench / Mechanical APDL / Fluent** |",
         f"| `06_ECAD_PCB_SPICE_Proteus/` | {by_bucket.get('06_ECAD_PCB_SPICE_Proteus', 0)} | Native **KiCad** schematics/PCBs/Gerbers + **LTspice** `.asc`/`.cir`/`.raw` + **Proteus VSM** `.pdsprj` |",
-        f"| `07_Firmware_Code/` | {by_bucket.get('07_Firmware_Code', 0)} | Clean embedded C/C++ firmware (`STM32CubeIDE` / `VS Code` / `PlatformIO`, build bloat excluded) |",
-        f"| `08_Measurements_DAQ_BOM_Safety/` | {by_bucket.get('08_Measurements_DAQ_BOM_Safety', 0)} | `Measurements_DAQ/` (`ISO 17025`/`GUM` calibration & scope/CAN logs), Architecture ICDs, Standards, HIL, DFMEA, RTM, and Master BOM |",
+        f"| `07_Firmware_RTL_OS/` | {by_bucket.get('07_Firmware_RTL_OS', 0)} | Clean embedded C/C++ firmware (`STM32CubeIDE` / `PlatformIO`), Verilog RTL (`Icarus Verilog` / `GTKWave`), and OS emulation (`QEMU RISC-V/ARM`) |",
+        f"| `08_Measurements_DAQ_BOM_Safety/` | {by_bucket.get('08_Measurements_DAQ_BOM_Safety', 0)} | `Measurements_DAQ/` (`ISO 17025`/`GUM`), `_Brainstorming/` ideation logs, Architecture ICDs, Standards, HIL, DFMEA, RTM, and Master BOM |",
         f"| `09_Learning_Journey/` | {by_bucket.get('09_Learning_Journey', 0)} | Step-by-step course lessons (included when `--include-lessons` is enabled) |",
         "",
         "> Verify integrity anytime against `PACKAGING_MANIFEST.json` (SHA-256 checksums included for every file).",
@@ -150,7 +150,7 @@ def package_project(
                     })
 
         manifest_data = {
-            "version": "3.1.0",
+            "version": "4.1.0",
             "project_name": project_name,
             "release_version": safe_ver,
             "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),

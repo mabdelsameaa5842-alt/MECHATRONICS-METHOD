@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Non-destructive v2.3.0 project initializer with Hard Hidden-Path Guard, Native Tool Folders, Experience Mode, Learning Journey, Final ZIP Dir, RAG_INDEX.md & Global Registry."""
+"""Non-destructive v4.1.0 project initializer with Hard Hidden-Path Guard, 14-Domain Native Tool Folders (41 folders), Chrome Brainstorming, Experience Mode, Learning Journey, Final ZIP Dir, RAG_INDEX.md & Global Registry."""
 from __future__ import annotations
 import argparse
 import datetime
@@ -44,6 +44,9 @@ AGENT_FOLDERS = [
     "Proteus_Sim",
     "STM32_Firmware",
     "Measurements_DAQ",
+    "RTL_Verilog_Sim",
+    "OS_QEMU_Sim",
+    "_Brainstorming",
     "_Assets_Rendered",
     "_Learning_Journey",
     "_Final_Delivery_ZIP",
@@ -71,7 +74,7 @@ def default_config(
     course_language: str = "ar",
     director_name: str = "Engineering Director",
 ) -> str:
-    return f"""# MECHATRONICS-METHOD v4.0.0 Project Configuration
+    return f"""# MECHATRONICS-METHOD v4.1.0 Project Configuration
 [core]
 project_name = "{name}"
 domain_profile = "{domain}" # general | formula_student | robotics | industrial_plc | uav | medical
@@ -139,8 +142,8 @@ def update_global_registry(pr: Path, name: str, domain: str, mode: str) -> str |
     reg = Path(r"D:\Workspace_Data\GLOBAL_RAG_REGISTRY.json")
     if not reg.parent.exists():
         return None
-    data = json.loads(reg.read_text(encoding="utf-8")) if reg.exists() else {"version": "2.2.0", "projects": []}
-    data["version"] = "2.2.0"
+    data = json.loads(reg.read_text(encoding="utf-8")) if reg.exists() else {"version": "4.1.0", "projects": []}
+    data["version"] = "4.1.0"
     entry = {
         "name": name,
         "domain": domain,

@@ -16,6 +16,8 @@
 | **Embedded Firmware** | **STM32CubeIDE (VS Code Extensions) / PlatformIO** | Clean `.c`/`.h`/`.ioc`/`platformio.ini` + verified build log in `STM32_Firmware/` | Wokwi, QEMU | Kael, Owen, Toby |
 | **MCU + Circuit Co-Simulation** | **Proteus Design Suite VSM** *(when installed)* | `.pdsprj` + compiled `.hex`/`.elf` + Virtual Scope captures in `Proteus_Sim/` (Zero conflict with LTspice/KiCad) | Wokwi (Browser), Renode (STM32), STM32CubeMonitor | Owen, Kael, Nikola |
 | **Measuring, Metrology & DAQ** | **Oscilloscope / Logic Analyzer / CAN Analyzer / STM32CubeMonitor / NI DAQ** | Calibration sheets (`ISO 17025` / `GUM`), Scope/Logic/CAN captures in `Measurements_DAQ/` | Proteus Virtual Scope/Logic, PulseView/sigrok, SavvyCAN, PyVISA | Mateo, Owen, Toby |
+| **Digital IC, FPGA & RTL Sim** | **Icarus Verilog (`iverilog`/`vvp`) + GTKWave** | `.v` / `.sv` RTL + testbenches + `.vcd` waveform captures in `RTL_Verilog_Sim/` | Verilator, EDA Playground | Kael, Owen, Nikola |
+| **OS & Full-System Emulation** | **QEMU (`qemu-system-riscv64` / `qemu-system-arm`)** | Kernel / bare-metal images + boot logs + device trees in `OS_QEMU_Sim/` | Renode, WSL2 Linux | Kael, Aria, Owen |
 
 ## Mandatory HALT Rule on Tier 1 Failure
 If a Tier 1 Pro tool (e.g., SOLIDWORKS 2027, Ansys 2025 R2, MATLAB R2026b) fails to launch, errors out, or lacks an active COM/MCP bridge:

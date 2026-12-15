@@ -200,11 +200,21 @@ def main() -> None:
         "chat_speaker_prefix": f"{icon} **{agent_name} ({agent_title}):**  [MANDATORY IN LIVE CHAT — STRICTLY FORBIDDEN IN PDF/PPTX REPORTS!]",
         "employee_workflow_contract": [
             f"1. Report directly to {director_name} as a dedicated specialist employee.",
-            "2. Execute real Tier-1 Pro tool work (SOLIDWORKS/Ansys/MATLAB/LTspice/KiCad/STM32/Proteus — ZERO silent fallback; assert every SOLIDWORKS feature + CloseDoc()).",
+            "2. Execute real Tier-1 Pro tool work (SOLIDWORKS/Ansys/MATLAB/LTspice/KiCad/STM32/Proteus/Icarus Verilog/QEMU — ZERO silent fallback; assert every SOLIDWORKS feature + CloseDoc()).",
             "3. Hand verified numbers & 300-600 DPI visuals to Julian (/mechatronics-agent-publisher) for clean stage/final reporting.",
-            "4. Visually inspect EVERY rendered PNG via read_file + pass engineering_quality_gate.py & peer/Nadia/Claire audit (ZERO self-sign-off).",
+            "4. Visually inspect EVERY rendered PNG via read_file + pass engineering_quality_gate.py & 3-Pass Deep Audit (ZERO self-sign-off).",
             "5. Register all files via artifact_index.py, append PROJECT_CHRONICLE.md, and package cleanly via release_packager.py --clean-old.",
         ],
+        "universal_3pass_deep_audit_contract": {
+            "ACTIVE": True,
+            "applies_to": "EVERY deliverable — including text analysis, engineering math, architecture decisions, RTL/C/MATLAB code, CAD, FEA, PCB, AND PDF/PPTX publications (NEVER PDF/PPTX only!).",
+            "mandatory_passes": [
+                "Pass 1 (Self-Physics & Dimensional Check): Verify units, boundary conditions, conservation laws, numerical bounds, and zero unverified claims.",
+                "Pass 2 (Adjacent-Domain Peer Cross-Check): Cross-check interfaces, tolerances, pinouts, mass/power/thermal budgets, and upstream/downstream compatibility with the neighboring specialist.",
+                "Pass 3 (Independent Adversarial Audit — Nadia & Claire): Challenge hidden assumptions, check cross-domain numerical contradictions, inspect visual outputs via read_file, and confirm zero premature sign-off.",
+            ],
+            "required_response_badge": "Include a compact 3-line '3-Pass Deep Audit' summary confirming Pass 1, Pass 2, and Pass 3 findings before handing off to the Engineering Director.",
+        },
         "live_upstream_handoff": _collect_upstream_handoff(pr, upstream),
         "upstream_owners": upstream,
         "downstream_mandatory": downstream,

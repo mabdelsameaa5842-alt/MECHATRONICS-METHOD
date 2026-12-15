@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mechatronics Engineering Brainstorming Studio (v4.1.0)</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --navy: #1b365d; --blue: #2b6cb0;
+    --border: #e2e8f0; --text: #0f172a; --muted: #475569; --green: #15803d;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: #fff; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; opacity: .9; font-size: 13px; }
+  .wrap { max-width: 1280px; margin: 20px auto; padding: 0 18px 40px; display: grid; grid-template-columns: 1fr 360px; gap: 20px; }
+  @media (max-width: 960px) { .wrap { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(15,23,42,.04); }
+  .section-title { font-size: 15px; font-weight: 700; color: var(--navy); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+  .stances { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stance-btn {
+    border: 2px solid var(--border); background: #fff; border-radius: 10px; padding: 12px; cursor: pointer; text-align: right; transition: .15s;
+  }
+  .stance-btn.active { border-color: var(--blue); background: #eff6ff; }
+  .stance-btn strong { display: block; color: var(--navy); font-size: 14px; margin-bottom: 4px; }
+  .stance-btn span { font-size: 12px; color: var(--muted); }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .toolbar input { flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
+  .btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--navy); }
+  .btn:hover { background: #f1f5f9; }
+  .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn.primary:hover { background: var(--blue); }
+  .btn.green { background: var(--green); color: #fff; border-color: var(--green); }
+  .cats { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .cat-chip { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 12px; color: var(--muted); }
+  .cat-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px; }
+  .mcard {
+    border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; cursor: pointer; transition: .15s; background: #fff;
+  }
+  .mcard:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .mcard.selected { border-color: var(--blue); background: #eff6ff; box-shadow: 0 0 0 2px rgba(43,108,176,.15); }
+  .mcard .tag { font-size: 10.5px; color: var(--blue); font-weight: 700; margin-bottom: 4px; }
+  .mcard h3 { margin: 0 0 4px; font-size: 13.5px; color: var(--navy); }
+  .mcard .en { font-size: 11px; color: #64748b; direction: ltr; text-align: left; margin-bottom: 6px; }
+  .mcard p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  textarea { width: 100%; height: 290px; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 12px; font-family: Consolas, monospace; direction: ltr; text-align: left; background: #f8fafc; }
+  .input-sm { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; margin-bottom: 10px; }
+  .badge { background: #dbeafe; color: var(--navy); padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🧠 Mechatronics Engineering Brainstorming Studio</h1>
+    <p>استوديو العصف الذهني الهندسي التفاعلي — 50 طريقة هندسية حقيقية (TRIZ • First Principles • Morphology • Pre-Mortem • Make-vs-Buy)</p>
+  </div>
+  <div class="badge" id="selCount">0 مختارة</div>
+</header>
+
+<div class="wrap">
+  <div class="panel">
+    <div class="section-title">1️⃣ اختر أسلوب الجلسة (Facilitation Stance)</div>
+    <div class="stances">
+      <button class="stance-btn" data-stance="facilitator" onclick="setStance('facilitator')">
+        <strong>🎯 ميسّر (Facilitator)</strong>
+        <span>يسألك أسئلة هندسية ذكية لتوليد أفكارك أنت خطوة بخطوة.</span>
+      </button>
+      <button class="stance-btn active" data-stance="co-inventor" onclick="setStance('co-inventor')">
+        <strong>🤝 شريك هندسي (Co-Inventor)</strong>
+        <span>نتبادل الأفكار معاً أنا وفريق المهندسين ونطوّرها سوياً.</span>
+      </button>
+      <button class="stance-btn" data-stance="autonomous" onclick="setStance('autonomous')">
+        <strong>🚀 جيش المهندسين (Autonomous)</strong>
+        <span>يولّد الفريق 50+ فكرة هندسية عميقة ويصنّفها ويعرضها عليك.</span>
+      </button>
+    </div>
+
+    <div class="section-title">
+      <span>2️⃣ اختر طرق العصف الذهني الهندسي (50 طريقة في 8 فئات)</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn" onclick="randomPick(4)">🎲 اختيار عشوائي (4)</button>
+        <button class="btn" onclick="addInvent()">✨ ابتكار طريقة (Invent +1)</button>
+        <button class="btn" onclick="clearAll()">مسح الكل</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input id="searchBox" type="text" placeholder="ابحث بالاسم العربي أو الإنجليزي (مثلاً: TRIZ, Sheet Metal, RISC-V, Pre-Mortem)..." oninput="renderGrid()" />
+    </div>
+    <div class="cats" id="catBar"></div>
+    <div class="grid" id="methodGrid"></div>
+  </div>
+
+  <div class="panel" style="position:sticky;top:16px;align-self:start;">
+    <div class="section-title">3️⃣ تجهيز ونسخ برومت الجلسة للشات</div>
+    <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">موضوع المشروع / الفكرة الهندسية:</label>
+    <input id="topicInput" class="input-sm" placeholder="مثلاً: معالج وسيرفر ولابتوب مصري 100% أو سيارة فورميلا" oninput="updatePrompt()" />
+    <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">الهدف أو القيد الرئيسي (اختياري):</label>
+    <input id="goalInput" class="input-sm" placeholder="مثلاً: تصنيع محلي بأقل تكلفة واجتياز مناقشة الدكاترة" oninput="updatePrompt()" />
+    <textarea id="promptOut" readonly></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button class="btn green" style="flex:1;" onclick="copyPrompt()">📋 نسخ البرومت (Copy Prompt)</button>
+    </div>
+    <p id="copyMsg" style="font-size:12px;color:var(--green);margin:8px 0 0;min-height:18px;"></p>
+  </div>
+</div>
+
+<script>
+const METHODS = [{"id": "M01", "category_en": "TRIZ & Physical Contradictions", "category_ar": "تريز وحل التناقضات", "name_en": "TRIZ Segmentation", "name_ar": "تجزئة النظام (تريز 1)", "description_en": "Divide a monolithic assembly into modular replaceable sub-assemblies to simplify manufacturing and service.", "description_ar": "تقسيم الجسم المعقد لوحدات معيارية منفصلة لتسهيل التصنيع والصيانة والتبريد."}, {"id": "M02", "category_en": "TRIZ & Physical Contradictions", "category_ar": "تريز وحل التناقضات", "name_en": "TRIZ Asymmetry", "name_ar": "كسر التماثل (تريز 4)", "description_en": "Replace symmetrical geometry with asymmetric load-aligned structure where stresses or heat are uneven.", "description_ar": "استبدال الشكل المتماثل بتصميم غير متماثل يركّز المتانة أو التبريد في منطقة الإجهاد الأعلى."}, {"id": "M03", "category_en": "TRIZ & Physical Contradictions", "category_ar": "تريز وحل التناقضات", "name_en": "TRIZ Merging & Consolidation", "name_ar": "الدمج الوظيفي (تريز 5)", "description_en": "Combine two separate parts or circuits (e.g. enclosure wall as heatsink) to cut mass and BOM count.", "description_ar": "دمج وظيفتين في قطعة واحدة (مثل استخدام جدار الغلاف كمشتت حراري) لتقليل الوزن والتكلفة."}, {"id": "M04", "category_en": "TRIZ & Physical Contradictions", "category_ar": "تريز وحل التناقضات", "name_en": "TRIZ Inversion", "name_ar": "العكس الهندسي (تريز 13)", "description_en": "Invert the usual action: make the stationary part move or pull air instead of pushing it.", "description_ar": "عكس الوظيفة التقليدية: تحريك الجزء الثابت أو سحب الهواء بدل دفعه لحل التناقض."}, {"id": "M05", "category_en": "TRIZ & Physical Contradictions", "category_ar": "تريز وحل التناقضات", "name_en": "TRIZ Prior Counteraction", "name_ar": "الوقاية الاستباقية (تريز 9)", "description_en": "Pre-stress or pre-clamp before peak load hits (e.g. hardware BSPD latch / TVS clamping before MCU).", "description_ar": "تطبيق إجهاد مضاد أو حماية هاردوير مسبقة قبل وصول الذروة لحماية النظام."}, {"id": "M06", "category_en": "TRIZ & Physical Contradictions", "category_ar": "تريز وحل التناقضات", "name_en": "TRIZ Dynamics & Adaptability", "name_ar": "الديناميكية والتكيف (تريز 15)", "description_en": "Replace fixed parameters with closed-loop adaptive PWM/gains that adjust live to load and temperature.", "description_ar": "استبدال الإعدادات الثابتة بتحكم مغلق متكيّف يتغير لحظياً مع الحمل والحرارة."}, {"id": "M07", "category_en": "TRIZ & Physical Contradictions", "category_ar": "تريز وحل التناقضات", "name_en": "TRIZ Parameter Changes", "name_ar": "تغيير الخواص الفيزيائية (تريز 35)", "description_en": "Change material phase", "description_ar": " magnetic permeability", "null": [" or thermal conductivity to bypass a bottleneck.", "تغيير المادة أو النفاذية المغناطيسية أو التوصيل الحراري لتجاوز عنق الزجاجة."]}, {"id": "M08", "category_en": "TRIZ & Physical Contradictions", "category_ar": "تريز وحل التناقضات", "name_en": "TRIZ Composite & Local Materials", "name_ar": "المواد المركبة والمحلية (تريز 40)", "description_en": "Replace imported exotic alloys with locally available steel", "description_ar": " aluminum sheet metal", "null": [" or ferrite composites.", "استبدال السبائك المستوردة بمواد محلية (صاج، ألومنيوم، فيريت) بتصميم ذكي يحقق نفس الأداء."]}, {"id": "M09", "category_en": "First Principles & Physics Limits", "category_ar": "المبادئ الأولى وحدود الفيزياء", "name_en": "Physics Floor Decomposition", "name_ar": "تفكيك حدود الفيزياء", "description_en": "Strip away industry habits and compute the bare thermodynamic", "description_ar": " structural", "null": [" or electrical minimum.", "التجرد من الحلول التقليدية وحساب الحد الفيزيائي الأدنى (طاقة، حرارة، إجهاد، زمن)."]}, {"id": "M10", "category_en": "First Principles & Physics Limits", "category_ar": "المبادئ الأولى وحدود الفيزياء", "name_en": "Zero-Import Sovereign Constraint", "name_ar": "قيد الصفر استيراد (السيادة المحلية)", "description_en": "Force every critical component to be manufacturable or castable locally without restricted supply chains.", "description_ar": "فرض شرط التصنيع المحلي 100% لاكتشاف بدائل مبتكرة (مثل البارامترون أو السباكة المحلية)."}, {"id": "M11", "category_en": "First Principles & Physics Limits", "category_ar": "المبادئ الأولى وحدود الفيزياء", "name_en": "Thermal & Power Budget Inversion", "name_ar": "عكس ميزانية الحرارة والقدرة", "description_en": "Start from the maximum allowable junction temperature and work backward to architecture and clock.", "description_ar": "البدء من أقصى حرارة مسموحة للشريحة/المحرك والعمل عكسياً لتحديد المعمارية والتبريد."}, {"id": "M12", "category_en": "First Principles & Physics Limits", "category_ar": "المبادئ الأولى وحدود الفيزياء", "name_en": "Order-of-Magnitude Scaling", "name_ar": "تحليل الرتب الأسّية (10x)", "description_en": "Test whether the concept survives scaling up or down by 10x in speed", "description_ar": " power", "null": [" or payload.", "اختبار صمود الفكرة عند مضاعفة أو تقليص السرعة أو القدرة أو الحمل بمقدار 10 أضعاف."]}, {"id": "M13", "category_en": "First Principles & Physics Limits", "category_ar": "المبادئ الأولى وحدود الفيزياء", "name_en": "Non-Silicon / Alternative Physics", "name_ar": "فيزياء بديلة خارج السيليكون", "description_en": "Explore magnetic", "description_ar": " optical", "null": [" pneumatic", " or mechanical computing/actuation when semiconductors are blocked.", "استكشاف بدائل مغناطيسية أو بصرية أو نيوماتيكية أو ميكانيكية عند تعذر السيليكون."]}, {"id": "M14", "category_en": "First Principles & Physics Limits", "category_ar": "المبادئ الأولى وحدود الفيزياء", "name_en": "Latency & Real-Time Determinism Floor", "name_ar": "أرضية الزمن الحقيقي الحتمي", "description_en": "Derive the exact microsecond loop budget (ISR", "description_ar": " CAN", "null": [" PWM", " Safety Trip) before selecting any MCU.", "حساب ميزانية الزمن بالميكروثانية لكل حلقة تحكم وحماية قبل اختيار المعالج."]}, {"id": "M15", "category_en": "System Architecture & Morphology", "category_ar": "المورفولوجي والمعمارية", "name_en": "Zwicky Morphological Box", "name_ar": "مصفوفة زويكي المورفولوجية", "description_en": "List every subsystem function on rows and 4 physical options per column to synthesize novel architectures.", "description_ar": "توزيع وظائف النظام في صفوف و4 بدائل فيزيائية في الأعمدة لتوليد معماريات مبتكرة."}, {"id": "M16", "category_en": "System Architecture & Morphology", "category_ar": "المورفولوجي والمعمارية", "name_en": "Functional Decomposition Tree", "name_ar": "شجرة التفكيك الوظيفي", "description_en": "Break the top mission into atomic energy", "description_ar": " material", "null": [" and signal flows (Pahl & Beitz).", "تفكيك المهمة الرئيسية لتدفقات طاقة ومادة وإشارة ذرية قابلة للتصميم المستقل."]}, {"id": "M17", "category_en": "System Architecture & Morphology", "category_ar": "المورفولوجي والمعمارية", "name_en": "Supervisory vs Replacement Split", "name_ar": "الإشراف الذكي بدل الاستبدال الكامل", "description_en": "Keep proven OEM hardware (e.g. Keihin ECU + HISS) and layer a custom supervisory controller on top.", "description_ar": "الإبقاء على الهاردوير الموثوق وبناء وحدة تحكم إشرافية مخصصة فوقه لتقليل المخاطر."}, {"id": "M18", "category_en": "System Architecture & Morphology", "category_ar": "المورفولوجي والمعمارية", "name_en": "Dual-Track Hardware Abstraction", "name_ar": "مسار العتاد المزدوج (HAL)", "description_en": "Design a clean BSP/HAL so you prototype on stocked local hardware and drop-in upgrade later.", "description_ar": "تصميم طبقة عزل برمجية تسمح بالتنفيذ على المتاح محلياً والترقية الفورية لاحقاً."}, {"id": "M19", "category_en": "System Architecture & Morphology", "category_ar": "المورفولوجي والمعمارية", "name_en": "Hybrid Analog-Digital Partitioning", "name_ar": "التقسيم الهجين أنالوج + ديجيتال", "description_en": "Keep safety-critical trips in non-programmable analog hardware and complex optimization in firmware.", "description_ar": "فصل دوائر السلامة الحرجة كـ Hardware تناظري مستقل وترك الذكاء والتحكم للفيرموير."}, {"id": "M20", "category_en": "System Architecture & Morphology", "category_ar": "المورفولوجي والمعمارية", "name_en": "Sovereign Full-Stack Mapping", "name_ar": "خريطة المكدس السيادي الكامل", "description_en": "Map Silicon/RTL -> PCB -> Sheet-Metal Chassis -> OS -> AI Runtime -> Telemetry as one unified system.", "description_ar": "ربط المعالج والبوردة والشاسيه الصاج ونظام التشغيل والذكاء الاصطناعي في معمارية واحدة."}, {"id": "M21", "category_en": "Biomimicry & Local Manufacturing", "category_ar": "المحاكاة الحيوية والتصنيع المحلي", "name_en": "Nature-Inspired Mechanisms", "name_ar": "آليات مستلهمة من الطبيعة", "description_en": "Borrow structural rib lattices", "description_ar": " cooling fins", "null": [" or compliant joints from biological systems.", "استعارة شبكات الأعصاب والزعانف والمفاصل المرنة من الطبيعة لتقليل الوزن وزيادة المتانة."]}, {"id": "M22", "category_en": "Biomimicry & Local Manufacturing", "category_ar": "المحاكاة الحيوية والتصنيع المحلي", "name_en": "Sheet-Metal & Press-Brake Origami", "name_ar": "طيّ الصاج والليزر CNC", "description_en": "Redesign expensive CNC billets into laser-cut", "description_ar": " bent sheet-metal enclosures with tabs and slots.", "null": ["تحويل القطع المكلفة لصفائح صاج مقصوصة بالليزر ومثنية بـ K-Factor ولسان تثبيت."]}, {"id": "M23", "category_en": "Biomimicry & Local Manufacturing", "category_ar": "المحاكاة الحيوية والتصنيع المحلي", "name_en": "Local Foundry & Sand Casting", "name_ar": "السباكة المحلية في الورش", "description_en": "Design draft angles", "description_ar": " fillets", "null": [" and wall thicknesses specifically for Egyptian aluminum/iron foundries.", "تصميم زوايا السحب والسماكات لتناسب مسابك الألومنيوم والحديد المحلية مباشرةً."]}, {"id": "M24", "category_en": "Biomimicry & Local Manufacturing", "category_ar": "المحاكاة الحيوية والتصنيع المحلي", "name_en": "COTS Repurposing & Salvage Engineering", "name_ar": "إعادة توظيف القطع القياسية", "description_en": "Adapt proven automotive/industrial off-the-shelf parts to slash build time and increase reliability.", "description_ar": "توظيف قطع سيارات وصناعة قياسية مجرّبة لتقليص زمن التصنيع ورفع الاعتمادية."}, {"id": "M25", "category_en": "Biomimicry & Local Manufacturing", "category_ar": "المحاكاة الحيوية والتصنيع المحلي", "name_en": "Workshop-Zero-CNC Hack", "name_ar": "تصميم ورشة بأقل معدات", "description_en": "Design assemblies buildable with standard welding", "description_ar": " drilling", "null": [" and hand tools without 5-axis CNC.", "تصميم تجميعات قابلة للتنفيذ باللحام والتخريم القياسي دون الحاجة لماكينات نادرة."]}, {"id": "M26", "category_en": "Biomimicry & Local Manufacturing", "category_ar": "المحاكاة الحيوية والتصنيع المحلي", "name_en": "Serviceability & 5-Minute Swap", "name_ar": "قابلية الصيانة والاستبدال السريع", "description_en": "Ensure any PCB", "description_ar": " fuse", "null": [" sensor", " or fan can be swapped trackside or in-rack in under 5 minutes.", "ضمان إمكانية تبديل أي بوردة أو حساس أو مروحة في أقل من 5 دقائق أثناء التشغيل."]}, {"id": "M27", "category_en": "Adversarial & Pre-Mortem", "category_ar": "الهجوم الهندسي واكتشاف الفشل", "name_en": "Professor Defense Red-Team", "name_ar": "هجوم لجنة دكاترة المناقشة", "description_en": "Simulate the toughest 10 questions an engineering professor will fire to expose weak assumptions.", "description_ar": "محاكاة أصعب 10 أسئلة من دكاترة الهندسة لاكتشاف نقاط الضعف وإغلاقها بالأرقام مسبقاً."}, {"id": "M28", "category_en": "Adversarial & Pre-Mortem", "category_ar": "الهجوم الهندسي واكتشاف الفشل", "name_en": "Pre-Mortem Failure Autopsy", "name_ar": "تشريح الفشل قبل وقوعه", "description_en": "Assume the prototype burned or failed on test day — trace backward to list every root cause.", "description_ar": "افتراض احتراق أو فشل النموذج يوم الاختبار والرجوع عكسياً لحصر كل الأسباب الجذرية."}, {"id": "M29", "category_en": "Adversarial & Pre-Mortem", "category_ar": "الهجوم الهندسي واكتشاف الفشل", "name_en": "Reverse Brainstorming (How to Break It?)", "name_ar": "العصف العكسي (كيف ندمّر التصميم؟)", "description_en": "Deliberately brainstorm ways to cause resonance", "description_ar": " EMI crash", "null": [" thermal runaway", " or voltage spikes.", "التفكير عمداً في طرق إحداث رنين أو تشويش EMI أو انهيار حراري ثم تحصين التصميم ضدها."]}, {"id": "M30", "category_en": "Adversarial & Pre-Mortem", "category_ar": "الهجوم الهندسي واكتشاف الفشل", "name_en": "Single-Point-of-Failure Hunt", "name_ar": "اصطياد نقاط الفشل المفردة", "description_en": "Audit every wire", "description_ar": " sensor", "null": [" bolt", " and power rail to ensure zero single failure causes catastrophe.", "فحص كل سلك ومسمار وحساس لضمان عدم وجود نقطة فشل واحدة تسبب كارثة."]}, {"id": "M31", "category_en": "Adversarial & Pre-Mortem", "category_ar": "الهجوم الهندسي واكتشاف الفشل", "name_en": "Worst-Case Corner Stress", "name_ar": "اختبار أقصى الزوايا القاسية", "description_en": "Combine +50C ambient + 20G shock + 42V load-dump + sensor disconnect simultaneously.", "description_ar": "دمج أسوأ الظروف معاً (حرارة قصوى + صدمة 20G + ارتفاع جهد + فصل حساس) واختبار الصمود."}, {"id": "M32", "category_en": "Adversarial & Pre-Mortem", "category_ar": "الهجوم الهندسي واكتشاف الفشل", "name_en": "EMC & Noise Path Attack", "name_ar": "هجوم التداخل الكهرومغناطيسي", "description_en": "Trace every high-di/dt return current loop (ignition", "description_ar": " MOSFET", "null": [" clock) to eliminate ground bounce.", "تتبع كل مسارات التيار السريع والعودة الأرضية لمنع تداخل التشويش مع المعالج."]}, {"id": "M33", "category_en": "Creative Lenses & Six Hats", "category_ar": "العدسات الإبداعية والقبعات الست", "name_en": "Six Engineering Thinking Hats", "name_ar": "قبعات التفكير الهندسي الست", "description_en": "Cycle through Facts (White)", "description_ar": " Risk (Black)", "null": [" Benefit (Yellow)", " Wild (Green)", " Emotion (Red)", " Control (Blue).", "التنقل المنهجي بين الحقائق والمخاطر والمزايا والأفكار الجريئة وإدارة القرار."]}, {"id": "M34", "category_en": "Creative Lenses & Six Hats", "category_ar": "العدسات الإبداعية والقبعات الست", "name_en": "SCAMPER-Mechatronics", "name_ar": "سكامبر الهندسي", "description_en": "Apply Substitute", "description_ar": " Combine", "null": [" Adapt", " Modify", " Put to another use", " Eliminate", " Reverse to every part.", "تطبيق الاستبدال والدمج والتكييف والتعديل والحذف والعكس على كل جزء في المنظومة."]}, {"id": "M35", "category_en": "Creative Lenses & Six Hats", "category_ar": "العدسات الإبداعية والقبعات الست", "name_en": "Aerospace / F1 Analogy Transfer", "name_ar": "نقل حلول الطيران والفورميلا 1", "description_en": "Steal proven architectures from satellites", "description_ar": " F1 telemetry", "null": [" or industrial PLCs for your domain.", "استعارة حلول مجرّبة من الأقمار الصناعية أو الفورميلا 1 أو المصانع وتطبيقها في مشروعك."]}, {"id": "M36", "category_en": "Creative Lenses & Six Hats", "category_ar": "العدسات الإبداعية والقبعات الست", "name_en": "10x Cost-Slash Lens", "name_ar": "عدسة خفض التكلفة 10 أضعاف", "description_en": "Force a redesign that achieves 90% of the performance at 10% of the commercial price.", "description_ar": "إعادة تصميم تحقق 90% من الأداء بعُشر السعر التجاري العالمي."}, {"id": "M37", "category_en": "Creative Lenses & Six Hats", "category_ar": "العدسات الإبداعية والقبعات الست", "name_en": "10x Mass-Slash Lens", "name_ar": "عدسة خفض الوزن 10 أضعاف", "description_en": "Challenge every gram of metal and copper to discover lighter", "description_ar": " stiffer topologies.", "null": ["مساءلة كل جرام معدن ونحاس للوصول لأخف وأقوى بنية ممكنة."]}, {"id": "M38", "category_en": "Creative Lenses & Six Hats", "category_ar": "العدسات الإبداعية والقبعات الست", "name_en": "Blind-Spot Stakeholder Shift", "name_ar": "تبديل منظور أصحاب المصلحة", "description_en": "View the design as the CNC machinist", "description_ar": " the wire technician", "null": [" the scrutineer", " and the driver.", "رؤية التصميم بعيون فني الـ CNC وفني الضفيرة ومفتش المسابقة والمستخدم النهائي."]}, {"id": "M39", "category_en": "Make-vs-Buy & Value Engineering", "category_ar": "هندسة القيمة وكسر الاحتكار", "name_en": "Make-vs-Buy Golden Rule", "name_ar": "القاعدة الذهبية للتصنيع مقابل الشراء", "description_en": "Make only the high-IP core value; buy standardized safety-critical COTS parts and model them accurately.", "description_ar": "صنّع ما يمثّل القيمة الهندسية الأساسية واشترِ القطع القياسية الحرجة مع نمذجتها بدقة."}, {"id": "M40", "category_en": "Make-vs-Buy & Value Engineering", "category_ar": "هندسة القيمة وكسر الاحتكار", "name_en": "Supply-Chain Sovereignty Audit", "name_ar": "تدقيق سيادة سلاسل الإمداد", "description_en": "Rate every BOM item on local stock availability", "description_ar": " lead time", "null": [" and drop-in second-source alternatives.", "تقييم كل قطعة في الـ BOM حسب توفرها المحلي ووجود بديل فوري بدون احتكار."]}, {"id": "M41", "category_en": "Make-vs-Buy & Value Engineering", "category_ar": "هندسة القيمة وكسر الاحتكار", "name_en": "Open-Source Silicon & RISC-V Leverage", "name_ar": "استثمار السيليكون المفتوح RISC-V", "description_en": "Leverage royalty-free open ISAs (RISC-V) and open EDA (Icarus/Verilator/KiCad) to eliminate licensing lock-in.", "description_ar": "استثمار المعماريات المفتوحة وأدوات التصميم المفتوحة لإلغاء قيود التراخيص والاحتكار."}, {"id": "M42", "category_en": "Make-vs-Buy & Value Engineering", "category_ar": "هندسة القيمة وكسر الاحتكار", "name_en": "Function-Cost Worth Ratio", "name_ar": "نسبة قيمة الوظيفة إلى التكلفة", "description_en": "Rank every part by Cost vs Functional Value to eliminate gold-plating and over-engineering.", "description_ar": "مقارنة تكلفة كل جزء بقيمته الوظيفية لإزالة التعقيد غير المبرر."}, {"id": "M43", "category_en": "Make-vs-Buy & Value Engineering", "category_ar": "هندسة القيمة وكسر الاحتكار", "name_en": "Phased TRL Roadmap (v1 -> v2 -> v3)", "name_ar": "خارطة النضج التدريجي TRL", "description_en": "Split ambitious visions into a 100% buildable v1.0 bench prototype and a scaled v2.0 full ecosystem.", "description_ar": "تقسيم الرؤية الضخمة لنسخة أولى قابلة للتنفيذ فوراً ونسخة ثانية متكاملة متوسّعة."}, {"id": "M44", "category_en": "Make-vs-Buy & Value Engineering", "category_ar": "هندسة القيمة وكسر الاحتكار", "name_en": "Digital Twin Before Metal Cut", "name_ar": "التوأم الرقمي قبل قطع المعدن", "description_en": "Validate every thermal", "description_ar": " structural", "null": [" electrical", " and OS assumption in Pro solvers before spending 1 EGP.", "إثبات كل رقم حرارياً وإنشائياً وكهربياً وبرمجياً قبل إنفاق جنيه واحد في الورشة."]}, {"id": "M45", "category_en": "Moonshot & Divergent Flow", "category_ar": "الأفكار الجريئة والتوليد الحر", "name_en": "Crazy 8s Hardware Concepts", "name_ar": "8 مفاهيم سريعة في 8 دقائق", "description_en": "Force 8 radically different mechanical/electronic concepts without judging until all 8 are logged.", "description_ar": "توليد 8 مفاهيم هندسية مختلفة جذرياً بدون نقد مسبق لكسر التفكير النمطي."}, {"id": "M46", "category_en": "Moonshot & Divergent Flow", "category_ar": "الأفكار الجريئة والتوليد الحر", "name_en": "Remove the Sacred Cow", "name_ar": "إزالة المسلمات المقدسة", "description_en": "Identify the one assumption everyone treats as untouchable and design the system without it.", "description_ar": "تحديد الافتراض الذي يظنه الجميع مسلّمة لا تُمس وتصميم النظام بدونه تماماً."}, {"id": "M47", "category_en": "Moonshot & Divergent Flow", "category_ar": "الأفكار الجريئة والتوليد الحر", "name_en": "2035 Lab Back-Casting", "name_ar": "الرجوع العكسي من معمل 2035", "description_en": "Imagine the 2035 sovereign Egyptian AI hardware lab and work backward to step 1 today.", "description_ar": "تخيّل معمل الهاردوير المصري عام 2035 والرجوع عكسياً لتحديد الخطوة الأولى اليوم."}, {"id": "M48", "category_en": "Moonshot & Divergent Flow", "category_ar": "الأفكار الجريئة والتوليد الحر", "name_en": "Random Collision Matrix", "name_ar": "مصفوفة التصادم العشوائي", "description_en": "Force-collide two unrelated domains (e.g. textile loom + neural network) to spark breakthrough hardware.", "description_ar": "مصادمة مجالين غير مرتبطين قسراً لتوليد اختراعات هاردوير غير مسبوقة."}, {"id": "M49", "category_en": "Moonshot & Divergent Flow", "category_ar": "الأفكار الجريئة والتوليد الحر", "name_en": "Zero-Maintenance Autonomous System", "name_ar": "نظام ذاتي الصيانة بلا تدخل", "description_en": "Ask how the system would self-diagnose", "description_ar": " self-cool", "null": [" and fail-safe if no human could touch it for 1 year.", "تصميم النظام ليشخّص نفسه ويبرد نفسه ويعزل أعطاله ذاتياً لعام كامل دون تدخل بشري."]}, {"id": "M50", "category_en": "Moonshot & Divergent Flow", "category_ar": "الأفكار الجريئة والتوليد الحر", "name_en": "Open-Challenge Invention Slot", "name_ar": "ابتكار أسلوب هندسي جديد", "description_en": "Invent a custom domain-specific ideation lens tailored exclusively to this project's physics.", "description_ar": "ابتكار عدسة عصف ذهني مخصصة بالكامل لفيزياء وقيود هذا المشروع بالذات."}];
+let stance = 'co-inventor';
+let activeCat = 'ALL';
+let selected = new Set(['M01','M09','M15','M27']);
+let inventCount = 0;
+
+const categories = ['ALL', ...Array.from(new Set(METHODS.map(m => m.category_en)))];
+const catLabels = { 'ALL': 'الكل (50)' };
+METHODS.forEach(m => { catLabels[m.category_en] = m.category_ar; });
+
+function setStance(s) {
+  stance = s;
+  document.querySelectorAll('.stance-btn').forEach(b => b.classList.toggle('active', b.dataset.stance === s));
+  updatePrompt();
+}
+
+function renderCats() {
+  const bar = document.getElementById('catBar');
+  bar.innerHTML = categories.map(c =>
+    `<button class="cat-chip ${c === activeCat ? 'active' : ''}" onclick="activeCat='${c}';renderCats();renderGrid()">${catLabels[c] || c}</button>`
+  ).join('');
+}
+
+function toggleMethod(id) {
+  if (selected.has(id)) selected.delete(id); else selected.add(id);
+  renderGrid(); updatePrompt();
+}
+
+function randomPick(n) {
+  selected.clear();
+  const pool = [...METHODS].sort(() => Math.random() - 0.5).slice(0, n);
+  pool.forEach(m => selected.add(m.id));
+  renderGrid(); updatePrompt();
+}
+
+function addInvent() { inventCount += 1; updatePrompt(); }
+function clearAll() { selected.clear(); inventCount = 0; renderGrid(); updatePrompt(); }
+
+function renderGrid() {
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  const filtered = METHODS.filter(m => {
+    if (activeCat !== 'ALL' && m.category_en !== activeCat) return false;
+    if (!q) return true;
+    return (m.name_en + ' ' + m.name_ar + ' ' + m.description_en + ' ' + m.description_ar + ' ' + m.category_en).toLowerCase().includes(q);
+  });
+  document.getElementById('methodGrid').innerHTML = filtered.map(m => `
+    <div class="mcard ${selected.has(m.id) ? 'selected' : ''}" onclick="toggleMethod('${m.id}')">
+      <div class="tag">${m.id} • ${m.category_ar}</div>
+      <h3>${m.name_ar}</h3>
+      <div class="en">${m.name_en}</div>
+      <p>${m.description_ar}</p>
+    </div>
+  `).join('');
+  document.getElementById('selCount').textContent = `${selected.size} مختارة` + (inventCount ? ` + ${inventCount} ابتكار` : '');
+}
+
+function updatePrompt() {
+  const topic = document.getElementById('topicInput').value.trim() || '<اكتب موضوع المشروع هنا>';
+  const goal = document.getElementById('goalInput').value.trim() || 'الوصول لأقوى معمارية هندسية قابلة للتنفيذ والمحاكاة';
+  const list = METHODS.filter(m => selected.has(m.id)).map(m => `- [${m.id}] ${m.name_en} (${m.name_ar}): ${m.description_en}`).join('\n');
+  const inv = inventCount > 0 ? `\n- [INVENT] Invent ${inventCount} brand-new custom engineering ideation technique(s) tailored to this project's physics.` : '';
+  document.getElementById('promptOut').value =
+`/mechatronics-brainstorm
+Topic: ${topic}
+Goal: ${goal}
+Facilitation mode: ${stance}
+
+Selected Engineering Ideation Techniques:
+${list || '- (Let the team choose the best 4 techniques)'}${inv}
+
+Instructions: Log every idea via brainstorm_engine.py into _Brainstorming/<slug>/ideas.md, apply Universal 3-Pass Deep Audit, and converge with a Pugh/TRIZ trade-off matrix before handing off to Viktor!`;
+}
+
+function copyPrompt() {
+  const ta = document.getElementById('promptOut');
+  ta.select();
+  navigator.clipboard.writeText(ta.value).then(() => {
+    document.getElementById('copyMsg').textContent = '✅ تم نسخ البرومت! الصقه الآن في الشات لبدء الجلسة.';
+  }).catch(() => {
+    document.execCommand('copy');
+    document.getElementById('copyMsg').textContent = '✅ تم النسخ! الصقه الآن في الشات.';
+  });
+}
+
+renderCats(); renderGrid(); updatePrompt();
+</script>
+</body>
+</html>

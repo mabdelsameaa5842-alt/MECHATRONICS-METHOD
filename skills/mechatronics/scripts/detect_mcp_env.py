@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only 12-domain engineering toolchain, Proteus VSM, Measuring/DAQ, MCP & alternatives detector (MECHATRONICS-METHOD v2.6.0)."""
+"""Read-only 14-domain engineering toolchain, Proteus VSM, Measuring/DAQ, RTL/QEMU, MCP & alternatives detector (MECHATRONICS-METHOD v4.1.0)."""
 from __future__ import annotations
 
 import argparse
@@ -15,11 +15,11 @@ from typing import Any
 
 def _program_roots() -> list[Path]:
     roots: list[Path] = []
-    for env_var in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA", "ProgramData"):
+    for env_var in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA", "ProgramData", "SystemDrive"):
         val = os.environ.get(env_var)
         if val:
-            p = Path(val)
-            if p.exists():
+            p = Path(val + "\\") if len(val) == 2 and val.endswith(":") else Path(val)
+            if p.exists() and p not in roots:
                 roots.append(p)
     for unix_root in ("/usr/local/bin", "/usr/bin", "/opt", "/Applications"):
         p = Path(unix_root)
@@ -112,7 +112,7 @@ def scan() -> dict[str, Any]:
         for pkg in ("win32com", "numpy", "scipy", "sympy", "control", "matplotlib", "ezdxf", "pptx", "reportlab", "pyvisa", "can", "serial")
     }
 
-    # 12 Engineering Domains with Detected Primary Tools + Alternatives
+    # 14 Engineering Domains with Detected Primary Tools + Alternatives
     domains: list[dict[str, Any]] = [
         {
             "id": "cad_3d",
@@ -327,6 +327,46 @@ def scan() -> dict[str, Any]:
                 "PulseView / sigrok + SavvyCAN + PyVISA + GUM ISO 17025 Calibration Sheet",
             ],
         },
+        {
+            "id": "digital_rtl_sim",
+            "domain": "Digital IC, FPGA & RTL Processor Simulation (Verilog / GTKWave)",
+            "detected": {
+                "Icarus_Verilog": _which_any(["iverilog"]) or _find_first_glob([
+                    "iverilog/bin/iverilog.exe",
+                    "Icarus*/bin/iverilog.exe",
+                ]),
+                "GTKWave": _which_any(["gtkwave"]) or _find_first_glob([
+                    "iverilog/gtkwave/bin/gtkwave.exe",
+                    "gtkwave/bin/gtkwave.exe",
+                ]),
+                "Verilator": _which_any(["verilator"]),
+            },
+            "mcp_bridges": [],
+            "alternatives": [
+                "Icarus Verilog (iverilog + vvp) + GTKWave (Official Free RTL & Waveform Suite)",
+                "Verilator (High-Speed C++ Cycle-Accurate RTL Simulator)",
+                "EDA Playground (Browser Verilog / SystemVerilog)",
+            ],
+        },
+        {
+            "id": "os_system_emulation",
+            "domain": "OS, RISC-V & ARM Full-System Emulation (QEMU / Renode)",
+            "detected": {
+                "QEMU_RISCV64": _which_any(["qemu-system-riscv64"]) or _find_first_glob([
+                    "qemu/qemu-system-riscv64.exe",
+                ]),
+                "QEMU_ARM": _which_any(["qemu-system-arm"]) or _find_first_glob([
+                    "qemu/qemu-system-arm.exe",
+                ]),
+                "Renode": _which_any(["renode"]),
+            },
+            "mcp_bridges": [],
+            "alternatives": [
+                "QEMU Official (qemu-system-riscv64 / qemu-system-arm — Full Kernel & Bare-Metal Boot)",
+                "Renode (Deterministic Multi-Node SoC & Peripheral Emulation)",
+                "WSL2 / Linux Cross-Toolchain",
+            ],
+        },
     ]
 
     for d in domains:
@@ -334,7 +374,7 @@ def scan() -> dict[str, Any]:
         d["ready"] = bool(d["installed_list"] or d["mcp_bridges"])
 
     return {
-        "version": "2.6.0",
+        "version": "4.1.0",
         "os": platform.platform(),
         "runtimes": {k: v for k, v in runtimes.items() if v},
         "mcp_servers": mcp_servers,
