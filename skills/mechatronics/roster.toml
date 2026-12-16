@@ -319,6 +319,46 @@ phase = "Final Fixed Audio Delivery"
 upstream_owners = ["mechatronics-agent-chief", "mechatronics-agent-publisher", "mechatronics-agent-qa-visual"]
 downstream_mandatory = ["user"]
 
+[[agents]]
+id = "mechatronics-agent-bim"
+name = "Layla"
+title = "BIM Architecture, ISO 19650, IFC & Revit/.NET Lead"
+stage_index = 28
+icon = "🏛️"
+phase = "BIM & Facility Digital Twin"
+upstream_owners = ["mechatronics-agent-chief", "mechatronics-agent-standards", "mechatronics-agent-cad"]
+downstream_mandatory = ["mechatronics-agent-mep-hvac", "mechatronics-agent-facility-tco", "mechatronics-agent-video-capture"]
+
+[[agents]]
+id = "mechatronics-agent-mep-hvac"
+name = "Omar"
+title = "Building MEP, Power & Full Cooling-Cycle Lead"
+stage_index = 29
+icon = "❄️"
+phase = "BIM & Facility Digital Twin"
+upstream_owners = ["mechatronics-agent-bim", "mechatronics-agent-cfd", "mechatronics-agent-power"]
+downstream_mandatory = ["mechatronics-agent-facility-tco", "mechatronics-agent-video-capture", "mechatronics-agent-auditor"]
+
+[[agents]]
+id = "mechatronics-agent-facility-tco"
+name = "Rami"
+title = "5D BIM BOQ & Sovereign-vs-Silicon TCO Analyst"
+stage_index = 30
+icon = "💰"
+phase = "BIM & Facility Economics Gate"
+upstream_owners = ["mechatronics-agent-bim", "mechatronics-agent-mep-hvac", "mechatronics-agent-dfm"]
+downstream_mandatory = ["mechatronics-agent-auditor", "mechatronics-agent-chief"]
+
+[[agents]]
+id = "mechatronics-agent-video-capture"
+name = "Ziad"
+title = "Engineering Motion, Animated Graphs & Video Capture Lead"
+stage_index = 31
+icon = "🎬"
+phase = "Fixed Motion & Video Proof"
+upstream_owners = ["mechatronics-agent-cad", "mechatronics-agent-dynamics", "mechatronics-agent-fea", "mechatronics-agent-cfd", "mechatronics-agent-bim", "mechatronics-agent-telemetry"]
+downstream_mandatory = ["mechatronics-agent-qa-visual", "mechatronics-agent-chief", "mechatronics-agent-voice-brief"]
+
 [[workflows]]
 id = "mechatronics-setup"
 title = "Environment & MCP Project Setup"
@@ -326,6 +366,14 @@ category = "Think & Plan"
 upstream_owners = ["user"]
 downstream_mandatory = ["mechatronics-agent-chief"]
 description = "Scan installed engineering apps and live MCP servers via detect_mcp_env.py, initialize _mechatronics/config.toml non-destructively without touching custom/ overrides, and report exact readiness."
+
+[[workflows]]
+id = "mechatronics-bim-studio"
+title = "BIM, Rooftop Cooling-Cycle & Sovereign AI Facility Digital Twin"
+category = "BIM & Facility Digital Twin"
+upstream_owners = ["mechatronics-agent-chief"]
+downstream_mandatory = ["mechatronics-agent-bim", "mechatronics-agent-mep-hvac", "mechatronics-agent-facility-tco", "mechatronics-agent-video-capture", "mechatronics-agent-voice-brief"]
+description = "Unify Product + Building Environment (ISO 19650 IFC/Revit, ECP 201 slab/roof loads, full chip-to-rooftop cooling cycle at Cairo +45C, 5D BOQ & 5-year Sovereign-vs-Silicon TCO, 1080p motion videos & Egyptian voice briefing)."
 
 [[workflows]]
 id = "mechatronics-brainstorm"

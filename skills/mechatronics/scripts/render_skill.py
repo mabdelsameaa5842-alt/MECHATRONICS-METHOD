@@ -55,6 +55,10 @@ AGENT_ICONS = {
     "mechatronics-agent-qa-visual": "👁️",
     "mechatronics-agent-auditor": "🛡️",
     "mechatronics-agent-voice-brief": "🎙️",
+    "mechatronics-agent-bim": "🏛️",
+    "mechatronics-agent-mep-hvac": "❄️",
+    "mechatronics-agent-facility-tco": "💰",
+    "mechatronics-agent-video-capture": "🎬",
 }
 
 
@@ -248,7 +252,8 @@ def main() -> None:
                 "Step K+2: War Room Round 2 — Forced Redesign & Counter-Proposals (each challenged specialist visibly mutates their own design/numbers in an explicit BEFORE -> AFTER delta table).",
                 "Step K+3: War Room Round 3 — Independent Adversarial Stress-Test (Nadia + Claire + Iris verify zero residual cross-domain contradictions or visual defects).",
                 "Step K+4: Viktor — Chief Architect Final Verdict (explicitly issues APPROVE, REJECT & REWORK <Specialist>, or ESCALATE TO ENGINEERING DIRECTOR).",
-                "Step K+5 (ALWAYS FINAL FIXED TASK): Karim (/mechatronics-agent-voice-brief) — Analyzes ONLY verified completed deliverables, generates broadcast-grade Egyptian Arabic Voice Note (.mp3, -14 LUFS; gTTS strictly banned), and passes 3-round read_file audio listen-back QA.",
+                "Step K+5 (FIXED MOTION/VIDEO TASK whenever motion/assembly/graphs exist): Ziad (/mechatronics-agent-video-capture) — Produces 1080p H.264 .mp4 motion/turntable/animated-graph/screen-record videos verified by ffprobe + Claire 6-keyframe read_file QA.",
+                "Step K+6 (ALWAYS FINAL FIXED TASK): Karim (/mechatronics-agent-voice-brief) — Analyzes ONLY verified completed deliverables, generates broadcast-grade Egyptian Arabic Voice Note (.mp3, -14 LUFS; gTTS strictly banned), and passes 3-round read_file audio listen-back QA.",
             ],
             "protocol_reference": "references/war_room_and_subagent_protocol.md",
             "agent_private_memory_and_brain": agent_brain_context,

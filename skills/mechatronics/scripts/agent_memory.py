@@ -50,6 +50,10 @@ AGENT_MAP: dict[str, tuple[str, str]] = {
     "mechatronics-agent-qa-visual": ("25_QA_Visual_Claire", "Claire"),
     "mechatronics-agent-auditor": ("26_Auditor_Nadia", "Nadia"),
     "mechatronics-agent-voice-brief": ("27_Voice_Brief_Karim", "Karim"),
+    "mechatronics-agent-bim": ("28_BIM_Layla", "Layla"),
+    "mechatronics-agent-mep-hvac": ("29_MEP_HVAC_Omar", "Omar"),
+    "mechatronics-agent-facility-tco": ("30_Facility_TCO_Rami", "Rami"),
+    "mechatronics-agent-video-capture": ("31_Video_Motion_Ziad", "Ziad"),
 }
 
 
@@ -152,10 +156,19 @@ def init_brain() -> dict:
         if not play_file.exists():
             play_file.write_text(
                 f"# {name} — Reusable Engineering Playbook & Fast-Track Snippets\n\n"
-                f"> Verified formulas, SOLIDWORKS/Ansys/MATLAB/LTspice/KiCad/RTL/QEMU templates, and local workshop rules accumulated by {name}.\n\n",
+                f"> Verified formulas, SOLIDWORKS/Ansys/MATLAB/LTspice/KiCad/RTL/QEMU/BIM/FFmpeg templates, and local workshop rules accumulated by {name}.\n\n",
                 encoding="utf-8",
             )
             created += 1
+        pit_file = adir / "PITFALLS_NEVER_REPEAT.md"
+        if not pit_file.exists():
+            pit_file.write_text(
+                f"# {name} — Pitfalls Never To Repeat (`{skill_id}`)\n\n"
+                f"> Every mistake, solver trap, clash, or miscalculation {name} ever encountered — logged permanently so it is NEVER repeated.\n\n",
+                encoding="utf-8",
+            )
+            created += 1
+        (adir / "DOMAIN_TEMPLATES").mkdir(parents=True, exist_ok=True)
         _rebuild_dir_rag(adir, "PERSONAL_RAG_INDEX.json", skill_id, name, "permanent_company_brain")
     return {"status": "BRAIN_READY", "brain_root": str(brain), "specialists": len(AGENT_MAP), "new_files_created": created}
 

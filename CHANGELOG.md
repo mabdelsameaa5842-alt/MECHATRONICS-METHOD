@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.0.0] - 2026-12-16
+### Added
+- **Full BIM, Rooftop Cooling-Cycle & Sovereign-vs-Silicon TCO Suite (49 Skills: 1 Master + 32 Sovereign Specialists + 16 Workflows, 16 Domains):**
+  - `🏛️ Layla` (`/mechatronics-agent-bim`, Stage 28): ISO 19650, IFC 4.3, Revit/`.NET` API, Clash Detection & `ECP 201` Structural Loads.
+  - `❄️ Omar` (`/mechatronics-agent-mep-hvac`, Stage 29): Full Chip-to-Rooftop Closed Cooling-Cycle Simulation under Cairo `+45°C` Peak (`bim_facility_engine.py` + EnergyPlus + Ansys Fluent + MATLAB) & Facility Power/PUE.
+  - `💰 Rami` (`/mechatronics-agent-facility-tco`, Stage 30): 5D BIM BOQ & Ruthless 5-Year Sovereign-vs-Silicon TCO Competitiveness Gate.
+  - `🎬 Ziad` (`/mechatronics-agent-video-capture`, Stage 31 — **FIXED MOTION & VIDEO TASK**): Deterministic `1080p H.264 .mp4` generator (`video_capture_engine.py`: `stitch-frames`, `record-window`, `verify-video` + 6-keyframe `Claire` QA) for every CAD assembly, angle/efficiency/pulse graph, CFD/FEA animation, BIM 4D walkthrough, and live OS/app recording.
+  - `/mechatronics-bim-studio` (Workflow #16) + `180`-Method Chrome Brainstorm Studio (15 Domains).
+- **Strict 1-to-1 Sovereign Isolation Across All 32 Specialists:** Dedicated `references/domain_playbook_and_dna.md` inside every specialist skill + 6-asset Permanent Company Brain Vault (`PITFALLS_NEVER_REPEAT.md` + `DOMAIN_TEMPLATES/`) + automated `1-to-1 Isolation Gate` in `validate_manifests.py`.
+
 ## [5.2.0] - 2026-12-15
 ### Added
 - **Specialist #28 (`Stage 27` — `🎙️ Karim` / `/mechatronics-agent-voice-brief`) — Permanent Final Fixed Task (`44` Skills Total):** Independent Egyptian Arabic Executive Voice Briefing & Dialect QA Lead permanently wired as `Step K+5` after Viktor's Verdict.

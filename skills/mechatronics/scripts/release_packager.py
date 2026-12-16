@@ -61,7 +61,8 @@ def _collect_sources(pr: Path, include_lessons: bool) -> list[tuple[str, list[Pa
             ("05_Ansys_FEA_CFD", [native / "Ansys_FEA_CFD"]),
             ("06_ECAD_PCB_SPICE_Proteus", [native / "KiCad_PCB", native / "LTspice_Analog", native / "Proteus_Sim"]),
             ("07_Firmware_RTL_OS", [native / "STM32_Firmware", native / "RTL_Verilog_Sim", native / "OS_QEMU_Sim"]),
-            ("08_Measurements_DAQ_BOM_Safety", [native / "Measurements_DAQ"]),
+            ("08_Measurements_DAQ_BOM_Safety", [native / "Measurements_DAQ", native / "BIM_Facility_IFC", native / "MEP_EnergyPlus_Cooling"]),
+            ("09_Engineering_Videos_MP4", [final_dir / "05_Engineering_Videos_MP4"]),
         ]
         if include_lessons:
             buckets.append(("09_Learning_Journey", [internal_dir / "_Learning_Journey", pr / "_Learning_Journey"]))
@@ -75,7 +76,8 @@ def _collect_sources(pr: Path, include_lessons: bool) -> list[tuple[str, list[Pa
         ("05_Ansys_FEA_CFD", [pr / "Ansys_FEA_CFD", pr / "14_FEA_Dieter", pr / "15_CFD_Freya"]),
         ("06_ECAD_PCB_SPICE_Proteus", [pr / "KiCad_PCB", pr / "LTspice_Analog", pr / "Proteus_Sim", pr / "10_Power_Nikola", pr / "11_PCB_Maya", pr / "12_Harness_Celine"]),
         ("07_Firmware_RTL_OS", [pr / "STM32_Firmware", pr / "RTL_Verilog_Sim", pr / "OS_QEMU_Sim", pr / "17_Firmware_Kael", pr / "18_PLC_Bruno"]),
-        ("08_Measurements_DAQ_BOM_Safety", [pr / "Measurements_DAQ", pr / "_Brainstorming", pr / "00_Chief_Viktor", pr / "01_Research_Elena", pr / "02_Standards_Marcus", pr / "07_Estimation_Mateo", pr / "19_HIL_Owen", pr / "20_Safety_Iris", pr / "21_Commissioning_Toby", pr / "23_DFM_Gideon"]),
+        ("08_Measurements_DAQ_BOM_Safety", [pr / "Measurements_DAQ", pr / "BIM_Facility_IFC", pr / "MEP_EnergyPlus_Cooling", pr / "_Brainstorming", pr / "00_Chief_Viktor", pr / "01_Research_Elena", pr / "02_Standards_Marcus", pr / "07_Estimation_Mateo", pr / "19_HIL_Owen", pr / "20_Safety_Iris", pr / "21_Commissioning_Toby", pr / "23_DFM_Gideon", pr / "28_BIM_Layla", pr / "29_MEP_HVAC_Omar", pr / "30_Facility_TCO_Rami"]),
+        ("09_Engineering_Videos_MP4", [pr / "31_Video_Motion_Ziad"]),
     ]
     if include_lessons:
         buckets.append(("09_Learning_Journey", [pr / "_Learning_Journey"]))

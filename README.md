@@ -2,7 +2,7 @@
 
 **Universal Multi-Agent Engineering Operating System for Mechatronics, Robotics, Industrial Automation, Automotive/EV, and Formula Student (FSAE).**
 
-> **v5.0.0:** 27 Isolated Sequence-Aware Specialist Engineers (`Persona DNA` + `1 Task/Subagent Per Specialist` + 3-Round High-Collision War Room + Viktor Final Veto) • 15 Engineering Workflows • **160-Method High-Precision Chrome Brainstorming Studio** (`EN/AR`, 14 Domains) • 14 Engineering Domains & 41 Standardized Folders • File-First Delivery • Unified Live RAG • Print-Ready 2D Drawing & Sheet Advisor (`ISO 5457 / ASME Y14.5 / DIN 824`) • Real-Solver MCP Contracts (`MATLAB`, `SOLIDWORKS`, `Ansys`, `KiCad`, `LTspice`, `Proteus VSM`, `STM32/PlatformIO`, `Icarus Verilog + GTKWave`, `QEMU RISC-V/ARM`) • 100% Local & Zero Telemetry.
+> **v6.0.0:** 32 Sovereign Isolated Specialist Engineers (1-to-1 Persona DNA, Private Memory, Scoped RAG & 6-Asset Permanent Company Brain + 3-Round War Room + Viktor Final Veto + `🎬 Ziad` Fixed Motion/Video Capture + `🎙️ Karim` Egyptian Voice Briefing) • 16 Engineering Workflows (incl. `/mechatronics-bim-studio` ISO 19650 / Rooftop Cooling-Cycle / 5-Year Sovereign-vs-Silicon TCO) • **180-Method High-Precision Chrome Brainstorming Studio** (`EN/AR`, 15 Domains) • 16 Engineering Domains • File-First Delivery • Real-Solver MCP Contracts (`MATLAB`, `SOLIDWORKS`, `Ansys`, `KiCad`, `LTspice`, `Proteus VSM`, `STM32`, `Icarus Verilog + GTKWave`, `QEMU`, `Revit/IFC`, `EnergyPlus`, `FFmpeg`) • 100% Local & Zero Telemetry.
 
 ---
 

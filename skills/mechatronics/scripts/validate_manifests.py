@@ -86,12 +86,23 @@ def main() -> None:
         if fpath.exists() and re.search(pat, fpath.read_text(encoding="utf-8"), flags=re.I):
             errors.append(f"CONSISTENCY FAIL ({desc}) in {fpath.relative_to(root)}")
 
+    # Strict 1-to-1 Sovereign Agent Isolation Gate (v6.0.0)
+    roster_agent_ids = [a["id"] for a in roster["agents"]]
+    disk_agent_ids = sorted([d.name for d in skills_dir.iterdir() if d.is_dir() and d.name.startswith("mechatronics-agent-")])
+    if len(roster_agent_ids) != len(set(roster_agent_ids)):
+        errors.append("ISOLATION FAIL: Duplicate agent IDs in roster.toml")
+    if set(roster_agent_ids) != set(disk_agent_ids):
+        errors.append(f"ISOLATION FAIL: roster agents vs disk mismatch: {set(roster_agent_ids) ^ set(disk_agent_ids)}")
+    for aid in roster_agent_ids:
+        if not (skills_dir / aid / "references" / "domain_playbook_and_dna.md").exists():
+            errors.append(f"ISOLATION FAIL: Missing dedicated references/domain_playbook_and_dna.md in {aid}")
+
     if errors:
         for e in errors:
             print(f"ERROR: {e}", file=sys.stderr)
         sys.exit(1)
 
-    print(f"PASS: Validated {len(expected_skills)} skills, sequence graph, TOML manifests, and ZERO security/privacy leaks!")
+    print(f"PASS: Validated {len(expected_skills)} skills ({len(roster_agent_ids)} isolated specialists + {len(roster['workflows'])} workflows), 1-to-1 Isolation Gate, TOML manifests, and ZERO security/privacy leaks!")
 
 if __name__ == "__main__":
     main()

@@ -109,7 +109,7 @@ def scan() -> dict[str, Any]:
     # Python engineering packages
     py_pkgs = {
         pkg: _has_py_pkg(pkg)
-        for pkg in ("win32com", "numpy", "scipy", "sympy", "control", "matplotlib", "ezdxf", "pptx", "reportlab", "pyvisa", "can", "serial")
+        for pkg in ("win32com", "numpy", "scipy", "sympy", "control", "matplotlib", "ezdxf", "pptx", "reportlab", "pyvisa", "can", "serial", "ifcopenshell")
     }
 
     # 14 Engineering Domains with Detected Primary Tools + Alternatives
@@ -367,6 +367,39 @@ def scan() -> dict[str, Any]:
                 "WSL2 / Linux Cross-Toolchain",
             ],
         },
+        {
+            "id": "bim_architecture_ifc",
+            "domain": "BIM Architecture, ISO 19650, IFC & Revit/.NET Automation",
+            "detected": {
+                "Autodesk_Revit": _find_first_glob(["Autodesk/Revit*/Revit.exe"]),
+                "Autodesk_Navisworks": _find_first_glob(["Autodesk/Navisworks*/Roamer.exe"]),
+                "IfcOpenShell_Python": "available" if py_pkgs["ifcopenshell"] else None,
+                "FreeCAD_BIM": _find_first_glob(["FreeCAD*/bin/freecad.exe", "FreeCAD*/bin/FreeCADCmd.exe", "Programs/FreeCAD*/bin/freecad.exe"]),
+                "DotNet_Revit_API_Ready": runtimes["dotnet"],
+            },
+            "mcp_bridges": [s for s in mcp_servers if "cad" in s.lower()],
+            "alternatives": [
+                "Autodesk Revit + Navisworks + Robot (100% Free Student Education License)",
+                "IfcOpenShell + BonsaiBIM + FreeCAD BIM (Zero-License OpenBIM ISO 16739 .IFC)",
+                "Tekla Structures Educational (Free Student LOD 400 Steel/Rebar)",
+            ],
+        },
+        {
+            "id": "building_mep_cooling_tco",
+            "domain": "Building MEP, Full Rooftop Cooling-Cycle & Facility TCO",
+            "detected": {
+                "EnergyPlus": _which_any(["energyplus"]) or _find_first_glob(["EnergyPlus*/energyplus.exe"]),
+                "BIM_Facility_Engine": "built-in (bim_facility_engine.py)",
+                "FFmpeg_Video_Motion": runtimes["ffmpeg"],
+                "Ansys_Fluent_Hall_CFD": _find_first_glob(["ANSYS Inc/ANSYS Student/v*/fluent/ntbin/win64/fluent.exe", "ANSYS Inc/v*/fluent/ntbin/win64/fluent.exe"]),
+            },
+            "mcp_bridges": [s for s in mcp_servers if any(k in s.lower() for k in ("fluent", "cad"))],
+            "alternatives": [
+                "EnergyPlus (US DOE Official Free Building & Rooftop HVAC Simulator) + OpenStudio",
+                "bim_facility_engine.py (Full Chip-to-Rooftop Cooling Loop + 5-Year Silicon TCO) + MATLAB",
+                "DIALux evo (Free Lighting) + Ansys Fluent Porous-Rack CFD",
+            ],
+        },
     ]
 
     for d in domains:
@@ -374,7 +407,7 @@ def scan() -> dict[str, Any]:
         d["ready"] = bool(d["installed_list"] or d["mcp_bridges"])
 
     return {
-        "version": "4.1.0",
+        "version": "6.0.0",
         "os": platform.platform(),
         "runtimes": {k: v for k, v in runtimes.items() if v},
         "mcp_servers": mcp_servers,

@@ -1,15 +1,13 @@
 [module]
 code = "mechatronics"
 name = "MECHATRONICS-METHOD"
-version = "2.1.0"
-description = "Universal Multi-Agent Engineering OS for Mechatronics, Robotics, Industrial Automation, Automotive/EV, and Formula Student — 25 Specialists (incl. Julian Executive Publications), 15 Workflows, File-First Delivery, Unified 3-Layer RAG & Storage Guard, Print-Ready Sheet Advisor, Real-Solver MCP Contracts, and 800-Expert Knowledge Canon."
+version = "6.0.0"
+description = "Universal Multi-Agent Engineering OS for Mechatronics, BIM/Real-Estate, Sovereign AI Facilities, Robotics, Automotive/EV & Formula Student — 32 Sovereign Isolated Specialists (incl. Layla BIM, Omar MEP/Cooling, Rami 5D TCO, Ziad Motion/Video Capture & Karim Egyptian Voice Briefing), 16 Workflows, 180-Method Chrome Brainstorm Studio & 16 Engineering Domains."
 license = "MIT"
 repository = "https://github.com/mabdelsameaa5842-alt/MECHATRONICS-METHOD"
 requires_python = ">=3.12"
 
 [skills]
 router = "mechatronics"
-agents = ["mechatronics-agent-chief", "mechatronics-agent-research", "mechatronics-agent-standards", "mechatronics-agent-chassis", "mechatronics-agent-dynamics", "mechatronics-agent-control", "mechatronics-agent-robotics", "mechatronics-agent-estimation", "mechatronics-agent-autonomy", "mechatronics-agent-powertrain", "mechatronics-agent-power", "mechatronics-agent-pcb", "mechatronics-agent-harness", "mechatronics-agent-cad", "mechatronics-agent-fea", "mechatronics-agent-cfd", "mechatronics-agent-drafting", "mechatronics-agent-firmware", "mechatronics-agent-plc", "mechatronics-agent-hil", "mechatronics-agent-safety", "mechatronics-agent-commissioning", "mechatronics-agent-telemetry", "mechatronics-agent-dfm", "mechatronics-agent-publisher",
-  "mechatronics-agent-qa-visual",
-  "mechatronics-agent-auditor"]
-workflows = ["mechatronics-setup", "mechatronics-brainstorm", "mechatronics-v-model", "mechatronics-design-review", "mechatronics-drawing-pack", "mechatronics-sheet-advisor", "mechatronics-full-report", "mechatronics-sim-loop", "mechatronics-circuit-verify", "mechatronics-cad-to-sim", "mechatronics-thermal-audit", "mechatronics-firmware-build", "mechatronics-review", "mechatronics-bom-release", "mechatronics-publish-pack"]
+agents = ["mechatronics-agent-chief", "mechatronics-agent-research", "mechatronics-agent-standards", "mechatronics-agent-chassis", "mechatronics-agent-dynamics", "mechatronics-agent-control", "mechatronics-agent-robotics", "mechatronics-agent-estimation", "mechatronics-agent-autonomy", "mechatronics-agent-powertrain", "mechatronics-agent-power", "mechatronics-agent-pcb", "mechatronics-agent-harness", "mechatronics-agent-cad", "mechatronics-agent-fea", "mechatronics-agent-cfd", "mechatronics-agent-drafting", "mechatronics-agent-firmware", "mechatronics-agent-plc", "mechatronics-agent-hil", "mechatronics-agent-safety", "mechatronics-agent-commissioning", "mechatronics-agent-telemetry", "mechatronics-agent-dfm", "mechatronics-agent-publisher", "mechatronics-agent-qa-visual", "mechatronics-agent-auditor", "mechatronics-agent-voice-brief", "mechatronics-agent-bim", "mechatronics-agent-mep-hvac", "mechatronics-agent-facility-tco", "mechatronics-agent-video-capture"]
+workflows = ["mechatronics-setup", "mechatronics-brainstorm", "mechatronics-v-model", "mechatronics-design-review", "mechatronics-drawing-pack", "mechatronics-sheet-advisor", "mechatronics-full-report", "mechatronics-sim-loop", "mechatronics-circuit-verify", "mechatronics-cad-to-sim", "mechatronics-thermal-audit", "mechatronics-firmware-build", "mechatronics-review", "mechatronics-bom-release", "mechatronics-publish-pack", "mechatronics-bim-studio"]

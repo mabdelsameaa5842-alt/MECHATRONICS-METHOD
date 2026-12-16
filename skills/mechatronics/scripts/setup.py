@@ -37,6 +37,10 @@ AGENT_FOLDERS = [
     "25_QA_Visual_Claire",
     "26_Auditor_Nadia",
     "27_Voice_Brief_Karim",
+    "28_BIM_Layla",
+    "29_MEP_HVAC_Omar",
+    "30_Facility_TCO_Rami",
+    "31_Video_Motion_Ziad",
     "MATLAB_Simulink",
     "SolidWorks_CAD",
     "Ansys_FEA_CFD",
@@ -47,6 +51,8 @@ AGENT_FOLDERS = [
     "Measurements_DAQ",
     "RTL_Verilog_Sim",
     "OS_QEMU_Sim",
+    "BIM_Facility_IFC",
+    "MEP_EnergyPlus_Cooling",
     "_Brainstorming",
     "_Assets_Rendered",
     "_Learning_Journey",
@@ -212,14 +218,17 @@ def main() -> None:
             "00_FINAL_DELIVERABLES/03_Native_Pro_Models/RTL_Verilog_Sim",
             "00_FINAL_DELIVERABLES/03_Native_Pro_Models/OS_QEMU_Sim",
             "00_FINAL_DELIVERABLES/03_Native_Pro_Models/Measurements_DAQ",
+            "00_FINAL_DELIVERABLES/03_Native_Pro_Models/BIM_Facility_IFC",
+            "00_FINAL_DELIVERABLES/03_Native_Pro_Models/MEP_EnergyPlus_Cooling",
             "00_FINAL_DELIVERABLES/04_Release_ZIP",
+            "00_FINAL_DELIVERABLES/05_Engineering_Videos_MP4",
             "_INTERNAL_TEAM_OFFICE/War_Room_Logs",
             "_INTERNAL_TEAM_OFFICE/_Brainstorming",
             "_INTERNAL_TEAM_OFFICE/_Learning_Journey",
             "_Assets_Rendered",
         ):
             (pr / sub).mkdir(parents=True, exist_ok=True)
-        for folder in AGENT_FOLDERS[:28]:
+        for folder in AGENT_FOLDERS[:32]:
             (pr / "_INTERNAL_TEAM_OFFICE" / "Agents" / folder / "Work_Notes").mkdir(parents=True, exist_ok=True)
     else:
         for folder in AGENT_FOLDERS:
