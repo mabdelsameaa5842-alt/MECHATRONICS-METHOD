@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Per-Agent Private Memory, Scoped RAG & Permanent Cross-Project Self-Learning Company Brain (MECHATRONICS-METHOD v5.1.0).
+"""Per-Agent Private Memory, Scoped RAG & Permanent Cross-Project Self-Learning Company Brain (MECHATRONICS-METHOD v7.0.0).
 
 Two-Tier File Empire:
 1. Permanent Cross-Project Company Brain (`D:\\Workspace_Data\\Mechatronics_Company_Brain` or env `MECHATRONICS_BRAIN_ROOT`):
-   Each of the 27 specialists owns:
+   Each of the 41 specialists owns 8 sovereign assets:
      - `IDENTITY_CARD.md`         (Full persona DNA, red lines & clash partners)
      - `CAREER_EXPERIENCE_LOG.md` (Cumulative lessons, speed-ups & avoided pitfalls across ALL projects)
      - `REUSABLE_PLAYBOOK.md`     (Reusable formulas, CAD/Ansys/LTspice/KiCad/RTL snippets)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic Knowledge, Sequence Digest & 3-Layer RAG Engine for MECHATRONICS-METHOD v2.1.0."""
+"""Deterministic Knowledge, Sequence Digest & 3-Layer RAG Engine for MECHATRONICS-METHOD v7.0.0."""
 from __future__ import annotations
 import argparse
 import json
@@ -14,25 +14,28 @@ def load_roster(skill_root: Path) -> dict:
         sys.exit(1)
     return tomllib.loads(roster_path.read_text(encoding="utf-8"))
 
-def print_digest(roster: dict) -> None:
-    agents = roster.get("agents", [])
+def print_digest(roster: dict, version: str = "7.0.0") -> None:
+    agents = sorted(roster.get("agents", []), key=lambda x: int(x.get("stage_index", 999)))
     workflows = roster.get("workflows", [])
-    print(f"# MECHATRONICS-METHOD v2.1.0 Knowledge Digest (1 Router, {len(agents)} Agents, {len(workflows)} Workflows)")
+    print(f"# MECHATRONICS-METHOD v{version} Knowledge Digest (1 Router, {len(agents)} Agents, {len(workflows)} Workflows)")
     print(f"Alpha/Omega Reviewer: `{roster.get('alpha_omega_reviewer', 'mechatronics-agent-chief')}` | Publications Mentor: `mechatronics-agent-publisher` (Julian)\n")
-    print("## 25 Specialist Agents (Ordered Sequence 00-24)")
-    print("| # | Command | Persona | Stage | Upstream | Mandatory Next | MCP |")
+    print(f"## {len(agents)} Sovereign Specialist Agents (Ordered Sequence 00-{len(agents)-1:02d})")
+    print("| # | Command | Persona | Stage / Phase | Upstream | Mandatory Next | MCP |")
     print("| :-: | :--- | :--- | :--- | :--- | :--- | :--- |")
     for a in agents:
         up = ", ".join(a.get("upstream_owners", []))
         dn = ", ".join(a.get("downstream_mandatory", []))
         mcp = ", ".join(a.get("mcp_servers", []))
-        print(f"| {a['stage_index']} | `/{a['id']}` | {a['icon']} **{a['name']}** ({a['title']}) | {a['v_model_stage']} | {up} | {dn} | {mcp} |")
-    print("\n## 15 Engineering Workflows")
+        idx = f"{int(a.get('stage_index', 0)):02d}"
+        icon = a.get("icon", "⚙️")
+        stage = a.get("v_model_stage") or a.get("phase") or "Specialist"
+        print(f"| {idx} | `/{a['id']}` | {icon} **{a['name']}** ({a['title']}) | {stage} | {up} | {dn} | {mcp} |")
+    print(f"\n## {len(workflows)} Engineering Workflows")
     print("| Category | Command | Title | Mandatory Next |")
     print("| :--- | :--- | :--- | :--- |")
     for wf in workflows:
         dn = ", ".join(wf.get("downstream_mandatory", []))
-        print(f"| {wf['category']} | `/{wf['id']}` | {wf['title']} | {dn} |")
+        print(f"| {wf.get('category', 'Workflow')} | `/{wf['id']}` | {wf['title']} | {dn} |")
 
 def rag_search(skill_root: Path, query: str, project_root: str, agent_id: str = "") -> None:
     q = query.lower()
@@ -62,7 +65,7 @@ def rag_search(skill_root: Path, query: str, project_root: str, agent_id: str = 
     print(json.dumps(results, indent=2, ensure_ascii=False))
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="MECHATRONICS-METHOD v2.1.0 Knowledge & RAG Engine")
+    p = argparse.ArgumentParser(description="MECHATRONICS-METHOD v7.0.0 Knowledge & RAG Engine")
     p.add_argument("--digest", action="store_true")
     p.add_argument("--search", type=str, default="")
     p.add_argument("--rag", type=str, default="", help="Unified 3-layer RAG search")
@@ -88,7 +91,14 @@ def main() -> None:
     if args.json:
         print(json.dumps(roster, indent=2, ensure_ascii=False))
         return
-    print_digest(roster)
+    bmod_path = skill_root / "bmod.toml"
+    version = "7.0.0"
+    if bmod_path.exists():
+        try:
+            version = tomllib.loads(bmod_path.read_text(encoding="utf-8")).get("module", {}).get("version", "7.0.0")
+        except Exception:
+            pass
+    print_digest(roster, version=version)
 
 if __name__ == "__main__":
     main()
