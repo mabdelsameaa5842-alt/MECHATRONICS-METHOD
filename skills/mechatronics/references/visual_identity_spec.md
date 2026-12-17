@@ -1,11 +1,18 @@
-# Official Visual Identity & Bilingual Publication Specification (`MECHATRONICS-METHOD v3.0.0`)
+# Official Visual Identity & Executive Editorial Specification (`MECHATRONICS-METHOD v7.1.0`)
 
-> **Reference Benchmark:** Modeled on the clean, bright, high-legibility academic presentation style of `D:\30_Study\31_Mechatronics_Courses\measring\data analysist.ppt` — clean white/light canvas, crisp `Arial / Calibri / Tahoma` typography, clear top title banner, generous whitespace, high projector contrast (`WCAG >= 4.5:1`), and zero visual clutter.
+> **Mandatory Reference Benchmarks (Saved in Julian's Company Brain `DOMAIN_TEMPLATES/Executive_Benchmarks/`):**
+> 1. **Real-Estate Luxury Editorial Deck:** `Benchmark_RealEstate_BrownBeige.pptx` (`20×11.25 in` widescreen, warm espresso/beige/navy hierarchy, full-bleed architectural imagery, bold `01..08` section badges, clean whitespace, **MAX 3–4 short cards per slide** — ZERO walls of text!).
+> 2. **Engineering Company Profile Standard:** Navy (`#0E223D`) + Amber Gold (`#F59E0B`) + Soft Ice (`#F4F6F9`), alternating dark hero / crisp light detail slides, 5-step horizontal timeline, high-contrast Arabic headings (`Cairo / Tajawal / TS Damas Sans / Tahoma`).
+> 3. **Architectural Brochure Pack:** `Benchmark_Architecture_Brochure.zip` + Client Logo (`Kiann_Pro_Official_Logo.jpg`) in cover/header when working on Kiann projects.
 
-## 1. Mandatory Visual Design Tokens (PDF & PPTX)
-- **Canvas Background:** Clean White (`#FFFFFF`) or Soft Ice (`#F8FAFC`) — NEVER heavy dark slides that wash out on lecture-hall projectors.
-- **Primary Brand Accent:** Deep Engineering Navy (`#1B365D`) for top title bars, chapter headers, and table headers.
-- **Secondary Accent:** Crisp Steel Blue (`#2B6CB0`) for KPI callouts, borders, and subheadings; Emerald (`#15803D`) for `PASS` badges; Crimson (`#B91C1C`) for `FAIL/HALT` alerts.
+## 1. Mandatory Visual Design Tokens & Anti-Clutter Law (v7.1.0)
+- **Editorial Conciseness Law:**
+  - **PPTX Slides:** Maximum **3–4 cards or short bullet points per slide** (`<= 140` words per slide!), generous whitespace (`>= 30%` breathing room), bold KPI numbers, and embedded **real 3ds Max / AutoCAD / Navisworks** renders (never tiny blurry subplots!).
+  - **PDF Reports (`<= 10 MB`):** Use **Headless Chrome (`chrome --headless --print-to-pdf`)** from rich Arabic RTL / English HTML+CSS editorial templates (or ReportLab with clean multi-column cards + full-width figures), NEVER cramped ugly raw-text tables!
+- **Alternating Visual Tokens:**
+  - **Executive Dark Accent:** Deep Navy (`#0E223D`) & Warm Charcoal (`#2C221E`) for cover/divider slides.
+  - **Light Content Canvas:** Crisp Ice/Off-White (`#F8FAFC` / `#F5F2ED`) for dense technical & financial clarity.
+  - **Highlight Accents:** Architectural Gold/Amber (`#F59E0B` / `#C89D54`), Emerald (`#15803D`) for `PASS`, Crimson (`#B91C1C`) for `CONFLICT / HALT`.
 - **Typography:**
   - **English (`_EN`):** `Calibri` / `Arial` / `Helvetica` (Title `24–28 pt`, H1 `16–18 pt`, Body `10–11 pt` in PDF / `14–16 pt` in PPTX, Table Cells `8.5–9.5 pt`).
   - **Arabic (`_AR` — RTL):** Embedded Unicode TTF (`Tahoma` / `Arial` / `Segoe UI` / `Cairo`) shaped deterministically via `arabic_reshaper.reshape()` + `bidi.algorithm.get_display()` for ReportLab PDFs, and native `rtl="1"` right-aligned paragraphs for `python-pptx`!

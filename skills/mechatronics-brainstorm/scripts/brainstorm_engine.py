@@ -40,8 +40,29 @@ def _slugify(text: str) -> str:
     return s or "engineering-session"
 
 
-def _open_in_chrome(html_path: Path) -> str:
-    # Mirror to a clean ASCII path when available to avoid Windows Arabic-path URI quirks
+def _find_chrome_exe() -> str | None:
+    for cand in [
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    ]:
+        if Path(cand).exists():
+            return cand
+    return None
+
+
+def _get_chrome_pids() -> list[int]:
+    if os.name != "nt":
+        return []
+    r = subprocess.run(["tasklist", "/FI", "IMAGENAME eq chrome.exe", "/FO", "CSV", "/NH"], capture_output=True, text=True)
+    pids: list[int] = []
+    for ln in r.stdout.splitlines():
+        parts = [x.strip('"') for x in ln.split(",")]
+        if len(parts) >= 2 and parts[0].lower() == "chrome.exe" and parts[1].isdigit():
+            pids.append(int(parts[1]))
+    return pids
+
+
+def _open_in_chrome(html_path: Path, project_root: Path | None = None) -> tuple[str, list[int]]:
     target = html_path.resolve()
     ascii_mirror = Path(r"D:\Workspace_Data\Mechatronics_Projects\_Brainstorm_Studio.html")
     if ascii_mirror.parent.exists():
@@ -52,17 +73,40 @@ def _open_in_chrome(html_path: Path) -> str:
             pass
 
     url = target.as_uri()
+    method = f"default_browser -> {url}"
     if os.name == "nt":
-        # Open via Windows shell `start` (attaches to the user's already-running default browser, e.g. Brave/Chrome/Edge, so it stays open permanently!)
-        try:
-            os.startfile(str(target))
-            return f"windows_default_browser (start) -> {target}"
-        except Exception:
-            subprocess.Popen(["cmd", "/c", "start", "", str(target)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            return f"cmd_start -> {target}"
+        chrome = _find_chrome_exe()
+        if chrome:
+            subprocess.Popen([chrome, "--new-window", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            method = f"chrome_new_window -> {url}"
+        else:
+            try:
+                os.startfile(str(target))
+                method = f"windows_default_browser (start) -> {target}"
+            except Exception:
+                subprocess.Popen(["cmd", "/c", "start", "", str(target)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                method = f"cmd_start -> {target}"
+    else:
+        webbrowser.open(url)
 
-    webbrowser.open(url)
-    return f"default_browser -> {url}"
+    import time
+    time.sleep(1.5)
+    pids = _get_chrome_pids()
+    if project_root:
+        meta = project_root.resolve() / "_mechatronics"
+        meta.mkdir(parents=True, exist_ok=True)
+        (meta / "BRAINSTORM_OPENED.json").write_text(
+            json.dumps({
+                "status": "BRAINSTORM_CHROME_VERIFIED" if pids else "BROWSER_LAUNCH_ATTEMPTED",
+                "chrome_pids": pids,
+                "url": url,
+                "html_path": str(target),
+                "methods_count": len(_load_methods()),
+                "timestamp_utc": _now_utc(),
+            }, indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+    return method, pids
 
 
 def _register_rag(project_root: Path, rel_path: str, title: str) -> None:
@@ -90,6 +134,7 @@ def main() -> None:
     s_open = sub.add_parser("open-composer", help="Open brainstorm-composer.html in Chrome")
     s_open.add_argument("--no-launch", action="store_true", help="Only print path without launching browser")
     s_open.add_argument("--keep-alive", action="store_true", help="Wait while Chrome is open (use with IsDaemon=true when Chrome is not already running)")
+    s_open.add_argument("--project-root", default="", help="Write BRAINSTORM_OPENED.json Chrome PID proof inside <project-root>/_mechatronics/")
 
     s_list = sub.add_parser("list", help="List available engineering ideation techniques")
     s_list.add_argument("--category", default="")
@@ -115,11 +160,17 @@ def main() -> None:
 
     if args.cmd == "open-composer":
         html = _assets_dir() / "brainstorm-composer.html"
-        launched = "skipped (--no-launch)" if args.no_launch else _open_in_chrome(html)
+        pr_opt = Path(args.project_root) if args.project_root else None
+        if args.no_launch:
+            launched, pids = "skipped (--no-launch)", []
+        else:
+            launched, pids = _open_in_chrome(html, pr_opt)
         print(json.dumps({
             "status": "COMPOSER_READY",
             "html_path": str(html.resolve()),
             "launched_with": launched,
+            "chrome_pids": pids,
+            "proof_written": str((pr_opt.resolve() / "_mechatronics" / "BRAINSTORM_OPENED.json")) if pr_opt else None,
             "keep_alive": bool(args.keep_alive),
             "methods_count": len(_load_methods()),
         }, indent=2, ensure_ascii=False), flush=True)

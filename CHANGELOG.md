@@ -1,5 +1,19 @@
 # Changelog
 
+## [7.1.0] - 2026-12-17 — Anti-Fake Pro Execution Gate, Real 3dsMax Walkthroughs, 18-Layer AutoCAD, Chrome Brainstorm Wait Gate & Luxury Editorial Standard
+- **Universal Anti-Fake & Real Pro-Tool Gate (`universal_pro_artifact_gate.py`, Exit Code `10`):**
+  - Strictly bans `matplotlib` for architectural/structural/CAD plans, 3D building massings, or ArchViz boards (`ANTI_MATPLOTLIB_CAD_BAN`).
+  - Rejects static PNG slideshow fakes pretending to be 3D walkthrough videos and cropped client concept boards (`REAL_3DSMAX_AND_ANTI_SLIDESHOW_GATE`).
+  - Verifies `_mechatronics/BRAINSTORM_OPENED.json` live Chrome PID proof (`BRAINSTORM_LAUNCH_HARD_GATE`).
+- **Real Pro Execution Runners & Bridges:**
+  - Added `skills/mechatronics-agent-archviz/scripts/max_walkthrough_runner.py` (`3dsmaxbatch.exe` real 3D camera walkthrough -> `.max` + `>=60` rendered frames + `3dsmaxbatch_run.log`).
+  - Added `skills/mechatronics-agent-bim/scripts/cad_multilayer_builder.py` (18 ISO/AIA Layers + `ezdxf` + `AutoCAD 2025 accoreconsole.exe` `.dwg` & 600 DPI Vector PDF).
+  - Added `skills/mechatronics-agent-bim/scripts/revit_project_bridge.py` + `revit_2025_official_templates_and_snowdon_benchmark.md` linking `D:\Templates\Default_M_ENU.rte` and all 7 `Snowdon Towers` discipline `.rvt` samples.
+- **Executive Editorial Visual Identity & QA (`visual_identity_spec.md` + `visual_qa_gate.py`):**
+  - Archived user's luxury Brown/Beige Real-Estate PPTX, Architecture Brochure ZIP, and `Kiann_Pro_Official_Logo.jpg` into Julian's `DOMAIN_TEMPLATES/Executive_Benchmarks/`.
+  - Updated `visual_qa_gate.py` to block all 41 internal agent names AND enforce editorial conciseness (`<= 220` words/slide).
+- **Mandatory Chrome Brainstorm Wait Gate (`brainstorm_engine.py` + `SKILL.md`):** Explicitly launches `chrome.exe --new-window`, writes `BRAINSTORM_OPENED.json`, and requires waiting for the Engineering Director's selection before planning or coding.
+
 ## [7.0.0] - 2026-12-17 — Vorder Sovereign Engineering OS (`41` Isolated Specialists, `18` Workflows, 4-Zone CDE, Continuous Learning & Universal Tool-Fault Triage)
 - **9 New Sovereign Isolated Specialists (`Stages 32–40`):**
   - `🧭 Selim` (`mechatronics-agent-dispatcher`): Always-On Global Intent Monitor, Brainstorming Router & Dynamic Isolated-Task Dispatcher.

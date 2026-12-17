@@ -1,8 +1,8 @@
 [module]
 code = "mechatronics"
 name = "MECHATRONICS-METHOD"
-version = "7.0.0"
-description = "Vorder Sovereign Engineering OS (MECHATRONICS-METHOD v7.0.0) — 41 Sovereign Isolated Specialists, 18 Workflows, 4-Zone ISO 19650 CDE Commercial Architecture, Mandatory Continuous Learning & Universal Tool-Fault Triage."
+version = "7.1.0"
+description = "Vorder Sovereign Engineering OS (MECHATRONICS-METHOD v7.1.0) — Anti-Fake Pro Execution & Real 3dsMax/CAD/Brainstorm Lock, 41 Sovereign Isolated Specialists, 18 Workflows, Executive Editorial Luxury Publications & Official Revit 2025 Templates."
 license = "MIT"
 repository = "https://github.com/mabdelsameaa5842-alt/MECHATRONICS-METHOD"
 requires_python = ">=3.12"

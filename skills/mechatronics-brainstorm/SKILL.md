@@ -7,14 +7,15 @@ description: 'Interactive Engineering Brainstorming Studio & TRIZ Trade-Off (Thi
 **Category:** `Think & Plan`
 **Mission:** Facilitate high-divergence, physics-grounded engineering ideation via an **Interactive Chrome Brainstorming Studio (`brainstorm-composer.html` — 50 methods in 8 categories)**, log every idea persistently in `_Brainstorming/<slug>/ideas.md` via `brainstorm_engine.py`, apply **Universal 3-Pass Deep Audit**, and converge via a quantitative Pugh/TRIZ trade-off matrix before handing off to **Viktor** (`/mechatronics-agent-chief`).
 
-## Execution Protocol (v4.1.0)
-1. **Pre-Flight Compiler:** Run `python "{skill-root}/../mechatronics/scripts/render_skill.py" --project-root "{project-root}" --skill "mechatronics-brainstorm" --require-version 4`.
-2. **Launch Interactive Chrome Brainstorm Composer (Default — Persistent Daemon Mode on Windows):**
-   - If the user has NOT yet pasted a composed technique batch, launch the offline Chrome UI using **`--keep-alive` with `IsDaemon: true` and `WaitMsBeforeAsync: 2500`** (CRITICAL on Windows: without `--keep-alive` + `IsDaemon: true`, if Chrome was not already running, the terminal job object closes Chrome as soon as the command exits!):
+## Execution Protocol (v7.1.0 — Mandatory Chrome Open & Director Wait Gate)
+1. **Pre-Flight Compiler:** Run `python "{skill-root}/../mechatronics/scripts/render_skill.py" --project-root "{project-root}" --skill "mechatronics-brainstorm" --require-version 8`.
+2. **Launch Interactive Chrome Brainstorm Composer (MANDATORY FIRST STEP — Persistent Daemon Mode):**
+   - If the user has NOT yet pasted a composed technique batch from Chrome, launch the offline Chrome UI (`230` methods across `19` domains) with `--project-root "{project-root}" --keep-alive` and **`IsDaemon: true`**:
      ```bash
-     python "{skill-root}/scripts/brainstorm_engine.py" open-composer --keep-alive
+     python "{skill-root}/scripts/brainstorm_engine.py" open-composer --project-root "{project-root}" --keep-alive
      ```
-   - Never blindly claim "Chrome opened" without confirming a live Chrome window (`Get-Process chrome`). Always also provide the clickable path to `_Brainstorm_Studio.html` and say: *"حاولت فتح استوديو العصف الذهني في المتصفح (`_Brainstorm_Studio.html`) — اختر أسلوب الجلسة والطرق التي تفضلها واضغط **Copy Session Prompt** ثم الصقه هنا (ولو لم تظهر النافذة اضغط مباشرةً على الرابط أو قل لي 'نكمل داخل الشات')."*
+   - Confirm `_mechatronics/BRAINSTORM_OPENED.json` reports live `chrome_pids`.
+   - **HARD STOP & WAIT RULE:** After launching Chrome, share the clickable link to `_Brainstorm_Studio.html` AND **STOP & WAIT for the Engineering Director to choose the brainstorming methods inside Chrome and paste the prompt** before writing any implementation plan or running any project code!
 3. **Persist Every Idea (`brainstorm_engine.py`):**
    - Run `brainstorm_engine.py start --project-root "{project-root}" --topic "<topic>" --goal "<goal>" --mode <facilitator|co-inventor|autonomous>`.
    - Log every generated idea, critique, technique switch, and decision via `brainstorm_engine.py add ...` into `_Brainstorming/<slug>/ideas.md` (auto-indexed in Live RAG).

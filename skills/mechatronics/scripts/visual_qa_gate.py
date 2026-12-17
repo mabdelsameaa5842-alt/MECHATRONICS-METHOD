@@ -25,11 +25,14 @@ FORBIDDEN_AGENT_NAMES = [
     "Viktor", "Elena", "Marcus", "Marco", "Henrik", "Clara", "Sora", "Mateo",
     "Aria", "Soren", "Nikola", "Maya", "Celine", "Lukas", "Dieter", "Freya",
     "Arthur", "Kael", "Bruno", "Owen", "Iris", "Toby", "Dante", "Gideon",
-    "Julian", "Claire", "Nadia", "MECHATRONICS-METHOD", "mechatronics-agent-",
+    "Julian", "Claire", "Nadia", "Karim", "Layla", "Omar", "Rami", "Ziad",
+    "Selim", "Samir", "Farida", "Bassel", "Salma", "Hossam", "Nour", "Khaled", "Adel",
+    "MECHATRONICS-METHOD", "mechatronics-agent-",
     "فيكتور", "إيلينا", "ماركوس", "ماركو", "هنريك", "كلارا", "سورا", "ماتيو",
     "آريا", "سورين", "نيكولا", "مايا", "سيلين", "لوكاس", "ديتر", "فريا",
     "آرثر", "كايل", "برونو", "أوين", "أيريس", "توبي", "دانتي", "جيديون",
-    "جوليان", "كلير", "نادية",
+    "جوليان", "كلير", "نادية", "كريم", "ليلى", "عمر", "رامي", "زياد",
+    "سليم", "سمير", "فريدة", "باسل", "سلمى", "حسام", "نور", "خالد", "عادل",
 ]
 
 
@@ -163,6 +166,9 @@ def inspect_pptx(pptx_path: Path) -> dict[str, Any]:
             if not overflow_flagged and (shp.left < -50000 or (shp.left + shp.width) > (sw + 100000) or (shp.top + shp.height) > (sh + 100000)):
                 defects.append({"type": "SLIDE_SHAPE_OVERFLOW", "slide": idx, "shape": shp.name})
                 overflow_flagged = True
+        slide_words = len(" ".join(slide_texts).split())
+        if slide_words > 220:
+            defects.append({"type": "CLUTTERED_WALL_OF_TEXT_SLIDE", "slide": idx, "words": slide_words, "detail": "Slide exceeds 220 words; editorial standard requires visual-first slides with <=140-220 words."})
         leaks = _find_agent_leaks("\n".join(slide_texts))
         if leaks:
             defects.append({

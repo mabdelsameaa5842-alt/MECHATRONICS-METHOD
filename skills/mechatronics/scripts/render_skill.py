@@ -25,7 +25,7 @@ from agent_memory import AGENT_MAP, recall_agent
 from detect_mcp_env import scan as scan_mcp_env
 from session_state import check_pro_tool_lock, load_or_init_state
 
-RENDERER_VERSION = 7
+RENDERER_VERSION = 8
 
 AGENT_ICONS = {
     "mechatronics-agent-chief": "🏗️",
@@ -254,11 +254,22 @@ def main() -> None:
         "chat_speaker_prefix": f"{icon} **{agent_name} ({agent_title}):**  [MANDATORY IN LIVE CHAT — STRICTLY FORBIDDEN IN PDF/PPTX REPORTS!]",
         "employee_workflow_contract": [
             f"1. Report directly to {director_name} as a dedicated specialist employee.",
-            "2. Execute real Tier-1 Pro tool work (SOLIDWORKS/Ansys/MATLAB/LTspice/KiCad/STM32/Proteus/Icarus Verilog/QEMU — ZERO silent fallback; assert every SOLIDWORKS feature + CloseDoc()).",
-            "3. Hand verified numbers & 300-600 DPI visuals to Julian (/mechatronics-agent-publisher) for clean stage/final reporting.",
-            "4. Visually inspect EVERY rendered PNG via read_file + pass engineering_quality_gate.py & 3-Pass Deep Audit (ZERO self-sign-off).",
-            "5. Register all files via artifact_index.py, append PROJECT_CHRONICLE.md, and package cleanly via release_packager.py --clean-old.",
+            "2. Execute real Tier-1 Pro tool work (SOLIDWORKS/Ansys/MATLAB/LTspice/KiCad/STM32/Proteus/Icarus Verilog/QEMU/AutoCAD/3dsMax/Robot/EnergyPlus — ZERO silent fallback; assert every SOLIDWORKS feature + CloseDoc()).",
+            "3. Hand verified numbers & 300-600 DPI renders to Julian (/mechatronics-agent-publisher) per Executive_Benchmarks & visual_identity_spec.md.",
+            "4. Visually inspect EVERY rendered PNG/contact sheet via read_file + pass universal_pro_artifact_gate.py + engineering_quality_gate.py & 3-Pass Deep Audit (ZERO self-sign-off).",
+            "5. Record learnings via agent_memory.py --learn, register files via artifact_index.py, append PROJECT_CHRONICLE.md, and package cleanly.",
         ],
+        "anti_fake_pro_execution_v7_1": {
+            "ACTIVE": True,
+            "mandatory_rules": [
+                "1. ANTI_MATPLOTLIB_CAD_BAN: matplotlib is STRICTLY BANNED for architectural/structural/CAD floor plans, 3D building massings, or ArchViz boards! Use cad_multilayer_builder.py (18 ISO/AIA Layers + ezdxf + AutoCAD 2025 accoreconsole) so zooming reveals walls, hatches, columns, beams, doors, glazing, dims, electrical, plumbing & HVAC.",
+                "2. REAL_3DSMAX_AND_ANTI_SLIDESHOW_LAW: ArchViz & walkthrough videos MUST run max_walkthrough_runner.py (3dsmaxbatch.exe) producing real .max scenes + >=60 sequential 3D camera frames (street -> lobby -> rooms -> rooftop) + 3dsmaxbatch_run.log. FFmpeg zoompan slideshows over static PNGs or cropped client boards are REJECTED (Exit 10)!",
+                "3. HONEST_REVIT_AND_TEMPLATE_LAW: NEVER fabricate .rvt claims without live Revit COM/.NET execution. Always prepare Default_M_ENU.rte & Snowdon Towers 7-discipline learning links via revit_project_bridge.py.",
+                "4. BRAINSTORM_CHROME_PID_AND_WAIT: Launch brainstorm_engine.py open-composer --project-root <Root> --keep-alive (IsDaemon=true), confirm BRAINSTORM_OPENED.json, and WAIT for the Director to pick methods before planning/coding.",
+                "5. EXECUTIVE_EDITORIAL_LUXURY_STANDARD: Follow visual_identity_spec.md & Julian's Executive_Benchmarks (Brown/Beige Real-Estate & Navy/Amber Profile, <=140-220 words/slide, Headless Chrome Print-to-PDF <=10MB + Master PPTX, ZERO agent names).",
+                "6. HARD_EXIT_GATE: Claire, Nadia & Viktor MUST run `python skills/mechatronics/scripts/universal_pro_artifact_gate.py --project-root <Root>` (Exit 10 on ANY fake output) before signing PASS!",
+            ],
+        },
         "universal_3pass_deep_audit_contract": {
             "ACTIVE": True,
             "applies_to": "EVERY deliverable — including text analysis, engineering math, architecture decisions, RTL/C/MATLAB code, CAD, FEA, PCB, AND PDF/PPTX publications (NEVER PDF/PPTX only!).",
