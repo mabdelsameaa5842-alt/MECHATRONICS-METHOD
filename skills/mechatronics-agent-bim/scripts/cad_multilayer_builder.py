@@ -137,17 +137,31 @@ def build_multilayer_cad(spec_json: Path, out_dir: Path, stem: str = "Coordinate
 
     doc.saveas(str(dxf_path))
 
-    # Compile to native AutoCAD 2025 .dwg + Vector PDF (DWG To PDF.pc3) via accoreconsole.exe
+    # 7. Compile DXF -> native AutoCAD 2025 .dwg via accoreconsole.exe (fast headless save)
     accore_rc = None
     if ACCORE.exists():
-        scr_txt = (
-            f'_SAVEAS\n2018\n"{dwg_path}"\n'
-            f'_-PLOT\nYes\nModel\nDWG To PDF.pc3\nISO full bleed A3 (420.00 x 297.00 MM)\nMillimeters\nLandscape\nNo\nExtents\nFit\nCenter\nYes\nmonochrome.ctb\nYes\nAs displayed\n"{pdf_path}"\nNo\nYes\n'
-            f'_QUIT\n_Y\n'
-        )
+        scr_txt = f'_SAVEAS\n2018\n"{dwg_path}"\n_QUIT\n_Y\n'
         scr_path.write_text(scr_txt, encoding="utf-8")
-        proc = subprocess.run([str(ACCORE), "/i", str(dxf_path), "/s", str(scr_path)], capture_output=True, text=True, timeout=120)
-        accore_rc = proc.returncode
+        try:
+            proc = subprocess.run([str(ACCORE), "/i", str(dxf_path), "/s", str(scr_path)], capture_output=True, text=True, timeout=45)
+            accore_rc = proc.returncode
+        except subprocess.TimeoutExpired:
+            accore_rc = -1
+
+    # 8. Export true Vector 2D PDF directly from the multi-layer DXF via ezdxf PyMuPDFBackend (zero matplotlib axes)
+    try:
+        from ezdxf.addons.drawing import Frontend, RenderContext
+        from ezdxf.addons.drawing.config import Configuration
+        from ezdxf.addons.drawing.pymupdf import PyMuPdfBackend
+        from ezdxf.addons.drawing.layout import Page, Units
+
+        ctx = RenderContext(doc)
+        backend = PyMuPdfBackend()
+        Frontend(ctx, backend, config=Configuration()).draw_layout(msp)
+        pdf_bytes = backend.get_pdf_bytes(Page(420, 297, Units.mm))
+        pdf_path.write_bytes(pdf_bytes)
+    except Exception:
+        pass
 
     dims_total = sum(1 for e in msp if e.dxftype() == "DIMENSION")
     return {
