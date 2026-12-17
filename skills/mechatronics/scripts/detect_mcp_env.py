@@ -21,6 +21,9 @@ def _program_roots() -> list[Path]:
             p = Path(val + "\\") if len(val) == 2 and val.endswith(":") else Path(val)
             if p.exists() and p not in roots:
                 roots.append(p)
+    for d_drive in (Path("D:\\"), Path("D:\\Tools")):
+        if d_drive.exists() and d_drive not in roots:
+            roots.append(d_drive)
     for unix_root in ("/usr/local/bin", "/usr/bin", "/opt", "/Applications"):
         p = Path(unix_root)
         if p.exists():
@@ -406,14 +409,38 @@ def scan() -> dict[str, Any]:
         d["installed_list"] = {k: v for k, v in d["detected"].items() if v}
         d["ready"] = bool(d["installed_list"] or d["mcp_bridges"])
 
+    v7_pro_suite = {
+        "AutoCAD_2025": _find_first_glob([r"Autodesk\AutoCAD 2025\acad.exe"]),
+        "Revit_2025": _find_first_glob([r"Revit 2025\Revit.exe", r"Autodesk\Revit 2025\Revit.exe"]),
+        "Civil_3D_2024": _find_first_glob([r"Autodesk\AutoCAD 2024\acad.exe"]),
+        "Navisworks_Manage_2024": _find_first_glob([r"Autodesk\Navisworks Manage 2024\Roamer.exe"]),
+        "Robot_Structural_2025": _find_first_glob([r"Autodesk\Robot Structural Analysis Professional 2025\Exe\robot.exe"]),
+        "3ds_Max_2024": _find_first_glob([r"Autodesk\3ds Max 2024\3dsmax.exe"]),
+        "Inventor_Pro_2024": _find_first_glob([r"Autodesk\Inventor 2024\Bin\Inventor.exe"]),
+        "EnergyPlus": _find_first_glob([r"EnergyPlus*\energyplus.exe", r"EnergyPlus\*\energyplus.exe"]),
+        "ifcopenshell_py": "installed" if _has_py_pkg("ifcopenshell") else None,
+        "simpy_py": "installed" if _has_py_pkg("simpy") else None,
+    }
+    production_line_gate_tools = {
+        "Autodesk_Factory_Design_Utilities": _find_first_glob([r"Autodesk\Factory Design Utilities*\*.exe", r"Autodesk\Inventor *\Bin\Factory*.dll"]),
+        "CODESYS_or_OpenPLC": _find_first_glob([r"CODESYS*\CODESYS\Common\CODESYS.exe", r"OpenPLC Editor*\*.exe"]),
+        "AutoCAD_Electrical": _find_first_glob([r"Autodesk\AutoCAD *\Acade\*.dll", r"Autodesk\AutoCAD Electrical*\acad.exe"]),
+    }
+
     return {
-        "version": "6.0.0",
+        "version": "7.0.0",
         "os": platform.platform(),
         "runtimes": {k: v for k, v in runtimes.items() if v},
         "mcp_servers": mcp_servers,
+        "v7_pro_suite": {k: v for k, v in v7_pro_suite.items() if v},
+        "production_line_gate_tools": {
+            "installed": [k for k, v in production_line_gate_tools.items() if v],
+            "missing": [k for k, v in production_line_gate_tools.items() if not v],
+        },
         "summary": {
             "domains_ready": sum(1 for d in domains if d["ready"]),
             "domains_total": len(domains),
+            "v7_pro_tools_detected": sum(1 for v in v7_pro_suite.values() if v),
         },
         "domains": domains,
     }

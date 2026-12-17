@@ -22,9 +22,10 @@ import tomllib
 from pathlib import Path
 
 from agent_memory import AGENT_MAP, recall_agent
+from detect_mcp_env import scan as scan_mcp_env
 from session_state import check_pro_tool_lock, load_or_init_state
 
-RENDERER_VERSION = 5
+RENDERER_VERSION = 7
 
 AGENT_ICONS = {
     "mechatronics-agent-chief": "🏗️",
@@ -59,6 +60,15 @@ AGENT_ICONS = {
     "mechatronics-agent-mep-hvac": "❄️",
     "mechatronics-agent-facility-tco": "💰",
     "mechatronics-agent-video-capture": "🎬",
+    "mechatronics-agent-dispatcher": "🧭",
+    "mechatronics-agent-civil-infra": "🗺️",
+    "mechatronics-agent-structural-civil": "🏗️",
+    "mechatronics-agent-bim-clash": "🔎",
+    "mechatronics-agent-archviz": "🎨",
+    "mechatronics-agent-inventor-plm": "⚙️",
+    "mechatronics-agent-document-control": "🗂️",
+    "mechatronics-agent-production-lines": "🏭",
+    "mechatronics-agent-tool-doctor": "🩺",
 }
 
 
@@ -187,7 +197,24 @@ def main() -> None:
         "mechatronics", "mechatronics-setup", "mechatronics-agent-chief",
         "mechatronics-agent-research", "mechatronics-agent-standards",
         "mechatronics-v-model", "mechatronics-brainstorm",
+        "mechatronics-agent-dispatcher", "mechatronics-agent-tool-doctor",
+        "mechatronics-auto-dispatch",
     }
+
+    # Universal Pro-Tool Missing/Fault Halt Gate (v7.0.0 — Exit Code 8 -> Escalate to Adel)
+    if args.skill in {"mechatronics-agent-production-lines", "mechatronics-production-line-studio"} and not args.force_override:
+        env_scan = scan_mcp_env()
+        missing_pl = env_scan.get("production_line_gate_tools", {}).get("missing", [])
+        if missing_pl:
+            print(json.dumps({
+                "status": "HALT",
+                "reason": "PRO_TOOL_MISSING_OR_FAULT",
+                "requested_skill": args.skill,
+                "missing_required_pro_tools": missing_pl,
+                "escalate_to": "mechatronics-agent-tool-doctor (🩺 Adel)",
+                "action_required": "HALTED BY v7.0.0 LAW: Refuse to start production-line execution until missing Pro tools are installed or Engineering Director explicitly approves --force-override. Invoke Adel to emit TOOL_FAULT_DIAGNOSTIC_REPORT.md with official download links.",
+            }, indent=2, ensure_ascii=False), file=sys.stderr)
+            sys.exit(8)
     if required_upstream and len(missing_upstream) == len(required_upstream) and args.skill not in bootstrap_ids and not args.force_override:
         print(json.dumps({
             "status": "HALT",
@@ -257,6 +284,25 @@ def main() -> None:
             ],
             "protocol_reference": "references/war_room_and_subagent_protocol.md",
             "agent_private_memory_and_brain": agent_brain_context,
+        },
+        "universal_pro_tool_halt_and_triage_v7": {
+            "ACTIVE": True,
+            "rule": "If ANY required Pro tool is missing OR faults/crashes during execution (COM crash, Revit add-in error, ODIS RebootRequired lock, Ansys/MATLAB failure, low RAM/disk), HALT IMMEDIATELY (Exit Code 8), refuse silent fallback, and escalate in an isolated task to 🩺 Adel (mechatronics-agent-tool-doctor) for a forensic TOOL_FAULT_DIAGNOSTIC_REPORT.md.",
+        },
+        "continuous_learning_law_3_v7": {
+            "ACTIVE": True,
+            "mandatory_post_task_command": f'python "{{skill-root}}/../mechatronics/scripts/agent_memory.py" --agent "{args.skill}" --project-root "{pr}" --learn "<new heuristic / pitfall avoided / Engineering Director preference>"',
+            "verification_gate": f'python "{{skill-root}}/../mechatronics/scripts/agent_memory.py" --agent "{args.skill}" --verify-learning-delta',
+        },
+        "commercial_cde_4zone_contract_v7": {
+            "ACTIVE": True,
+            "governor": "🗂️ Nour (mechatronics-agent-document-control)",
+            "zones": [
+                "00_COMMERCIAL_DELIVERABLES_FINAL/ (PUBLISHED: Client-ready only, ZERO WIP, ZERO agent names, includes 00_COMMERCIAL_DELIVERABLE_MANIFEST.md)",
+                "01_PROJECT_PHASES_WIP/ (SHARED: Phase_01..Phase_06 separated folders, each with PHASE_XX_REPORT.md)",
+                "02_INTERNAL_TEAM_OFFICE/ (WIP: 41 isolated specialist desks + _Learning_Journey/)",
+                "_mechatronics/ (CONTROL PLANE: Live RAG, WORKFLOW_STATE.json, artifact_index.json, PROJECT_CHRONICLE.md)",
+            ],
         },
         "live_upstream_handoff": _collect_upstream_handoff(pr, upstream),
         "upstream_owners": upstream,

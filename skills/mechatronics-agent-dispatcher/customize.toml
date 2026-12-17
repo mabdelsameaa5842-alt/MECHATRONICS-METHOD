@@ -1,0 +1,10 @@
+# Sovereign Specialist Customization — Selim (Stage 32)
+[agent]
+id = "mechatronics-agent-dispatcher"
+name = "Selim"
+icon = "🧭"
+stage_index = 32
+phase = "Global Orchestration & Routing"
+isolated_vault = true
+continuous_learning_required = true
+pro_tool_halt_gate = true

@@ -54,6 +54,15 @@ AGENT_MAP: dict[str, tuple[str, str]] = {
     "mechatronics-agent-mep-hvac": ("29_MEP_HVAC_Omar", "Omar"),
     "mechatronics-agent-facility-tco": ("30_Facility_TCO_Rami", "Rami"),
     "mechatronics-agent-video-capture": ("31_Video_Motion_Ziad", "Ziad"),
+    "mechatronics-agent-dispatcher": ("32_Dispatcher_Selim", "Selim"),
+    "mechatronics-agent-civil-infra": ("33_Civil_Infra_Samir", "Samir"),
+    "mechatronics-agent-structural-civil": ("34_Structural_Civil_Farida", "Farida"),
+    "mechatronics-agent-bim-clash": ("35_BIM_Clash_Bassel", "Bassel"),
+    "mechatronics-agent-archviz": ("36_ArchViz_Salma", "Salma"),
+    "mechatronics-agent-inventor-plm": ("37_Inventor_PLM_Hossam", "Hossam"),
+    "mechatronics-agent-document-control": ("38_Document_Control_Nour", "Nour"),
+    "mechatronics-agent-production-lines": ("39_Production_Lines_Khaled", "Khaled"),
+    "mechatronics-agent-tool-doctor": ("40_Tool_Doctor_Adel", "Adel"),
 }
 
 
@@ -76,6 +85,9 @@ def resolve_agent_key(agent_query: str) -> tuple[str, str, str]:
 
 
 def resolve_project_agent_dir(project_root: Path, folder: str) -> Path:
+    four_zone = project_root / "02_INTERNAL_TEAM_OFFICE" / "Agents" / folder
+    if (project_root / "02_INTERNAL_TEAM_OFFICE").exists():
+        return four_zone
     two_zone = project_root / "_INTERNAL_TEAM_OFFICE" / "Agents" / folder
     if (project_root / "_INTERNAL_TEAM_OFFICE").exists():
         return two_zone
@@ -168,9 +180,31 @@ def init_brain() -> dict:
                 encoding="utf-8",
             )
             created += 1
+        heur_file = adir / "LEARNED_HEURISTICS.jsonl"
+        if not heur_file.exists():
+            heur_file.write_text("", encoding="utf-8")
+            created += 1
+        sig_file = adir / "SIGNATURE_FINGERPRINT.md"
+        if not sig_file.exists():
+            sig_file.write_text(
+                f"# {name} — Personal Engineering Signature & Quality Fingerprint (`{skill_id}`)\n\n"
+                f"- **Persona DNA:** `{_read_dna_row(name)}`\n"
+                f"- **Signature Mandate:** Leave an unmistakable, quantitative, standards-backed engineering fingerprint on every deliverable while growing sharper after every task.\n",
+                encoding="utf-8",
+            )
+            created += 1
+        threat_file = adir / "THREAT_MODEL_AND_FEARS.md"
+        if not threat_file.exists():
+            threat_file.write_text(
+                f"# {name} — War-Room Threat Model & Engineering Fears (`{skill_id}`)\n\n"
+                f"- **Core Persona Anchor:** `{_read_dna_row(name)}`\n"
+                f"- **War-Room Mandate:** Never rubber-stamp adjacent disciplines; proactively surface domain failure modes, code violations, and hidden cost/thermal/safety risks.\n",
+                encoding="utf-8",
+            )
+            created += 1
         (adir / "DOMAIN_TEMPLATES").mkdir(parents=True, exist_ok=True)
         _rebuild_dir_rag(adir, "PERSONAL_RAG_INDEX.json", skill_id, name, "permanent_company_brain")
-    return {"status": "BRAIN_READY", "brain_root": str(brain), "specialists": len(AGENT_MAP), "new_files_created": created}
+    return {"status": "BRAIN_READY", "version": "7.0.0", "brain_root": str(brain), "specialists": len(AGENT_MAP), "assets_per_vault": 8, "new_files_created": created}
 
 
 def init_project(project_root: Path) -> dict:
@@ -224,6 +258,40 @@ def distill_career(agent_query: str, project_name: str, lesson: str, playbook: s
     return {"status": "CAREER_DISTILLED", "agent": name, "brain_dir": str(brain_dir), "personal_rag": str(rag)}
 
 
+def learn_from_task(agent_query: str, text: str, project_root: Path | None = None, category: str = "heuristic") -> dict:
+    """Law #3 (v7.0.0): Mandatory Continuous Self-Learning after every task."""
+    skill_id, folder, name = resolve_agent_key(agent_query)
+    brain_dir = get_brain_root() / folder
+    if not brain_dir.exists() or not (brain_dir / "LEARNED_HEURISTICS.jsonl").exists():
+        init_brain()
+    entry = {
+        "ts_utc": _now_utc(),
+        "agent_id": skill_id,
+        "agent_name": name,
+        "category": category,
+        "project": project_root.resolve().name if project_root else "global",
+        "learning": text.strip(),
+    }
+    heur = brain_dir / "LEARNED_HEURISTICS.jsonl"
+    with heur.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    exp = brain_dir / "CAREER_EXPERIENCE_LOG.md"
+    with exp.open("a", encoding="utf-8") as f:
+        f.write(f"- **[{entry['ts_utc']}] [LEARN:{category.upper()}] [{entry['project']}]** {entry['learning']}\n")
+    if project_root and project_root.exists():
+        log_project_memory(project_root, skill_id, "decision", f"[LEARNED] {entry['learning']}")
+    rag = _rebuild_dir_rag(brain_dir, "PERSONAL_RAG_INDEX.json", skill_id, name, "permanent_company_brain")
+    total_lines = len([ln for ln in heur.read_text(encoding="utf-8").splitlines() if ln.strip()])
+    return {"status": "LEARNING_RECORDED", "agent": name, "total_heuristics": total_lines, "heuristics_file": str(heur), "personal_rag": str(rag)}
+
+
+def verify_learning_delta(agent_query: str) -> dict:
+    skill_id, folder, name = resolve_agent_key(agent_query)
+    heur = get_brain_root() / folder / "LEARNED_HEURISTICS.jsonl"
+    count = len([ln for ln in heur.read_text(encoding="utf-8").splitlines() if ln.strip()]) if heur.exists() else 0
+    return {"status": "PASS" if count > 0 else "HALT: ZERO_LEARNING_LOGGED", "agent": name, "heuristics_count": count}
+
+
 def recall_agent(project_root: Path | None, agent_query: str, query: str = "") -> dict:
     skill_id, folder, name = resolve_agent_key(agent_query)
     brain_dir = get_brain_root() / folder
@@ -237,12 +305,25 @@ def recall_agent(project_root: Path | None, agent_query: str, query: str = "") -
             bullets = [b for b in bullets if q in b.lower()]
         return bullets[-limit:]
 
+    heur_p = brain_dir / "LEARNED_HEURISTICS.jsonl"
+    recent_heuristics: list[str] = []
+    if heur_p.exists():
+        for ln in heur_p.read_text(encoding="utf-8").splitlines()[-6:]:
+            if ln.strip():
+                try:
+                    recent_heuristics.append(json.loads(ln).get("learning", ln.strip()))
+                except Exception:
+                    recent_heuristics.append(ln.strip())
+
     res: dict = {
         "agent_id": skill_id,
         "agent_name": name,
         "permanent_brain_dir": str(brain_dir),
         "career_experience_highlights": _tail_bullets(brain_dir / "CAREER_EXPERIENCE_LOG.md", 6),
         "reusable_playbook_highlights": _tail_bullets(brain_dir / "REUSABLE_PLAYBOOK.md", 6),
+        "learned_heuristics_top": recent_heuristics,
+        "threat_model_file": str(brain_dir / "THREAT_MODEL_AND_FEARS.md"),
+        "signature_file": str(brain_dir / "SIGNATURE_FINGERPRINT.md"),
     }
     if project_root:
         adir = resolve_project_agent_dir(project_root.resolve(), folder)
@@ -262,15 +343,17 @@ def recall_agent(project_root: Path | None, agent_query: str, query: str = "") -
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="MECHATRONICS v5.1.0 Per-Agent Memory, Private RAG & Permanent Company Brain")
-    p.add_argument("--init-brain", action="store_true", help="Initialize permanent cross-project Company Brain for all 27 specialists")
-    p.add_argument("--init-project", action="store_true", help="Initialize AGENT_MEMORY.md + AGENT_RAG.json for all 27 specialists in a project")
+    p = argparse.ArgumentParser(description="MECHATRONICS v7.0.0 Per-Agent Memory, Private RAG & Continuous Self-Learning Company Brain (41 Specialists)")
+    p.add_argument("--init-brain", "--bootstrap-all", dest="init_brain", action="store_true", help="Initialize permanent cross-project Company Brain (8 assets each) for all 41 specialists")
+    p.add_argument("--init-project", action="store_true", help="Initialize AGENT_MEMORY.md + AGENT_RAG.json for all 41 specialists in a project")
     p.add_argument("--log", action="store_true", help="Log an entry into a specialist's private project memory")
     p.add_argument("--distill-career", action="store_true", help="Promote a reusable lesson/speed-up into the specialist's permanent Company Brain")
+    p.add_argument("--learn", type=str, default="", help="Law #3: Record a continuous-learning heuristic/user preference/pitfall into LEARNED_HEURISTICS.jsonl")
+    p.add_argument("--verify-learning-delta", action="store_true", help="Verify specialist has recorded continuous-learning entries")
     p.add_argument("--recall", action="store_true", help="Recall a specialist's private project memory + permanent career brain + private RAG")
     p.add_argument("--project-root", type=str, default="")
     p.add_argument("--agent", type=str, default="")
-    p.add_argument("--kind", choices=["decision", "clash", "mutation", "pitfall", "handoff"], default="decision")
+    p.add_argument("--kind", choices=["decision", "clash", "mutation", "pitfall", "handoff", "heuristic", "tool_fix"], default="decision")
     p.add_argument("--text", type=str, default="")
     p.add_argument("--project", type=str, default="general")
     p.add_argument("--lesson", type=str, default="")
@@ -280,6 +363,16 @@ def main() -> None:
 
     if args.init_brain:
         print(json.dumps(init_brain(), indent=2, ensure_ascii=False))
+        return
+    if args.learn:
+        pr = Path(args.project_root) if args.project_root else None
+        print(json.dumps(learn_from_task(args.agent, args.learn, pr, args.kind), indent=2, ensure_ascii=False))
+        return
+    if args.verify_learning_delta:
+        res = verify_learning_delta(args.agent)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        if res["status"] != "PASS":
+            sys.exit(9)
         return
     if args.init_project:
         if not args.project_root:

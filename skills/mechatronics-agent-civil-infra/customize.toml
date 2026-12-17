@@ -1,0 +1,10 @@
+# Sovereign Specialist Customization — Samir (Stage 33)
+[agent]
+id = "mechatronics-agent-civil-infra"
+name = "Samir"
+icon = "🗺️"
+stage_index = 33
+phase = "Civil & Infrastructure Digital Twin"
+isolated_vault = true
+continuous_learning_required = true
+pro_tool_halt_gate = true

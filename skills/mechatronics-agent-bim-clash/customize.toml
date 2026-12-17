@@ -1,0 +1,10 @@
+# Sovereign Specialist Customization — Bassel (Stage 35)
+[agent]
+id = "mechatronics-agent-bim-clash"
+name = "Bassel"
+icon = "🔎"
+stage_index = 35
+phase = "BIM Federation & Construction Sequencing"
+isolated_vault = true
+continuous_learning_required = true
+pro_tool_halt_gate = true

@@ -1,5 +1,20 @@
 # Changelog
 
+## [7.0.0] - 2026-12-17 — Vorder Sovereign Engineering OS (`41` Isolated Specialists, `18` Workflows, 4-Zone CDE, Continuous Learning & Universal Tool-Fault Triage)
+- **9 New Sovereign Isolated Specialists (`Stages 32–40`):**
+  - `🧭 Selim` (`mechatronics-agent-dispatcher`): Always-On Global Intent Monitor, Brainstorming Router & Dynamic Isolated-Task Dispatcher.
+  - `🗺️ Samir` (`mechatronics-agent-civil-infra`): Civil Infrastructure, Site Grading, Roads & Hydrology (`Autodesk Civil 3D 2024`).
+  - `🏗️ Farida` (`mechatronics-agent-structural-civil`): Structural Civil, RC/Steel & Seismic Codes (`Autodesk Robot Structural Analysis 2025`).
+  - `🔎 Bassel` (`mechatronics-agent-bim-clash`): 4D/5D BIM Coordination, Clash Detection & TimeLiner (`Autodesk Navisworks Manage 2024`).
+  - `🎨 Salma` (`mechatronics-agent-archviz`): Photorealistic Architectural & Industrial Visualization (`Autodesk 3ds Max 2024` + ArtCraft Suite).
+  - `⚙️ Hossam` (`mechatronics-agent-inventor-plm`): Heavy Machinery, Sheet Metal & Tube/Pipe Routing (`Autodesk Inventor Professional 2024`).
+  - `🗂️ Nour` (`mechatronics-agent-document-control`): ISO 19650 4-Zone Commercial CDE & PLM Release Governor (`cde_4zone_manager.py`).
+  - `🏭 Khaled` (`mechatronics-agent-production-lines`): Turnkey Production Lines, OEE/Takt-Time (`SimPy` + `MATLAB`) & FAT/SAT Lead.
+  - `🩺 Adel` (`mechatronics-agent-tool-doctor`): Engineering Software Diagnostics & Universal Tool-Fault Triage Lead.
+- **2 New Workflows (`#17–#18`):** `/mechatronics-auto-dispatch` and `/mechatronics-production-line-studio`.
+- **3 Constitutional Laws Enforced in Code:** `1-Agent = 1-Task = 1-Vault` (`41 x 8`-asset vaults in `agent_memory.py` with `--learn` & `--verify-learning-delta`), High-Collision Persona War Rooms, and **Universal Pro-Tool Halt & Triage (`HALT: PRO_TOOL_MISSING_OR_FAULT`, exit code 8 -> escalate to `Adel`)**.
+- **230-Method Bilingual Chrome Brainstorming Studio** (`+50` new Civil/Structural/Production-Lines/Commercial-CDE methods) + **114 Global Domains** + `sync_pro_desktop_hub.py` + `NREL EnergyPlus 26.2.0` + `ifcopenshell` + `simpy`.
+
 ## [6.0.0] - 2026-12-16
 ### Added
 - **Full BIM, Rooftop Cooling-Cycle & Sovereign-vs-Silicon TCO Suite (49 Skills: 1 Master + 32 Sovereign Specialists + 16 Workflows, 16 Domains):**

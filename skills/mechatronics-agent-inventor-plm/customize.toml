@@ -1,0 +1,10 @@
+# Sovereign Specialist Customization — Hossam (Stage 37)
+[agent]
+id = "mechatronics-agent-inventor-plm"
+name = "Hossam"
+icon = "⚙️"
+stage_index = 37
+phase = "Industrial Mechanical CAD"
+isolated_vault = true
+continuous_learning_required = true
+pro_tool_halt_gate = true

@@ -1,0 +1,10 @@
+# Sovereign Specialist Customization — Khaled (Stage 39)
+[agent]
+id = "mechatronics-agent-production-lines"
+name = "Khaled"
+icon = "🏭"
+stage_index = 39
+phase = "Industrial Manufacturing & Production Lines"
+isolated_vault = true
+continuous_learning_required = true
+pro_tool_halt_gate = true

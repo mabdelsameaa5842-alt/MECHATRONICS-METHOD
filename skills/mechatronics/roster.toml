@@ -498,3 +498,109 @@ category = "Drafting & Reports"
 upstream_owners = ["mechatronics-agent-publisher", "mechatronics-agent-dfm", "mechatronics-agent-drafting"]
 downstream_mandatory = ["mechatronics-agent-chief"]
 description = "Convert engineering deliverables into 300-600 DPI images, embed them into branded Executive PDFs and animated PPTX/HTML decks, register outputs in artifact_index.json, and verify disk hygiene."
+
+[[agents]]
+id = "mechatronics-agent-dispatcher"
+name = "Selim"
+title = "Always-On Global Intent Monitor, Brainstorming Router & Dynamic Task Dispatcher"
+stage_index = 32
+icon = "🧭"
+phase = "Global Orchestration & Routing"
+upstream_owners = ["user"]
+downstream_mandatory = ["mechatronics-agent-chief", "mechatronics-agent-research", "mechatronics-agent-document-control"]
+
+[[agents]]
+id = "mechatronics-agent-civil-infra"
+name = "Samir"
+title = "Civil Infrastructure, Site Grading, Roads, Hydrology & Utility Networks Lead"
+stage_index = 33
+icon = "🗺️"
+phase = "Civil & Infrastructure Digital Twin"
+upstream_owners = ["mechatronics-agent-dispatcher", "mechatronics-agent-chief"]
+downstream_mandatory = ["mechatronics-agent-bim", "mechatronics-agent-structural-civil", "mechatronics-agent-bim-clash"]
+
+[[agents]]
+id = "mechatronics-agent-structural-civil"
+name = "Farida"
+title = "Structural Civil Engineering, RC/Steel Frame, Seismic & Wind Code Lead"
+stage_index = 34
+icon = "🏗️"
+phase = "Civil & Structural Verification"
+upstream_owners = ["mechatronics-agent-bim", "mechatronics-agent-civil-infra", "mechatronics-agent-standards"]
+downstream_mandatory = ["mechatronics-agent-bim-clash", "mechatronics-agent-facility-tco", "mechatronics-agent-auditor"]
+
+[[agents]]
+id = "mechatronics-agent-bim-clash"
+name = "Bassel"
+title = "4D/5D BIM Coordination, Federated Clash Detection & TimeLiner Sequencing Lead"
+stage_index = 35
+icon = "🔎"
+phase = "BIM Federation & Construction Sequencing"
+upstream_owners = ["mechatronics-agent-bim", "mechatronics-agent-structural-civil", "mechatronics-agent-mep-hvac"]
+downstream_mandatory = ["mechatronics-agent-video-capture", "mechatronics-agent-document-control", "mechatronics-agent-auditor"]
+
+[[agents]]
+id = "mechatronics-agent-archviz"
+name = "Salma"
+title = "Photorealistic Architectural & Industrial Visualization, Lighting & Digital Twin Cinematics Lead"
+stage_index = 36
+icon = "🎨"
+phase = "Visualization & Investor Media"
+upstream_owners = ["mechatronics-agent-bim", "mechatronics-agent-cad", "mechatronics-agent-inventor-plm"]
+downstream_mandatory = ["mechatronics-agent-video-capture", "mechatronics-agent-publisher", "mechatronics-agent-qa-visual"]
+
+[[agents]]
+id = "mechatronics-agent-inventor-plm"
+name = "Hossam"
+title = "Heavy Machinery, Sheet Metal, Frame Generator & Tube/Pipe Routing Lead"
+stage_index = 37
+icon = "⚙️"
+phase = "Industrial Mechanical CAD"
+upstream_owners = ["mechatronics-agent-chief", "mechatronics-agent-production-lines", "mechatronics-agent-dynamics"]
+downstream_mandatory = ["mechatronics-agent-fea", "mechatronics-agent-drafting", "mechatronics-agent-bim-clash"]
+
+[[agents]]
+id = "mechatronics-agent-document-control"
+name = "Nour"
+title = "PLM Document Control, ISO 19650 CDE & Commercial Release Governor"
+stage_index = 38
+icon = "🗂️"
+phase = "Commercial Release & File Governance"
+upstream_owners = ["mechatronics-agent-publisher", "mechatronics-agent-qa-visual", "mechatronics-agent-auditor"]
+downstream_mandatory = ["mechatronics-bom-release", "mechatronics-agent-chief", "mechatronics-agent-voice-brief"]
+
+[[agents]]
+id = "mechatronics-agent-production-lines"
+name = "Khaled"
+title = "Turnkey Production Lines, Factory Layout, OEE/Takt-Time & FAT/SAT Lead"
+stage_index = 39
+icon = "🏭"
+phase = "Industrial Manufacturing & Production Lines"
+upstream_owners = ["mechatronics-agent-dispatcher", "mechatronics-agent-chief", "mechatronics-agent-standards"]
+downstream_mandatory = ["mechatronics-agent-inventor-plm", "mechatronics-agent-plc", "mechatronics-agent-bim-clash", "mechatronics-agent-safety"]
+
+[[agents]]
+id = "mechatronics-agent-tool-doctor"
+name = "Adel"
+title = "Engineering Software Diagnostics, Workstation IT-Ops & Tool-Fault Triage Lead"
+stage_index = 40
+icon = "🩺"
+phase = "Universal Tool-Health & Fault Triage Gate"
+upstream_owners = ["mechatronics-agent-dispatcher", "mechatronics-agent-chief"]
+downstream_mandatory = ["mechatronics-agent-chief", "user"]
+
+[[workflows]]
+id = "mechatronics-auto-dispatch"
+title = "Always-On Natural-Language Brainstorming & Dynamic Isolated-Task Dispatcher"
+category = "Global Orchestration"
+upstream_owners = ["user"]
+downstream_mandatory = ["mechatronics-agent-dispatcher", "mechatronics-agent-chief", "mechatronics-agent-document-control", "mechatronics-agent-voice-brief"]
+description = "Zero-slash-command global entry point powered by Selim (Stage 32): analyzes any plain Arabic/English user request via pure brainstorming across 114 domains, spawns dynamic 1-agent-per-task isolated subagents, runs 3-Round War Rooms, enforces Adel tool-fault triage, Nour 4-Zone Commercial CDE packaging, Ziad videos, and Karim Egyptian voice briefing."
+
+[[workflows]]
+id = "mechatronics-production-line-studio"
+title = "Turnkey Production Line & Smart Factory Engineering Studio"
+category = "Industrial Manufacturing"
+upstream_owners = ["mechatronics-agent-dispatcher", "mechatronics-agent-chief"]
+downstream_mandatory = ["mechatronics-agent-production-lines", "mechatronics-agent-inventor-plm", "mechatronics-agent-plc", "mechatronics-agent-bim-clash", "mechatronics-agent-document-control"]
+description = "End-to-end turnkey production line workflow led by Khaled (Stage 39): enforces mandatory Pro-tool pre-flight check (Factory Design Utilities, CODESYS/OpenPLC, AutoCAD Electrical) via Adel, then executes VSM/Takt-Time/OEE SimPy+MATLAB modeling, Inventor/SOLIDWORKS station CAD, Navisworks 4D layout, PLC/SCADA/Safety interlocks, FAT/SAT, and 4-Zone commercial release."

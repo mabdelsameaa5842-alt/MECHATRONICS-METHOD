@@ -1,0 +1,10 @@
+# Sovereign Specialist Customization — Salma (Stage 36)
+[agent]
+id = "mechatronics-agent-archviz"
+name = "Salma"
+icon = "🎨"
+stage_index = 36
+phase = "Visualization & Investor Media"
+isolated_vault = true
+continuous_learning_required = true
+pro_tool_halt_gate = true

@@ -1,0 +1,5 @@
+[workflow]
+id = "mechatronics-auto-dispatch"
+title = "Always-On Natural-Language Brainstorming & Dynamic Isolated-Task Dispatcher"
+category = "Global Orchestration"
+version = "7.0.0"

@@ -1,0 +1,10 @@
+# Sovereign Specialist Customization — Adel (Stage 40)
+[agent]
+id = "mechatronics-agent-tool-doctor"
+name = "Adel"
+icon = "🩺"
+stage_index = 40
+phase = "Universal Tool-Health & Fault Triage Gate"
+isolated_vault = true
+continuous_learning_required = true
+pro_tool_halt_gate = true

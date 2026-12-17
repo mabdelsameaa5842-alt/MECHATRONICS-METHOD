@@ -1,0 +1,10 @@
+# Sovereign Specialist Customization — Farida (Stage 34)
+[agent]
+id = "mechatronics-agent-structural-civil"
+name = "Farida"
+icon = "🏗️"
+stage_index = 34
+phase = "Civil & Structural Verification"
+isolated_vault = true
+continuous_learning_required = true
+pro_tool_halt_gate = true
